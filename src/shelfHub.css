@@ -1,0 +1,1062 @@
+/* Shelf navigation stays in place while the work area scrolls. */
+.shelf {
+  --rail: 210px;
+  --paper: var(--lw-paper);
+  --sub: var(--lw-secondary);
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  height: 100vh;
+  overflow: hidden;
+  color: var(--lw-ink);
+}
+.shelf[data-collapsed="true"] {
+  --rail: 66px;
+}
+.shelf button:focus-visible,
+.shelf select:focus-visible {
+  outline: 2px solid var(--lw-primary);
+  outline-offset: 1px;
+}
+.shelfRail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--lw-line);
+  background: var(--lw-rail);
+  padding: 0 12px;
+  color: var(--lw-ink);
+}
+.railBrand,
+.railBrand > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.railBrand {
+  padding: 26px 1px 21px 5px;
+  color: var(--green);
+}
+.railBrand b {
+  font:
+    600 20px/1.1 "STZhongsong",
+    "SimSun",
+    serif;
+  letter-spacing: 3px;
+}
+.railBrand b small {
+  display: block;
+  letter-spacing: 0.65px;
+  font:
+    11px Georgia,
+    serif;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+.shelfRail .railToggle {
+  padding: 7px;
+  color: var(--lw-secondary);
+}
+.railScroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.railGroup {
+  display: grid;
+  gap: 3px;
+}
+.railGroup + .railGroup {
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--lw-line);
+}
+.railLabel {
+  padding: 1px 12px 6px;
+  font-size: var(--lw-size-12);
+  color: var(--lw-secondary);
+  letter-spacing: 1px;
+}
+.shelfRail .railItem {
+  display: flex;
+  width: 100%;
+  height: 39px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 13px;
+  border-radius: 9px;
+  color: inherit;
+  background: transparent;
+  white-space: nowrap;
+}
+.shelfRail .railItem svg {
+  width: 18px;
+  height: 18px;
+}
+.railItem small {
+  margin-left: auto;
+  font-size: var(--lw-size-12);
+  color: inherit;
+  opacity: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+.shelfRail button:hover:not(:disabled) {
+  background: var(--lw-soft);
+}
+.shelfRail .railItem[aria-current="page"] {
+  color: var(--lw-onPrimary);
+  background: var(--lw-primary);
+  box-shadow: 0 2px 4px #163c2820;
+  font-weight: 500;
+}
+.railFoot {
+  padding: 10px 0 15px;
+  border-top: 1px solid var(--lw-line);
+  display: grid;
+  gap: 5px;
+}
+.railFoot .accountToggle {
+  width: 100%;
+  background: transparent;
+  padding: 8px 10px;
+  gap: 10px;
+  color: var(--lw-ink);
+}
+.railFoot .accountToggle > svg:first-child {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  padding: 6px;
+  background: var(--lw-hover);
+}
+.railFoot .accountToggle > svg:last-child {
+  margin-left: auto;
+  transform: rotate(180deg);
+}
+.railFoot :is(.accountChoices, .acctNotice) {
+  top: auto;
+  left: 0;
+  right: auto;
+  bottom: calc(100% + 7px);
+  z-index: 12;
+}
+.railFoot .accountChoices {
+  max-height: calc(100vh - 87px);
+  overflow: auto;
+}
+.shelf[data-collapsed="true"] .shelfRail {
+  padding: 0 9px;
+}
+.shelf[data-collapsed="true"]
+  :is(
+    .railBrand > div,
+    .railLabel,
+    .railItem span,
+    .railItem small,
+    .accountToggle span,
+    .accountToggle > svg:last-child
+  ) {
+  display: none;
+}
+.shelf[data-collapsed="true"] :is(.railBrand, .railItem, .accountToggle) {
+  justify-content: center;
+  padding-inline: 0;
+}
+.shelf[data-collapsed="true"] .railToggle svg {
+  width: 21px;
+  height: 21px;
+}
+.shelfMain {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  container-type: inline-size;
+}
+.shelf .collection {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: clamp(24px, 3.25vw, 52px) clamp(22px, 3.25vw, 52px) 48px;
+}
+.shelf .hubTitle,
+.hubPanelTop,
+.hubSwitch,
+.hubControls,
+.batchTools,
+.hubMonth,
+.hubCheck,
+.hubRoute,
+.managerRow,
+.assignScope label,
+.transferStrip,
+.prefBlock label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.shelf .hubTitle {
+  min-height: 43px;
+  margin: 0 0 24px;
+  flex-wrap: wrap;
+}
+.hubTitle h1 {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+  letter-spacing: 0.6px;
+}
+.hubTitle h1 + small {
+  font-size: var(--lw-size-13);
+  color: var(--sub);
+  margin-top: 5px;
+}
+.hubTitle > :last-child:not(:first-child):not(small) {
+  margin-left: auto;
+}
+.shelf .search {
+  flex: 0 1 245px;
+  min-width: 150px;
+  background: var(--paper);
+  padding: 9px 13px;
+  height: 42px;
+}
+.shelf .search input {
+  width: 100%;
+  min-width: 0;
+}
+.shelf .search:focus-within {
+  border-color: var(--lw-edge);
+}
+.hubSwitch {
+  border: 1px solid var(--lw-line);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+  background: var(--lw-soft);
+}
+.hubSwitch button {
+  padding: 7px 10px;
+  gap: 5px;
+  color: var(--lw-secondary);
+}
+.hubSwitch button[aria-pressed="true"] {
+  background: var(--lw-field);
+  color: var(--lw-primary);
+  box-shadow: 0 1px 5px #315c3519;
+}
+.shelfMain .filters {
+  margin: 0 0 19px;
+  gap: 7px;
+}
+.shelfMain .filters button {
+  padding: 6px 15px;
+}
+.shelfMain .volumes {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 390px), 1fr));
+  gap: 20px;
+  margin: 0;
+}
+.shelfMain .volume:not(.broken) {
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  box-shadow: 0 3px 8px #263f3110;
+}
+.shelfMain .openBook {
+  align-items: stretch;
+  padding: 20px;
+  gap: 20px;
+}
+.shelfMain .info {
+  flex: 1;
+  height: 186px;
+  padding-top: 3px;
+}
+.shelfMain .info strong {
+  width: calc(100% - 28px);
+  text-align: left;
+  line-height: 1.55;
+}
+.shelfMain .info .bookProgress {
+  font-size: var(--lw-size-12);
+}
+.shelfMain .info .chips {
+  max-height: 24px;
+}
+.shelfMain .info p {
+  font-size: var(--lw-size-13);
+  margin-block: 8px;
+}
+.shelfMain .info b {
+  font-size: var(--lw-size-13);
+}
+.shelfMain .jacket {
+  width: 124px;
+  height: 186px;
+}
+.shelfMain .openBook .defaultCover {
+  box-shadow:
+    2px 4px 9px #1e342831,
+    inset 4px 0 5px #0002;
+}
+.shelfMain .shelfStar {
+  position: absolute;
+  right: 12px;
+  top: 15px;
+  color: var(--lw-secondary);
+  padding: 7px;
+}
+.shelfMain .shelfStar[aria-pressed="true"] svg,
+.managerTitle svg {
+  fill: #e8b556;
+  color: var(--lw-gold);
+}
+.shelfMain .editBook {
+  padding: 6px 8px;
+  bottom: 13px;
+  right: 12px;
+  font-size: var(--lw-size-13);
+}
+.shelfMain .volumes[data-list="true"] {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.shelfMain .volumes[data-list="true"] .openBook {
+  padding: 13px 100px 13px 18px;
+  gap: 16px;
+}
+.shelfMain .volumes[data-list="true"] .jacket {
+  width: 54px;
+  height: 81px;
+  padding: 7px 5px;
+  outline-offset: -4px;
+}
+.volumes[data-list="true"] .jacket :is(small, svg),
+.volumes[data-list="true"] .info b {
+  display: none;
+}
+.volumes[data-list="true"] .defaultCover {
+  justify-content: center;
+}
+.volumes[data-list="true"] .defaultCover strong {
+  font-size: 12px;
+}
+.shelfMain .volumes[data-list="true"] .info {
+  height: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 0;
+}
+.shelfMain .volumes[data-list="true"] .info strong {
+  font-size: var(--lw-size-17);
+}
+.volumes[data-list="true"] .info .bookProgress {
+  grid-area: 1/2/4/3;
+  margin: 0;
+}
+.shelfMain .volumes[data-list="true"] .info p {
+  margin: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: block;
+}
+.emptyHub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  margin: 7vh auto;
+  max-width: 550px;
+  padding: 46px 20px;
+}
+.emptyHub > svg {
+  height: 57px;
+  width: 57px;
+  padding: 13px;
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  border-radius: 18px;
+}
+.emptyHub b {
+  font-size: 19px;
+  font-weight: 600;
+}
+.emptyHub > div {
+  display: flex;
+  gap: 13px;
+  margin-top: 7px;
+}
+.shelf .emptyHub .newVolume {
+  min-height: 0;
+  flex-direction: row;
+  border: none;
+  border-radius: 9px;
+}
+.shelf .emptyHub .newVolume svg {
+  width: 17px;
+  height: 17px;
+}
+.hubPanel,
+.materialBrowser,
+.prefBlock,
+.transferStrip {
+  padding: 22px;
+  background: var(--lw-paper);
+  border: 1px solid var(--lw-line);
+  border-radius: 13px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hubPanel,
+.hubColumns,
+.hubCards,
+.hubControls {
+  margin-bottom: 18px;
+}
+.hubColumns,
+.hubCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.hubCards {
+  grid-template-columns: repeat(auto-fill, minmax(min(305px, 100%), 1fr));
+}
+:is(.hubCards, .hubColumns) .hubPanel {
+  margin: 0;
+}
+.hubPanelTop,
+.hubRoute,
+.prefBlock label,
+.transferStrip {
+  justify-content: space-between;
+}
+.hubPanel h3,
+.materialRead h3,
+.prefBlock h3 {
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--lw-size-17);
+}
+.hubPanel em,
+.managerRow em {
+  color: var(--lw-secondary);
+  background: var(--lw-soft);
+  border-radius: 6px;
+  font-size: var(--lw-size-12);
+  font-style: normal;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.hubPanel small,
+.emptyHub small,
+.hubHint,
+.managerRow small,
+.materialBrowser small,
+.transferStrip small {
+  font-size: var(--lw-size-13);
+  color: var(--sub);
+}
+.hubHint {
+  margin: 0 0 18px;
+  line-height: 1.8;
+}
+.hubNotice,
+.hubWarning {
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin: 0 0 15px;
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}
+.hubWarning {
+  color: var(--lw-danger);
+  background: var(--lw-warning);
+}
+.hubProfile,
+.hubRoute,
+.prefBlock label {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.hubProfile > div + div {
+  margin: 7px 0;
+}
+.hubProfile small {
+  font-size: var(--lw-size-12);
+}
+.hubRoute strong {
+  text-align: right;
+  font-weight: 500;
+}
+.hubRoute span {
+  color: var(--sub);
+  flex: none;
+}
+.shelf .modelForm.profileForm {
+  width: min(1060px, 96vw);
+}
+.shelf .usagePanel,
+.shelf .parameterDialog {
+  padding: 24px;
+}
+.assignScope label {
+  flex: 1;
+}
+.hubShared {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hubShared[data-chosen="true"] {
+  border-color: var(--lw-edge);
+}
+.hubShared p {
+  flex: 1;
+  margin: 0;
+  line-height: 1.8;
+  color: var(--lw-secondary);
+  white-space: pre-line;
+  max-height: 180px;
+  overflow: auto;
+}
+.hubShared button {
+  align-self: flex-start;
+  background: var(--lw-soft);
+  color: var(--green);
+  font-size: var(--lw-size-13);
+}
+.hubShared button:disabled {
+  opacity: 1;
+}
+.shelfMain .collection select {
+  border: 1px solid var(--lw-line);
+  border-radius: 8px;
+  background: var(--lw-field);
+  color: var(--lw-ink);
+  padding: 8px 10px;
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.assignScope select {
+  width: min(70%, 420px);
+}
+.hubControls select {
+  max-width: 30% !important;
+}
+.materialBrowser {
+  padding: 0;
+  display: grid;
+  grid-template-columns: clamp(200px, 28%, 320px) minmax(0, 1fr);
+  height: max(365px, calc(100vh - 228px));
+  overflow: hidden;
+}
+.materialList {
+  padding: 12px;
+  overflow: auto;
+  background: var(--lw-rail);
+}
+.materialList button {
+  width: 100%;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  text-align: left;
+  justify-content: start;
+  padding: 13px;
+  overflow-wrap: anywhere;
+}
+.materialList button[aria-pressed="true"] {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}
+.materialRead {
+  overflow: auto;
+  padding: 23px;
+  overflow-wrap: anywhere;
+}
+.materialRead p {
+  white-space: pre-wrap;
+  line-height: 2;
+  font-size: var(--lw-size-16);
+  user-select: text;
+  margin: 22px 0;
+}
+.batchTools {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+}
+.managerRow {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.managerRow:last-child {
+  border: none;
+}
+.managerRow button,
+.batchTools button {
+  white-space: nowrap;
+  font-size: var(--lw-size-13);
+  color: var(--green);
+}
+.managerTitle {
+  flex: 1;
+  min-width: 0;
+}
+.managerTitle b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--lw-size-15);
+  color: var(--lw-ink);
+}
+.managerRow small {
+  width: 86px;
+  text-align: right;
+}
+.shelfMain .collection input[type="checkbox"] {
+  accent-color: var(--lw-primary);
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.hubMonth b {
+  font-size: var(--lw-size-17);
+  min-width: 112px;
+  text-align: center;
+}
+.hubFigures {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr 1fr;
+  gap: 16px;
+  margin: 19px 0;
+}
+.hubFigures div {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+.hubFigures b {
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--green);
+}
+.hubPanel [data-minus="true"] {
+  color: var(--lw-danger);
+}
+.hubChart {
+  display: flex;
+  gap: 3px;
+  min-height: 155px;
+}
+.hubChart button {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  padding: 4px 1px;
+  gap: 6px;
+}
+.hubChart button[aria-pressed="true"] {
+  background: var(--lw-soft);
+}
+.hubChart small {
+  font: 12px "Segoe UI";
+}
+.chartTrack {
+  width: 100%;
+  height: 135px;
+  position: relative;
+  background: linear-gradient(
+    var(--lw-rail) 49.5%,
+    var(--lw-hover) 49.5% 50.5%,
+    var(--lw-rail) 50.5%
+  );
+  border-radius: 5px;
+}
+.chartTrack > span {
+  width: min(15px, 76%);
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 3px 3px 0 0;
+  background: #43896d;
+}
+.chartTrack > [data-sign="-1"] {
+  top: 50%;
+  border-radius: 0 0 3px 3px;
+  background: #ca7757;
+}
+.chartTrack > [data-sign="0"] {
+  background: #8a968c;
+}
+.chartLegend {
+  margin-top: 10px;
+  font-size: var(--lw-size-13);
+}
+.reportRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(100px, 2fr) repeat(4, minmax(60px, 1fr));
+  text-align: right;
+  gap: 12px;
+  padding: 13px 9px;
+}
+.reportRow > :first-child {
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.reportRow strong,
+.reportRow b {
+  font-weight: 500;
+}
+.reportHeader {
+  margin-top: 12px;
+  color: var(--sub);
+  font-size: var(--lw-size-13);
+  border-bottom: 1px solid var(--line);
+}
+.collection > .libraryActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 0 0 18px;
+}
+.collection > .libraryActions > .shelfPanelIntro {
+  grid-column: 1/-1;
+  color: var(--sub);
+}
+.collection > .libraryActions > button {
+  background: var(--lw-paper);
+  min-height: 150px;
+  gap: 18px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 22px;
+}
+.collection > .libraryActions > button:hover {
+  border-color: var(--lw-primary);
+  background: var(--lw-canvas);
+}
+.collection > .libraryActions > button > svg {
+  height: 46px;
+  width: 46px;
+  border-radius: 12px;
+  background: var(--lw-soft);
+  color: var(--green);
+  padding: 11px;
+}
+.collection > .libraryActions > button b,
+.collection > .libraryActions > button small,
+.transferStrip small {
+  display: block;
+}
+.collection > .libraryActions > button b {
+  font-size: var(--lw-size-17);
+  margin-bottom: 5px;
+}
+.collection > .libraryActions > button small {
+  font-size: var(--lw-size-13);
+  color: var(--sub);
+}
+.shelf .shelfMain .bookSettings {
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  overflow: visible;
+}
+.shelf .bookSettings .safetyNav {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  flex-wrap: wrap;
+  padding: 0 0 18px;
+  border: 0;
+}
+.bookSettings .safetyNav button {
+  padding: 9px 12px;
+}
+.bookSettings .safetyNav button[aria-pressed="true"] {
+  color: var(--lw-onPrimary);
+  background: var(--green);
+}
+.shelf .safetyMain {
+  max-width: 925px;
+}
+.shelf .bookSettings .safetyBody {
+  padding: 0;
+  overflow: visible;
+}
+.shelf .safetyBox,
+.shelf .healthDetails,
+.shelf .spaceRow,
+.shelf .backupLog {
+  background: var(--lw-paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+.shelf .safetyResult {
+  margin-top: 15px;
+  background: var(--lw-rail);
+  border-radius: 8px;
+}
+.shelf .prefBlock label {
+  display: flex;
+  margin: 13px 0 0;
+}
+.prefPath {
+  font-size: var(--lw-size-13);
+  color: var(--sub);
+  user-select: text;
+}
+.prefBlock button,
+.transferStrip button {
+  white-space: nowrap;
+  font-size: var(--lw-size-13);
+}
+.shelf .transferStrip .libraryActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+}
+.shelf .transferStrip button {
+  background: var(--lw-soft);
+}
+@media (max-height: 980px) {
+  .railBrand {
+    padding-block: 15px;
+  }
+  .shelfRail .railItem {
+    height: 32px;
+  }
+  .railGroup {
+    gap: 1px;
+  }
+  .railFoot {
+    padding-block: 7px;
+  }
+  .railGroup + .railGroup {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+}
+@media (max-height: 830px) {
+  .shelfRail .railItem {
+    height: 29px;
+  }
+  .railLabel {
+    padding-block: 0 2px;
+  }
+  .railGroup + .railGroup {
+    margin-top: 5px;
+    padding-top: 5px;
+  }
+  .railBrand {
+    padding-block: 10px;
+  }
+}
+@media (max-height: 710px) {
+  .shelfRail .railItem {
+    height: clamp(25px, 4.2vh, 30px);
+  }
+  .railLabel {
+    display: none;
+  }
+  .railBrand {
+    padding-block: 8px;
+  }
+  .railFoot {
+    gap: 0;
+  }
+}
+@container (max-width:870px) {
+  .shelfMain .volumes {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+    gap: 13px;
+  }
+  .shelfMain .defaultCover strong {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .shelfMain .defaultCover small {
+    font-size: 9px;
+    letter-spacing: 0.4px;
+  }
+  .shelfMain .jacket {
+    width: 96px;
+    height: 144px;
+  }
+  .shelfMain .openBook {
+    gap: 12px;
+    padding: 16px;
+    align-items: center;
+  }
+  .shelfMain .info {
+    height: 162px;
+  }
+  .shelfMain .info strong {
+    font-size: var(--lw-size-16);
+  }
+  .shelfMain .info p {
+    margin: 6px 0;
+  }
+  .shelfMain .info small {
+    margin-top: 2px;
+  }
+  .shelfMain .tools {
+    gap: 7px;
+  }
+  .shelfMain .tools h1 {
+    font-size: 22px;
+  }
+  .hubFigures b {
+    font-size: var(--lw-size-17);
+  }
+  .hubChart {
+    gap: 1px;
+  }
+  .hubChart small {
+    font-size: 10px;
+  }
+  .hubPanel {
+    padding: 15px;
+  }
+  .shelfMain .shelfStar {
+    top: 10px;
+    right: 7px;
+  }
+  .shelfMain .editBook {
+    bottom: 9px;
+    right: 7px;
+  }
+  .shelfMain .filters {
+    margin-top: -5px;
+  }
+}
+.achievementToast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 16px 15px 21px;
+  color: #fff;
+  background: #205543;
+  box-shadow: 0 6px 26px #112c2630;
+  border-radius: 14px;
+  max-width: 380px;
+  pointer-events: none;
+}
+.achievementToast > svg {
+  width: 26px;
+  height: 26px;
+  color: #ffda87;
+}
+.achievementToast small {
+  display: block;
+  color: #d6ebdb;
+  margin-top: 2px;
+  font-size: 12px;
+}
+.achievementToast button {
+  pointer-events: auto;
+  color: white;
+  padding: 4px;
+}
+.achievementToast button:hover {
+  background: #ffffff20;
+}
+.shelf[data-sleeping="true"] :is(.roomPage, .fishingPage) *,
+.studyLayout[data-paused="true"] .studyArt * {
+  animation-play-state: paused !important;
+}
+.shelf .transferStrip .includeProgress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--lw-size-13);
+  white-space: nowrap;
+  margin: 0;
+}
+.shelf .transferStrip .includeProgress input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+}
+.shelf .transferStrip .libraryActions[data-backup="true"] {
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+@container (max-width:870px) {
+  .shelf .transferStrip {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .shelf .transferStrip .libraryActions[data-backup="true"] {
+    justify-content: start;
+  }
+}
+
+.shelfViewButton {
+  border: 1px solid var(--lw-border);
+  background: var(--lw-paper);
+  color: var(--lw-primary);
+  white-space: nowrap;
+}
+.shelfViewButton svg:last-child {
+  width: 14px;
+}
+.hubTitle:has(.shelfView:popover-open) .shelfViewButton {
+  background: var(--lw-soft);
+  border-color: var(--lw-edge);
+}
+.shelfView {
+  --panel-width: min(310px, calc(100vw - 24px));
+}
+.shelfView .hubSwitch button {
+  flex: 1;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: var(--lw-size-13);
+  padding-inline: 5px;
+}
+.shelf .shelfView input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--lw-primary);
+}
+.shelf .shelfView label {
+  margin: 0;
+}
+.shelfView select {
+  max-width: 65%;
+}

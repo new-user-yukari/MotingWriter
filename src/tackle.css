@@ -1,0 +1,184 @@
+.tackleSummary,
+.tackleSummary > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tackleSummary {
+  justify-content: space-between;
+  margin: 21px 0 15px;
+}
+.tackleSummary > div {
+  gap: 6px;
+}
+.tackleSummary > div button {
+  background: var(--lw-soft);
+  gap: 9px;
+  padding: 10px 16px;
+}
+.tackleSummary > div button[aria-pressed="true"],
+.fishingPage .toWater {
+  background: var(--lw-primary);
+  color: var(--lw-onPrimary);
+}
+.tackleSummary > div button small {
+  color: inherit;
+  font-size: var(--lw-size-13);
+  opacity: 0.83;
+}
+.tackleSummary > div strong {
+  font-weight: 500;
+}
+.fishingPage .toWater {
+  padding: 11px 16px;
+}
+.tackleCards {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.tackleCards[data-slot="water"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tackleCard {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--lw-line);
+  border-radius: 14px;
+  padding: 19px;
+  overflow: hidden;
+  min-width: 0;
+}
+.tackleCard[data-selected="true"] {
+  border-color: var(--lw-edge);
+  background: var(--lw-canvas);
+}
+.tackleCard .tackleScene {
+  margin: -19px -19px 16px;
+}
+.tackleCard .lakeArt {
+  height: clamp(100px, 12cqw, 155px);
+  width: 100%;
+}
+.tackleCard h3 {
+  font-size: var(--lw-size-17);
+  margin: 0;
+  justify-content: space-between;
+}
+.tackleCard h3 svg {
+  color: var(--lw-secondary);
+}
+.tackleCard p {
+  margin: 9px 0 16px;
+  color: var(--lw-secondary);
+  line-height: 1.8;
+  flex: 1;
+}
+.tackleCard small {
+  margin-bottom: 12px;
+  font-size: var(--lw-size-13);
+  color: var(--sub);
+}
+.tackleCard button {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  justify-content: center;
+}
+.tackleCard[data-selected="true"] button {
+  opacity: 1;
+  background: var(--lw-soft);
+}
+.tackleCard button:hover:not(:disabled),
+.fishingPage .toWater:hover {
+  background: color-mix(in srgb, var(--lw-primary) 89%, var(--lw-ink));
+  color: var(--lw-onPrimary);
+}
+.gearToken {
+  background: var(--lw-warning);
+  color: var(--lw-gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 51px;
+  height: 51px;
+  margin-bottom: 15px;
+}
+.gearToken svg {
+  width: 25px;
+  height: 25px;
+}
+.gearToken:is([data-gear="moon"], [data-gear="glow"]) {
+  background: var(--lw-info);
+  color: var(--lw-blue);
+}
+.gearToken:is([data-gear="willow"], [data-gear="plain"]) {
+  background: var(--lw-soft);
+  color: var(--lw-secondary);
+}
+.gearToken:is([data-gear="swift"], [data-gear="atlas"]) {
+  background: var(--lw-error);
+  color: var(--lw-gold);
+}
+.fishingPage .lakeLocation:not(:disabled):hover {
+  background: var(--lw-warning);
+}
+.fishingPage .lakeLocation:disabled {
+  opacity: 1;
+}
+.fishingPage .gearShortcut {
+  left: auto;
+  right: 18px;
+  font-size: var(--lw-size-13);
+  letter-spacing: 0;
+}
+.fishingPage .gearShortcut svg {
+  color: var(--green);
+}
+.fishingPage .lakeLocation svg {
+  width: 16px;
+  height: 16px;
+}
+.fishingPage .fishFilters {
+  row-gap: 9px;
+}
+.fishingPage .fishFilters select {
+  padding-inline: 8px;
+}
+.fishTile .fishOrigin {
+  font-size: var(--lw-size-12);
+  margin-left: auto;
+  font-weight: 400;
+  color: var(--sub);
+}
+@container (max-width:960px) {
+  .tackleCards:not([data-slot="water"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tackleCards {
+    gap: 10px;
+  }
+  .tackleCard {
+    padding: 14px;
+  }
+  .tackleCard .tackleScene {
+    margin: -14px -14px 14px;
+  }
+  .tackleSummary > div button,
+  .fishingPage .toWater {
+    padding: 9px 10px;
+    gap: 6px;
+  }
+  .tackleSummary > div small {
+    font-size: var(--lw-size-12);
+  }
+  .fishingPage .lakeTabs button {
+    padding-inline: 7px;
+    gap: 6px;
+  }
+  .fishingPage .fishFilters select {
+    max-width: 118px;
+    padding-inline: 6px;
+  }
+}

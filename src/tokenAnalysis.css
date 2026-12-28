@@ -1,0 +1,113 @@
+.tokenAnalysis {
+  background: var(--lw-rail);
+  border: 1px solid var(--lw-line);
+  color: var(--lw-ink);
+  border-radius: 10px;
+  margin-block: 12px;
+  padding: 9px 13px;
+  font-size: var(--lw-size-13);
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.tokenAnalysis summary {
+  cursor: pointer;
+  list-style: none;
+}
+.tokenAnalysis > summary,
+.tokenAnalysis .tokenLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lw-ink);
+  font-size: var(--lw-size-13);
+  line-height: 1.55;
+  min-height: 26px;
+}
+.tokenAnalysis > summary {
+  flex-wrap: wrap;
+  font-size: var(--lw-size-14);
+}
+.tokenAnalysis summary::before,
+.tokenAnalysis .tokenLine::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  margin: 0 3px 0 1px;
+}
+.tokenAnalysis summary::before,
+.tokenAnalysis summary.tokenLine::before {
+  border-bottom: 1.5px solid var(--lw-primary);
+  border-right: 1.5px solid var(--lw-primary);
+  transform: rotate(-45deg);
+}
+.tokenAnalysis[open] > summary::before,
+.tokenSection[open] > summary.tokenLine::before {
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.tokenAnalysis > summary strong {
+  color: var(--lw-primary);
+  margin-left: auto;
+  font-size: inherit;
+}
+.tokenRows {
+  padding: 7px 0;
+  margin-top: 6px;
+  border-top: 1px solid var(--lw-line);
+}
+.tokenChildren {
+  padding: 2px 0 4px 9px;
+  margin-left: 5px;
+  border-left: 1px solid var(--lw-border);
+}
+.tokenChildren .tokenLine,
+.tokenPercent {
+  color: var(--lw-secondary);
+}
+.tokenAnalysis .tokenLine:hover {
+  color: var(--lw-primary);
+}
+.tokenLabel {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tokenCount,
+.tokenPercent {
+  text-align: right;
+  flex: none;
+}
+.tokenCount {
+  min-width: 6ch;
+}
+.tokenPercent {
+  width: 6.5ch;
+}
+.tokenAnalysis progress {
+  appearance: none;
+  width: 24%;
+  height: 6px;
+  border: none;
+}
+.tokenAnalysis progress::-webkit-progress-bar {
+  background: var(--lw-border);
+  border-radius: 8px;
+}
+.tokenAnalysis progress::-webkit-progress-value {
+  background: var(--lw-primary);
+  border-radius: 8px;
+}
+.tokenAnalysis > small {
+  display: block;
+  color: var(--lw-secondary);
+  line-height: 1.65;
+  font-size: var(--lw-size-12);
+}
+@container (max-width:340px) {
+  .tokenAnalysis progress {
+    display: none;
+  }
+  .tokenAnalysis .tokenLine {
+    gap: 4px;
+  }
+}

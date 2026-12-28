@@ -1,0 +1,643 @@
+.toolWindow[data-id="chat"] > .body {
+  display: flex;
+  overflow: hidden;
+  padding: 0;
+}
+.toolWindow[data-id="chat"] > footer {
+  padding-block: 8px;
+}
+.talk {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  color: var(--lw-ink);
+  line-height: 1.65;
+  font-size: var(--lw-size-14);
+  overflow-wrap: anywhere;
+}
+.talk button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: center;
+  font-size: var(--lw-size-13);
+  padding: 5px 7px;
+  color: var(--lw-secondary);
+  line-height: 1.55;
+  min-width: 0;
+  flex-shrink: 0;
+}
+.talk button:hover {
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+}
+.talk button:focus-visible {
+  outline: 2px solid var(--lw-edge);
+}
+.talk button svg {
+  width: 15px;
+  height: 15px;
+}
+.talk button.talkGreen {
+  background: var(--green);
+  color: var(--lw-onPrimary);
+  padding: 6px 11px;
+}
+.talk button.talkGreen:hover {
+  background: color-mix(in srgb, var(--lw-primary) 89%, var(--lw-ink));
+}
+.talk button.talkStop,
+.talk .talkWarn {
+  color: var(--lw-danger);
+}
+.talk .talkWarn {
+  font-size: var(--lw-size-12);
+  display: block;
+  max-height: 68px;
+  overflow: auto;
+}
+.talk small {
+  font-size: var(--lw-size-12);
+  color: var(--lw-secondary);
+  line-height: 1.6;
+}
+.talk :is(button span, .talkTitle span, .talkMatches span, .talkBar strong) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.talk summary {
+  font-size: var(--lw-size-12);
+  cursor: pointer;
+  color: var(--lw-secondary);
+}
+.talk :is(input[type="search"], input:not([type]), select) {
+  border: 1px solid var(--lw-line);
+  border-radius: 7px;
+  color: var(--lw-ink);
+  min-width: 0;
+  padding: 7px 9px;
+  font: inherit;
+  font-size: var(--lw-size-13);
+  background: var(--lw-field);
+  width: 100%;
+  outline-color: var(--lw-edge);
+  margin: 0;
+}
+.talk
+  :is(
+    .talkRow,
+    .talkBar,
+    .talkTitle,
+    .talkVersions,
+    .talkActions,
+    .talkAuthor
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.talk .talkRow,
+.talk .talkBar {
+  justify-content: space-between;
+}
+.talk .talkBar {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+.talk .talkBar .talkOpen {
+  flex: 1;
+  justify-content: flex-start;
+  font-weight: 600;
+  padding-left: 3px;
+}
+.talk .talkBar select {
+  width: 145px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.talk .talkPersona {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  min-width: 0;
+}
+.talk .talkPersona label {
+  flex: none;
+}
+.talk .talkPersona select {
+  flex: 1;
+  padding: 6px;
+  text-overflow: ellipsis;
+}
+.talkCompact .talkPersona {
+  margin-bottom: 5px;
+  gap: 8px;
+}
+.talkCompact .talkPersona button {
+  padding-inline: 2px;
+  gap: 4px;
+  color: var(--green);
+}
+.assistant.chatMode .promptPicker label {
+  min-width: 52px;
+  font-size: var(--lw-size-13);
+}
+.talkWide .talkPersona {
+  flex: 0 0 255px;
+  margin-left: 6px;
+}
+.talkWide .talkPersona select {
+  padding: 7px 9px;
+}
+@media (max-width: 1120px) {
+  .talkWide .talkBar {
+    flex-wrap: wrap;
+  }
+  .talkWide .talkBar strong {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .talkWide .talkPersona {
+    flex: 1 0 100%;
+    margin-left: 0;
+  }
+}
+.talk .talkSide,
+.talk .talkCenter {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.talk .talkCenter,
+.talk .talkScroll,
+.talk .talkLog {
+  flex: 1;
+  min-height: 0;
+}
+.talk .talkSide {
+  padding: 18px;
+  width: clamp(188px, 18%, 240px);
+  background: var(--lw-rail);
+  gap: 14px;
+  overflow: auto;
+}
+.talk .talkSide.talkRefs {
+  width: clamp(230px, 25%, 340px);
+  background: var(--lw-canvas);
+  border-left: 1px solid var(--line);
+}
+.talk .talkSide .talkRow strong {
+  font-size: var(--lw-size-15);
+}
+.talk .talkScroll {
+  overflow: auto;
+}
+.talk .talkTitle {
+  padding: 4px;
+  margin: 4px 0;
+  border-radius: 8px;
+  gap: 1px;
+}
+.talk .talkTitle button {
+  padding: 6px 4px;
+}
+.talk .talkTitle button:first-child {
+  justify-content: flex-start;
+  flex: 1;
+}
+.talk .talkTitle:not(:hover, :focus-within, .isHere) button:not(:first-child) {
+  display: none;
+}
+.talk .talkTitle.isHere {
+  background: var(--lw-soft);
+}
+.talk .talkTitle.isHere button {
+  color: var(--green);
+}
+.talk .talkTitle button:not(:first-child) svg {
+  width: 13px;
+}
+.talk fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.talk label {
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--lw-size-13);
+  color: var(--lw-ink);
+  padding: 4px 0;
+}
+.talk label input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--green);
+}
+.talk .talkChecks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+}
+.talk .talkChecks label:has(input:disabled) {
+  color: var(--lw-secondary);
+  cursor: default;
+}
+.talk .talkPrevious {
+  margin-top: 8px;
+  padding: 6px 10px 9px;
+  background: var(--lw-soft);
+  border-radius: 8px;
+}
+.talk .talkPrevious input[type="number"] {
+  margin: 0;
+  width: 68px;
+  border: 1px solid var(--lw-border);
+  background: var(--lw-field);
+  color: var(--green);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font: inherit;
+  outline-color: var(--green);
+}
+.talk .talkPrevious small {
+  display: block;
+  color: var(--lw-secondary);
+}
+.talk .talkSmart,
+.talk .talkAuto {
+  margin-top: 10px;
+  font-weight: 600;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.talk .talkRefs fieldset .talkRow {
+  margin-top: 16px;
+  margin-bottom: 6px;
+  font-size: var(--lw-size-13);
+  min-height: 24px;
+}
+.talk .talkRefs fieldset select {
+  width: auto;
+}
+.talk .talkMatches {
+  margin-top: 6px;
+  max-height: 153px;
+  overflow: auto;
+}
+.talk .talkMatches small {
+  flex-shrink: 0;
+}
+.talk .talkRefs .summarize {
+  margin-top: 10px;
+  width: 100%;
+  border: 1px solid var(--line);
+}
+.talkModal {
+  width: min(580px, 92vw);
+  max-height: 87vh;
+  padding: 0;
+  background: var(--lw-canvas);
+  color: var(--lw-ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 14px 46px #17382925;
+}
+.talkModal[open] {
+  display: flex;
+  flex-direction: column;
+}
+.talkModal::backdrop {
+  background: #15281c48;
+}
+.talkModal > .talkRow {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 18px;
+}
+.talkModal .talkBody {
+  overflow: auto;
+  padding: 16px 20px;
+}
+.talk .talkModal .talkSide {
+  padding: 0;
+  width: 100%;
+  background: inherit;
+  border: 0;
+}
+.talkModal .talkTitle {
+  padding: 6px 8px;
+}
+.talk .talkModal .talkChecks {
+  grid-template-columns: 1fr 1fr;
+}
+.talk .talkPayload {
+  margin-top: 12px;
+  background: var(--lw-field);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+.talk .talkLog {
+  overflow: auto;
+  padding: 12px 3px 6px;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.talk .talkPost {
+  margin-bottom: 20px;
+}
+.talk .talkAuthor {
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 6px;
+  font-size: var(--lw-size-13);
+}
+.talk .talkAuthor > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.talk .talkAuthor > :is(svg, small, .talkVersions) {
+  flex: none;
+}
+.talk .talkPost.user {
+  justify-items: end;
+}
+.talk .talkPost.user .talkText {
+  background: var(--lw-soft);
+  color: var(--lw-ink);
+  padding: 10px 12px;
+  border-radius: 12px 0 12px 12px;
+  max-width: 96%;
+  width: fit-content;
+}
+.talk .talkText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.86;
+  color: var(--lw-ink);
+}
+.talk .talkActions,
+.talk .talkVersions {
+  gap: 2px;
+  flex-wrap: wrap;
+  font-weight: 400;
+  margin-top: 6px;
+  font-size: var(--lw-size-12);
+}
+.talk .talkActions button,
+.talk .talkVersions button {
+  padding: 4px;
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-12);
+}
+.talk .talkVersions {
+  margin-top: 0;
+}
+.talk .talkActions button svg {
+  width: 14px;
+  height: 14px;
+}
+.talk .talkPost textarea {
+  min-height: 116px;
+  resize: vertical;
+}
+.talk .talkCites {
+  margin-top: 10px;
+}
+.talk .talkSources {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 5px 0;
+}
+.talk .talkSources button,
+.talk .talkSources > span {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--lw-size-12);
+  max-width: 100%;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--lw-rail);
+  color: var(--lw-secondary);
+}
+.talk .talkSources button {
+  color: var(--green);
+  background: var(--lw-soft);
+  cursor: pointer;
+}
+.talk .talkSources button:hover {
+  background: var(--lw-hover);
+}
+.talk .talkStart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 14px 0;
+}
+.talk .talkStart strong {
+  font-size: var(--lw-size-16);
+}
+.talk .talkStart small {
+  margin-bottom: 9px;
+  max-width: 310px;
+}
+.talk .talkStart button {
+  border: 1px solid var(--line);
+  background: var(--lw-field);
+  padding: 7px 14px;
+  max-width: 100%;
+}
+.talk .talkStart button:hover {
+  border-color: var(--lw-border);
+  background: var(--lw-rail);
+}
+.talk .talkMark {
+  display: grid;
+  place-items: center;
+  background: var(--lw-soft);
+  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+  color: var(--green);
+}
+.talk .talkMark svg {
+  width: 23px;
+  height: 23px;
+}
+.talk .talkFoot {
+  position: relative;
+  margin-top: 4px;
+}
+.talk .talkUsage button,
+.talk .talkModel button {
+  padding: 4px 2px;
+  font-size: var(--lw-size-12);
+  color: var(--lw-secondary);
+  flex-shrink: 1;
+}
+.talk .talkModel small {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.talk .talkComposer {
+  position: relative;
+  border: 1px solid var(--lw-border);
+  background: var(--lw-field);
+  border-radius: 12px;
+  padding: 5px 7px 7px;
+  box-shadow: 0 3px 8px #254e3707;
+}
+.talk .talkComposer:focus-within {
+  border-color: var(--lw-edge);
+  box-shadow: 0 0 0 3px #cee7d644;
+}
+.talk .talkComposer .talkInput {
+  font: inherit;
+  line-height: 1.65;
+  min-height: 0;
+  height: 68px;
+  border: 0;
+  padding: 5px;
+  box-shadow: none;
+  margin: 0;
+  display: block;
+  resize: none;
+}
+.talk .talkComposer .talkRow {
+  gap: 0;
+}
+.talk .talkComposer button {
+  font-size: var(--lw-size-12);
+  padding: 5px 7px;
+}
+.talk .talkPopup {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  max-height: min(210px, 32vh);
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: var(--lw-field);
+  padding: 5px;
+  border-radius: 9px;
+  box-shadow: 0 6px 24px #19392b25;
+}
+.talk .talkPopup button {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.talk .talkPopup button small {
+  flex: none;
+}
+.talk .talkPopup button:first-child {
+  background: var(--lw-rail);
+}
+.talkWide .talkCenter {
+  background: var(--lw-paper);
+  padding: 12px clamp(12px, 2vw, 34px) 7px;
+  border-left: 1px solid var(--line);
+}
+.talkWide .talkLog {
+  padding: 18px 10px 6px 1px;
+  font-size: var(--lw-size-15);
+}
+.talkWide .talkPost {
+  margin-bottom: 28px;
+}
+.talkWide .talkPost.user .talkText {
+  padding: 12px 16px;
+  max-width: 88%;
+}
+.talkWide .talkActions {
+  gap: 8px;
+}
+.talkWide .talkComposer .talkInput {
+  height: 82px;
+}
+.talkWide .talkBar {
+  padding: 3px 0 12px;
+}
+.talkWide .talkStart strong {
+  font-size: 20px;
+}
+@media (max-width: 920px) {
+  .talkWide .talkSide {
+    padding: 10px;
+    width: 163px;
+  }
+  .talkWide .talkSide.talkRefs {
+    width: 212px;
+  }
+  .talkWide .talkActions {
+    gap: 3px;
+  }
+  .talkWide .talkBar select {
+    width: 100px;
+  }
+}
+.talk .talkText .talkCitation {
+  display: inline;
+  padding: 0 4px;
+  margin: 0 1px;
+  border-radius: 5px;
+  font-size: 0.87em;
+  line-height: 1.5;
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  vertical-align: 1px;
+  cursor: pointer;
+}
+.talk .talkText .talkCitation:hover,
+.talk .talkSources .talkCard:hover {
+  background: var(--lw-hover);
+  text-decoration: underline;
+}
+.talk .talkSample {
+  padding: 12px 14px;
+  background: var(--lw-rail);
+  border-radius: 8px;
+  margin: 10px 0 14px;
+  user-select: text;
+}
+.talk .talkModal {
+  white-space: normal;
+  font-size: var(--lw-size-14);
+  line-height: 1.65;
+}
+
+.talkWide[data-refs-open="false"] > .talkRefs {
+  display: none;
+}
+.talkWide .talkRefsToggle[aria-expanded="true"] {
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+}
+.talk .talkUsage {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.talk .talkUsage button:last-child {
+  flex-shrink: 1;
+  white-space: nowrap;
+}
+.talk .talkUsage button:last-child span {
+  font-variant-numeric: tabular-nums;
+}

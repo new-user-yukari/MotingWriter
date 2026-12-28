@@ -1,0 +1,43 @@
+{
+  "name": "moting-writer",
+  "version": "0.24.4",
+  "description": "本地小说编辑器。结合章节、批注和设定与 AI 讨论剧情，按细纲或粗稿创作正文。",
+  "main": "build/main.cjs",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "npm run test:unit && npm run build && electron smoke.cjs",
+    "build": "node build.mjs",
+    "test:save": "node --expose-gc benchSave.cjs",
+    "test:long": "node benchLong.cjs",
+    "test:balance": "esbuild src/marketBalance.ts --bundle --platform=node --outfile=node_modules/.cache/loreweaver/marketBalance.cjs && node node_modules/.cache/loreweaver/marketBalance.cjs",
+    "start": "npm run build && electron .",
+    "pack": "node build.mjs --pack",
+    "check": "tsc",
+    "test:unit": "node smokeSources.cjs && esbuild src/*.test.ts --bundle --platform=node --outdir=node_modules/.cache/loreweaver && node node_modules/.cache/loreweaver/chatBackend.test.js && node node_modules/.cache/loreweaver/chatModel.test.js && node node_modules/.cache/loreweaver/personaStore.test.js && node node_modules/.cache/loreweaver/accountBackup.test.js && node node_modules/.cache/loreweaver/manuscriptStore.test.js && node node_modules/.cache/loreweaver/promptGroups.test.js && node node_modules/.cache/loreweaver/library.test.js && node node_modules/.cache/loreweaver/integration.test.js && node node_modules/.cache/loreweaver/studio.test.js && node node_modules/.cache/loreweaver/plot.test.js && node node_modules/.cache/loreweaver/cast.test.js && node node_modules/.cache/loreweaver/coedit.test.js && node node_modules/.cache/loreweaver/work.test.js && node node_modules/.cache/loreweaver/editorOps.test.js && node node_modules/.cache/loreweaver/edition.test.js && node node_modules/.cache/loreweaver/writingStats.test.js && node node_modules/.cache/loreweaver/tutorial.test.js && node node_modules/.cache/loreweaver/accounts.test.js && node node_modules/.cache/loreweaver/chapterOps.test.js && node node_modules/.cache/loreweaver/versionDiff.test.js && node node_modules/.cache/loreweaver/safety.test.js && node node_modules/.cache/loreweaver/shelfModel.test.js && node node_modules/.cache/loreweaver/author.test.js && node node_modules/.cache/loreweaver/achievements.test.js && node node_modules/.cache/loreweaver/fishing.test.js && node node_modules/.cache/loreweaver/room.test.js && node node_modules/.cache/loreweaver/upgrade.test.js && node node_modules/.cache/loreweaver/town.test.js && node node_modules/.cache/loreweaver/market.test.js && node node_modules/.cache/loreweaver/contracts.test.js && node node_modules/.cache/loreweaver/wealth.test.js && node node_modules/.cache/loreweaver/economy.test.js && node node_modules/.cache/loreweaver/blackjack.test.js && node node_modules/.cache/loreweaver/listings.test.js && node node_modules/.cache/loreweaver/mountain.test.js && node node_modules/.cache/loreweaver/mountainEvents.test.js && node node_modules/.cache/loreweaver/wallet.test.js && node node_modules/.cache/loreweaver/press.test.js && node node_modules/.cache/loreweaver/serials.test.js && node node_modules/.cache/loreweaver/fanService.test.js && node node_modules/.cache/loreweaver/checkPacks.test.js && node node_modules/.cache/loreweaver/workspaceLayout.test.js && node node_modules/.cache/loreweaver/appearance.test.js && node node_modules/.cache/loreweaver/longBook.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "productName": "MotingWriter",
+  "devDependencies": {
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-placeholder": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.94.0",
+    "pe-library": "^2.0.3",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "resedit": "^3.1.1",
+    "typescript": "^7.1.2"
+  }
+}

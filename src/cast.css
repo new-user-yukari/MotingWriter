@@ -1,0 +1,384 @@
+.toolWindow[data-id="cast"] > .body {
+  padding: 0;
+  overflow: hidden;
+}
+.toolWindow[data-id="cast"] > header {
+  padding-block: 14px;
+}
+.toolWindow[data-id="cast"] > footer {
+  padding-block: 8px;
+}
+.newChange {
+  margin-left: auto;
+}
+.collectionActions .openCast {
+  color: var(--lw-primary);
+  border: 1px solid var(--lw-border);
+  padding: 8px 15px;
+  white-space: nowrap;
+}
+.castDesk {
+  height: 100%;
+  display: grid;
+  grid-template-columns: clamp(178px, 22%, 268px) minmax(0, 1fr);
+  color: var(--lw-ink);
+  background: var(--lw-canvas);
+  line-height: 1.65;
+}
+.castNav,
+.castMain {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+}
+.castNav {
+  background: var(--lw-rail);
+  border-right: 1px solid var(--line);
+  padding: 20px 12px;
+  gap: 14px;
+}
+.castDesk :is(input:not([type="checkbox"]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+  background: var(--lw-field);
+  border: 1px solid var(--lw-border);
+  border-radius: 8px;
+  color: var(--lw-ink);
+  font: inherit;
+  font-size: var(--lw-size-14);
+  text-overflow: ellipsis;
+}
+.castDesk :is(button, select) {
+  font-size: var(--lw-size-14);
+}
+.castDesk input[type="checkbox"] {
+  accent-color: var(--green);
+}
+.castNav button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 0 0 6px;
+  padding: 10px 14px;
+}
+.castNav :is(b, small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.castNav button[aria-pressed="true"] {
+  background: var(--lw-hover);
+  color: var(--green);
+}
+.castTabs {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0 22px;
+  background: var(--lw-paper);
+  border-bottom: 1px solid var(--line);
+}
+.castTabs button {
+  padding: 13px 7px;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+}
+.castTabs button[aria-pressed="true"] {
+  border-color: var(--green);
+  font-weight: 600;
+  color: var(--green);
+}
+.castScroll {
+  padding: 21px 26px;
+}
+.castContent {
+  max-width: 915px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.castDesk :is(h2, h3) {
+  margin: 0;
+  line-height: 1.5;
+}
+.castDesk h2 {
+  font-size: 21px;
+}
+.castContent > h3 {
+  margin: 20px 0 10px;
+}
+.castDesk p {
+  white-space: pre-wrap;
+  font-size: var(--lw-size-15);
+  margin: 9px 0;
+  user-select: text;
+}
+.castContent > p {
+  font-size: var(--lw-size-14);
+  color: var(--lw-secondary);
+}
+.castRow,
+.castEdge,
+.castCut label,
+.castQuery label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.castRow {
+  flex-wrap: wrap;
+}
+.castCut,
+.castQuery {
+  margin-bottom: 18px;
+}
+.castCut label,
+.castQuery label {
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-14);
+  white-space: nowrap;
+  gap: 8px;
+}
+.castCut label:first-child,
+.castQuery input[type="search"] {
+  flex: 1;
+  max-width: 490px;
+  min-width: 140px;
+}
+.castCut input[type="number"] {
+  width: 100px;
+}
+.castCut button,
+.changeCard button,
+.castBadge {
+  font-size: var(--lw-size-13);
+  padding: 5px 10px;
+  color: var(--green);
+  background: var(--lw-soft);
+  border-radius: 7px;
+}
+.changeCard button {
+  margin-left: 5px;
+}
+.castCard,
+.castEdge,
+.castBlank {
+  background: var(--lw-paper);
+  border: 1px solid var(--lw-line);
+  border-radius: 13px;
+  padding: 17px 21px;
+  margin: 0 0 13px;
+}
+.castCard strong {
+  font-size: var(--lw-size-16);
+}
+.castCard blockquote {
+  padding: 9px 14px;
+  margin: 10px 0;
+  border-left: 3px solid var(--lw-border);
+  background: var(--lw-rail);
+  font-size: var(--lw-size-14);
+  white-space: pre-wrap;
+  user-select: text;
+}
+.castCard small {
+  white-space: pre-wrap;
+}
+.castCard > small {
+  display: block;
+  margin: 6px 0;
+}
+.castCard .castRow select {
+  width: auto;
+  max-width: 230px;
+}
+.castFacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin: 12px 0;
+}
+.castFacts b,
+.castFacts small {
+  display: block;
+}
+.castFacts b {
+  font-size: var(--lw-size-15);
+}
+.castFacts button {
+  background: var(--lw-soft);
+  color: var(--green);
+  padding: 12px 8px;
+}
+.castBlank {
+  text-align: center;
+  padding-block: 44px;
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-14);
+}
+.castEdge {
+  gap: 18px;
+  background: var(--lw-field);
+}
+.castEdge b,
+.castEdge button {
+  border-radius: 30px;
+  padding: 9px 14px;
+  text-align: center;
+  width: 24%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.castEdge b {
+  color: var(--lw-onPrimary);
+  background: var(--green);
+}
+.castEdge button {
+  background: var(--lw-soft);
+  color: var(--green);
+  font-weight: bold;
+}
+.castEdge div {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: var(--lw-size-14);
+}
+.castEdge span {
+  display: block;
+  color: var(--lw-secondary);
+  padding: 5px;
+}
+.castEdge span:first-child {
+  border-bottom: 1px solid var(--lw-edge);
+  color: var(--lw-primary);
+}
+.castInvalid,
+.castWarn {
+  background: var(--lw-warning);
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  color: var(--lw-gold);
+}
+.castDesk summary {
+  cursor: pointer;
+  font-size: var(--lw-size-14);
+}
+.castInvalid .castCard {
+  margin-top: 8px;
+}
+.castDialog {
+  width: min(620px, 94vw);
+  border: 0;
+  border-radius: 16px;
+  max-height: 92vh;
+  padding: 0;
+  background: var(--lw-paper);
+  color: var(--lw-ink);
+}
+.castDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.castDialog::backdrop {
+  background: #173b2b5e;
+}
+.castFields {
+  padding: 18px 22px;
+}
+.castFields label,
+.castPair label {
+  display: block;
+  min-width: 0;
+  font-size: var(--lw-size-14);
+  font-weight: 500;
+  margin-bottom: 13px;
+}
+.castFields label :is(input, textarea, select),
+.castPair select {
+  display: block;
+  margin-top: 4px;
+}
+.castPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.castCard .castPair {
+  margin-top: 12px;
+}
+.castDialog .dialogTop,
+.castDialog .dialogFoot {
+  padding: 13px 22px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.castDialog .dialogFoot {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+}
+.castDialog .castRemove {
+  margin-right: auto;
+  color: var(--lw-danger);
+}
+.castHint {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--lw-gold);
+  background: var(--lw-warning);
+  padding: 8px 11px;
+  border-radius: 7px;
+  margin: 6px 0;
+  line-height: 1.55;
+}
+@media (max-width: 900px) {
+  .castTabs {
+    gap: 4px 7px;
+    padding: 0 11px;
+  }
+  .castTabs button {
+    padding: 12px 5px;
+    font-size: var(--lw-size-13);
+  }
+  .castScroll {
+    padding: 15px;
+  }
+  .castCard,
+  .castEdge {
+    padding: 13px 15px;
+  }
+  .castCut label:first-child {
+    max-width: 270px;
+  }
+  .castRow {
+    gap: 7px;
+  }
+  .castEdge {
+    gap: 5px;
+  }
+  .castEdge b,
+  .castEdge button {
+    padding: 8px;
+    font-size: var(--lw-size-14);
+  }
+  .castFacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .castCut label {
+    font-size: var(--lw-size-13);
+    gap: 4px;
+  }
+  .castCut input[type="number"] {
+    width: 81px;
+  }
+  .collectionActions .openCast {
+    font-size: var(--lw-size-13);
+    padding: 7px 8px;
+  }
+}

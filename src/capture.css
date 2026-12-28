@@ -1,0 +1,58 @@
+.takeMenu {
+  width: min(480px, 89vw);
+  max-height: 85vh;
+  overflow: auto;
+  box-sizing: border-box;
+  background: var(--lw-paper);
+  color: var(--lw-ink);
+  padding: 21px 24px;
+  border: 0;
+  border-radius: 15px;
+  box-shadow: 0 12px 42px #16352e22;
+  line-height: 1.65;
+  font-size: var(--lw-size-15);
+}
+.takeMenu::backdrop {
+  background: #1e342e55;
+}
+.takeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.takeMenu blockquote {
+  margin: 14px 0;
+  background: var(--lw-rail);
+  padding: 12px 15px;
+  border-radius: 9px;
+  overflow: auto;
+  white-space: pre-wrap;
+  max-height: 145px;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.takeMenu .takeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 5px 0 14px;
+}
+.takeMenu .takeGrid button,
+.talk .takeMenu .takeGrid button {
+  padding: 7px 9px;
+  border: 1px solid var(--lw-line);
+  font-size: var(--lw-size-14);
+  margin: 0;
+  color: var(--green);
+}
+.takeMenu input {
+  padding: 9px;
+}
+.talk .talkPost.fromCollection {
+  outline: 2px solid var(--lw-edge);
+  outline-offset: 5px;
+  border-radius: 9px;
+}
+.talk .talkPost .talkText {
+  user-select: text;
+}

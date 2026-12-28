@@ -1,0 +1,277 @@
+.ctSummary,
+.ctColumns,
+.ctFigures,
+.limitInputs,
+.contractGears {
+  display: grid;
+  gap: 12px;
+}
+.ctSummary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: linear-gradient(108deg, var(--lw-soft), var(--lw-canvas));
+  border: 1px solid var(--lw-line);
+  padding: 17px 22px;
+  border-radius: 13px;
+  margin-bottom: 18px;
+}
+.ctSummary strong,
+.ctFigures b {
+  display: block;
+  margin-top: 5px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.ctSummary strong {
+  font-size: 21px;
+  color: var(--lw-primary);
+}
+.ctSummary small,
+.ctEmpty small {
+  color: var(--sub);
+  font-size: var(--lw-size-13);
+}
+.ctColumns {
+  grid-template-columns: minmax(344px, 0.9fr) minmax(0, 1.3fr);
+  gap: 18px;
+  align-items: start;
+}
+.contractsView h3,
+.ctRepay,
+.contractQuote,
+.ctActions,
+.marginField,
+.contractSide button,
+.newContract .townBetween button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.contractsView h3 svg,
+.contractSide svg,
+.newContract button svg {
+  width: 17px;
+  height: 17px;
+}
+.contractsView h3 svg {
+  color: var(--lw-secondary);
+}
+.contractQuote,
+.contractSide,
+.contractGears,
+.marginField,
+.limitInputs {
+  margin: 12px 0;
+}
+.contractsView input,
+.contractQuote select {
+  min-width: 0;
+  border: 1px solid var(--lw-line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--lw-paper);
+  color: inherit;
+  font-size: var(--lw-size-14);
+}
+.contractsView input:focus,
+.contractQuote select:focus {
+  outline: 2px solid var(--lw-edge);
+}
+.contractQuote select,
+.marginField input,
+.contractSide button {
+  flex: 1;
+}
+.contractQuote b {
+  font-size: 22px;
+  font-weight: 500;
+}
+.contractSide button {
+  justify-content: center;
+  gap: 4px;
+  font-size: var(--lw-size-14);
+}
+.contractSide [aria-pressed="true"][data-direction="short"],
+.contractsView em[data-side="short"] {
+  color: var(--lw-danger);
+  background: var(--lw-error);
+}
+.contractSide [aria-pressed="true"][data-direction="long"] {
+  background: var(--lw-hover);
+  color: var(--lw-primary);
+}
+.contractGears {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+.contractGears button {
+  padding: 7px 1px;
+  font-size: var(--lw-size-13);
+  border: 1px solid var(--lw-line);
+  justify-content: center;
+}
+.contractGears button[aria-pressed="true"] {
+  border-color: var(--lw-primary);
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  font-weight: 600;
+}
+.marginField,
+.limitInputs label {
+  font-size: var(--lw-size-13);
+  color: var(--lw-ink);
+}
+.limitInputs {
+  grid-template-columns: 1fr 1fr;
+}
+.limitInputs input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.riskBox {
+  background: var(--lw-rail);
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-13);
+}
+.riskBox div {
+  display: flex;
+  justify-content: space-between;
+  line-height: 2;
+}
+.riskBox b {
+  font-weight: 550;
+  color: var(--lw-ink);
+}
+.riskBox div:last-child b,
+.ctLoss,
+.ctSummary .ctLoss,
+.contractsView p.ctLoss,
+.contractsView .ctBankrupt,
+.ctDebt h3 svg,
+.ctRules h3 svg {
+  color: var(--lw-danger);
+}
+.ctGain {
+  color: var(--lw-gain);
+}
+.townPage .openContract[data-side="long"] {
+  background: var(--lw-gain);
+}
+.townPage .openContract {
+  width: 100%;
+  padding: 11px;
+  margin-top: 9px;
+  justify-content: center;
+}
+.townPage .openContract[data-side="short"] {
+  background: var(--lw-danger);
+  color: var(--lw-onPrimary);
+}
+.ctPosition,
+.ctRecord {
+  padding: 12px 0 3px;
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  font-size: var(--lw-size-14);
+}
+.ctPosition em {
+  margin-left: 5px;
+}
+.ctPosition small,
+.ctRecord small,
+.ctDebt small {
+  line-height: 1.8;
+}
+.ctFigures {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 12px 0 8px;
+  background: var(--lw-rail);
+  padding: 12px;
+  border-radius: 10px;
+}
+.ctFigures b {
+  margin-top: 1px;
+}
+.ctActions {
+  justify-content: flex-end;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.ctActions button,
+.ctRepay button {
+  padding: 8px 12px;
+  font-size: var(--lw-size-13);
+}
+.ctActions .closeContract {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}
+.ctEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 4px;
+  gap: 10px;
+  line-height: 1.8;
+}
+.ctEmpty svg {
+  width: 38px;
+  height: 38px;
+  stroke-width: 1.3;
+  color: var(--lw-secondary);
+}
+.ctEmpty strong {
+  color: var(--lw-primary);
+  font-weight: 500;
+}
+.ctRules summary {
+  cursor: pointer;
+  margin-top: 12px;
+  font-size: var(--lw-size-13);
+  color: var(--lw-primary);
+}
+.ctRepay {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.ctRepay input {
+  max-width: 170px;
+}
+.ctDebt.hubPanel {
+  border-color: var(--lw-gold);
+  background: var(--lw-warning);
+}
+@container (max-width:840px) {
+  .ctColumns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ctSummary {
+    padding: 14px;
+    gap: 8px;
+  }
+  .ctSummary strong {
+    font-size: var(--lw-size-18);
+  }
+  .ctSummary small {
+    font-size: var(--lw-size-12);
+  }
+  .townNav small {
+    margin-left: auto;
+  }
+  .ctEmpty {
+    padding: 15px 0;
+  }
+}
+@container (max-width:590px) {
+  .ctSummary {
+    grid-template-columns: 1fr 1fr;
+  }
+  .townNav small {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

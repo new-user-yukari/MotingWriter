@@ -1,0 +1,158 @@
+.talk .workBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin: 0 0 4px;
+}
+.talk .talkFoot .workBar select[aria-label] {
+  width: auto;
+  padding: 3px 6px;
+  font-size: var(--lw-size-12);
+  background: var(--lw-canvas);
+}
+.talk .workBar button {
+  font-size: var(--lw-size-12);
+  padding: 3px 8px;
+  margin-left: auto;
+}
+.talk .workTip {
+  display: block;
+  margin: 1px 0 5px;
+}
+.talk .workReviewBody {
+  font-size: var(--lw-size-14);
+  line-height: 1.6;
+}
+.talk .workRow {
+  display: grid;
+  gap: 4px;
+  margin: 14px 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--lw-line);
+  background: var(--lw-field);
+}
+.talk .workRow label {
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+}
+.talk .workRow textarea,
+.talk .workBefore {
+  font: inherit;
+  white-space: pre-wrap;
+  max-height: 14em;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 6px;
+  color: inherit;
+  background: var(--lw-rail);
+  border: 1px solid var(--lw-border);
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.talk .workBefore {
+  background: var(--lw-rail);
+  border-color: var(--lw-line);
+  resize: none;
+}
+.talk .workRow textarea:disabled {
+  opacity: 0.58;
+}
+.talk .workReviewBody .workFooter {
+  position: sticky;
+  bottom: -16px;
+  padding: 12px 0;
+  background: var(--lw-canvas);
+  border-top: 1px solid var(--lw-line);
+}
+.talk .workReviewBody .workUndo,
+.talk .workReviewBody .workDiscard {
+  color: var(--lw-gold);
+}
+.talk .workRow input[type="checkbox"] {
+  width: 15px;
+  flex: none;
+  accent-color: var(--green);
+}
+.talk .workSummary {
+  display: block;
+  max-height: 62px;
+  overflow: auto;
+}
+.talk .workBar .workScope {
+  margin-left: 0;
+  background: var(--lw-rail);
+  color: var(--lw-primary);
+}
+.talk .workSteps {
+  margin-block: 5px;
+  color: var(--lw-ink);
+  font-size: var(--lw-size-13);
+}
+.talk .workSteps > div {
+  border-left: 2px solid var(--lw-border);
+  padding-left: 10px;
+  margin: 7px 0;
+}
+.talk .workSteps summary {
+  font-size: var(--lw-size-12);
+}
+.talk .scopePicker {
+  display: grid;
+  gap: 14px;
+}
+.talk .scopePicker p {
+  margin: 0;
+}
+.talk .scopePicker > div:first-of-type {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.talk .scopePicker label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  border-radius: 7px;
+  padding: 8px;
+  background: var(--lw-rail);
+}
+.talk .scopePicker input {
+  width: auto;
+  accent-color: var(--green);
+}
+.talk .rowLock {
+  font-size: var(--lw-size-12);
+  padding: 3px 8px;
+  border: 1px solid var(--lw-line);
+}
+.talk .rowLock[aria-pressed="true"] {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}
+.talk .workRow[data-stale="true"] {
+  border-color: var(--lw-gold);
+  background: var(--lw-canvas);
+}
+.talk .workPatch > div {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 9em;
+  background: var(--lw-canvas);
+  border-radius: 6px;
+  padding: 10px;
+}
+.talk .workPatch del {
+  background: var(--lw-error);
+  color: var(--lw-danger);
+}
+.talk .workPatch ins {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  font-weight: 600;
+  text-decoration: none;
+}

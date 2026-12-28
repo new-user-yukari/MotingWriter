@@ -1,0 +1,175 @@
+.roundDialog {
+  width: min(550px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 21px;
+  border-radius: 14px;
+  border: 1px solid var(--lw-border);
+  background: var(--lw-paper);
+  color: var(--lw-ink);
+  box-shadow: 0 14px 55px #15312733;
+}
+.roundDialog::backdrop {
+  background: #142f2459;
+}
+.roundDialog form,
+.rdOverview[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rdLine,
+.rdNav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rdLine b {
+  font-size: var(--lw-size-17);
+}
+.rdLine > button:last-child:not(.primary),
+.rdLine > small:first-child {
+  margin-left: auto;
+}
+.rdLine > small:first-child {
+  margin-left: 0;
+  margin-right: auto;
+}
+.rdLine select {
+  flex: 1;
+}
+.roundDialog input:not([type="checkbox"]),
+.roundDialog select {
+  padding: 9px 12px;
+  min-width: 0;
+  font: inherit;
+  background: var(--lw-field);
+  border: 1px solid var(--lw-border);
+  color: inherit;
+  border-radius: 8px;
+}
+.roundDialog .rdModes {
+  flex-wrap: wrap;
+}
+.roundDialog .rdModes button {
+  flex: 1;
+  white-space: nowrap;
+  padding: 7px;
+}
+.rdPick {
+  overflow: auto;
+  max-height: 38vh;
+}
+.rdPick label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.rdPick label:hover {
+  background: var(--lw-rail);
+}
+.rdPick input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--lw-primary);
+}
+.rdNav {
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-block: -5px;
+}
+.rdNav button,
+.roundTools .reviewOverview {
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+}
+.rdNav .rdPending,
+.rdFlag {
+  color: var(--lw-gold);
+}
+.rdFlag {
+  font-style: normal;
+  white-space: nowrap;
+  font-size: var(--lw-size-12);
+}
+.rdNav .confirmReview {
+  margin-left: auto;
+}
+.rdOverview {
+  width: min(870px, 94vw);
+}
+.rdOverview .rdLine {
+  flex-wrap: wrap;
+}
+.rdOverview .rdFilters select {
+  max-width: 140px;
+  padding: 7px;
+}
+.rdTotals {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  padding: 10px 14px;
+  border-radius: 9px;
+}
+.rdTable {
+  overflow: auto;
+  max-height: 53vh;
+  min-height: 110px;
+}
+.rdTable table {
+  width: 100%;
+  border-spacing: 0;
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rdTable th,
+.rdTable td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--lw-line);
+}
+.rdTable th {
+  position: sticky;
+  top: 0;
+  background: var(--lw-rail);
+  font-weight: 500;
+  color: var(--lw-secondary);
+}
+.rdTable :is(th, td):first-child {
+  white-space: normal;
+  text-align: left;
+  min-width: 100px;
+  max-width: 225px;
+  overflow-wrap: anywhere;
+}
+.rdTable td:nth-child(3) {
+  color: var(--lw-primary);
+}
+.rdTable td:nth-child(4) {
+  color: var(--lw-danger);
+}
+.rdTable button {
+  padding: 5px;
+  color: var(--lw-primary);
+}
+.rdTable tr:hover {
+  background: var(--lw-rail);
+}
+@media (max-width: 760px) {
+  .rdOverview {
+    padding: 12px;
+  }
+  .rdTable th,
+  .rdTable td {
+    padding: 6px 4px;
+    font-size: var(--lw-size-13);
+  }
+  .rdNav button {
+    padding: 5px 7px;
+    font-size: var(--lw-size-13);
+  }
+}

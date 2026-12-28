@@ -1,0 +1,297 @@
+.notesViews {
+  margin-left: auto;
+  flex: none;
+}
+.notesPage {
+  height: 100%;
+}
+.roundDesk,
+.reviewChapters,
+.reviewItems {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 10px;
+}
+.roundDesk {
+  height: 100%;
+  gap: 14px;
+}
+.roundTools,
+.roundTools form,
+.roundLinks,
+.roundSummary,
+.roundFilter,
+.roundChapter,
+.reviewTarget,
+.revisionTask > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.roundDesk button,
+.roundDesk select,
+.roundDesk input {
+  font-size: var(--lw-size-14);
+  padding: 7px 10px;
+  min-width: 0;
+}
+.roundDesk select {
+  border: 1px solid var(--lw-border);
+  border-radius: 7px;
+  font: inherit;
+  color: inherit;
+  background: var(--lw-field);
+  text-overflow: ellipsis;
+}
+.roundDesk small {
+  color: var(--lw-secondary);
+  line-height: 1.6;
+  font-size: var(--lw-size-13);
+}
+.roundTools,
+.roundLinks,
+.roundSummary,
+.reviewTarget,
+.revisionTask > div {
+  flex-wrap: wrap;
+}
+.roundTools {
+  gap: 5px;
+}
+.roundTools select {
+  width: min(230px, 36vw);
+  font-weight: 600;
+}
+.roundTools form {
+  flex: 1;
+  min-width: min(335px, 100%);
+}
+.roundTools form input {
+  flex: 1;
+}
+.roundTools form button {
+  flex: none;
+}
+.roundLinks {
+  margin-left: auto;
+  gap: 2px;
+}
+.roundLinks button,
+.reviewTarget button {
+  color: var(--lw-primary);
+}
+.roundTools .addReviewRound,
+.roundDesk .finishTask {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}
+.roundSummary {
+  border-radius: 10px;
+  background: var(--lw-soft);
+  padding: 11px 15px;
+  gap: 12px;
+  color: var(--lw-primary);
+}
+.roundSummary small {
+  margin-left: auto;
+}
+.roundSummary progress {
+  height: 7px;
+  appearance: none;
+  flex: 1;
+  min-width: 65px;
+  max-width: 280px;
+}
+.roundSummary progress::-webkit-progress-bar {
+  background: var(--lw-border);
+  border-radius: 8px;
+}
+.roundSummary progress::-webkit-progress-value {
+  background: var(--lw-primary);
+  border-radius: 8px;
+}
+.roundDesk .roundFeedback {
+  color: var(--lw-gold);
+}
+.roundColumns {
+  display: grid;
+  grid-template-columns: minmax(265px, 35%) minmax(0, 1fr);
+  flex: 1;
+  min-height: 175px;
+  gap: 18px;
+}
+.reviewChapters {
+  padding-right: 16px;
+  border-right: 1px solid var(--lw-line);
+}
+.roundFilter select {
+  flex: 1;
+}
+.roundList {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  overscroll-behavior: contain;
+}
+.roundChapter,
+.allReviewChapters {
+  border-radius: 8px;
+  width: 100%;
+}
+.roundChapter {
+  padding: 3px 6px;
+  gap: 4px;
+}
+.roundDesk .allReviewChapters {
+  justify-content: start;
+}
+.roundChapter[data-selected="true"],
+.allReviewChapters[aria-pressed="true"] {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  font-weight: 600;
+}
+.roundChapter input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--lw-primary);
+  cursor: pointer;
+  flex: none;
+}
+.roundChapter button {
+  justify-content: start;
+  flex: 1;
+  gap: 5px;
+  padding-inline: 5px;
+}
+.roundChapter span,
+.reviewTarget b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.roundChapter svg {
+  width: 13px;
+}
+.roundChapter b {
+  margin-left: auto;
+  color: var(--lw-gold);
+  font-size: var(--lw-size-13);
+}
+.reviewTarget b {
+  flex: 1;
+  font-size: var(--lw-size-16);
+}
+.reviewTarget small {
+  margin-right: auto;
+}
+.reviewTarget button,
+.revisionTask button {
+  font-size: var(--lw-size-13);
+  padding: 5px 9px;
+}
+.revisionTask {
+  padding: 14px 16px;
+  background: var(--lw-paper);
+  border-radius: 10px;
+  border: 1px solid var(--lw-line);
+  margin: 0 3px 10px 0;
+  overflow-wrap: anywhere;
+}
+.revisionTask p {
+  white-space: pre-wrap;
+  line-height: 1.75;
+  font-size: var(--lw-size-15);
+  margin: 10px 0;
+  user-select: text;
+}
+.revisionTask span {
+  font-size: var(--lw-size-13);
+  color: var(--lw-gold);
+  font-weight: 600;
+}
+.revisionTask[data-done="true"] span {
+  color: var(--lw-primary);
+}
+.revisionTask blockquote {
+  margin: 10px 0 13px;
+  border-left: 3px solid var(--lw-edge);
+  background: var(--lw-rail);
+  padding: 8px 12px;
+  color: var(--lw-secondary);
+  max-height: 135px;
+  overflow: auto;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.revisionTask > div:last-child {
+  justify-content: flex-end;
+}
+.reviewEmpty {
+  padding: 18px;
+  line-height: 1.8;
+  border: 1px dashed var(--lw-border);
+  border-radius: 10px;
+  color: var(--lw-secondary);
+}
+@media (max-width: 790px) {
+  .roundLinks {
+    margin-left: 0;
+  }
+  .roundDesk {
+    gap: 9px;
+  }
+  .roundColumns {
+    grid-template-columns: minmax(202px, 38%) minmax(0, 1fr);
+    gap: 10px;
+  }
+  .reviewChapters {
+    padding-right: 9px;
+  }
+  .roundFilter {
+    flex-wrap: wrap;
+  }
+  .roundFilter select {
+    padding-inline: 4px;
+    font-size: var(--lw-size-13);
+  }
+  .switches.notesViews button {
+    padding: 6px 9px;
+  }
+  .roundTools button {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 610px) {
+  .roundColumns {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+  }
+  .reviewChapters {
+    height: 225px;
+    border-right: 0;
+    padding-right: 0;
+  }
+  .reviewItems {
+    min-height: 250px;
+  }
+  .reviewItems .roundList {
+    flex: auto;
+  }
+  .roundDesk {
+    height: auto;
+  }
+  .toolWindow[data-id="notes"] header {
+    flex-wrap: wrap;
+  }
+  .roundSummary {
+    gap: 6px;
+  }
+  .toolWindow[data-id="notes"] .body {
+    padding: 12px;
+  }
+}

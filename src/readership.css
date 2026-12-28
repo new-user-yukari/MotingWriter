@@ -1,0 +1,349 @@
+.pressPage .readerHint,
+.pressPage .readerFeedback {
+  background: var(--lw-rail);
+  border-radius: 9px;
+  padding: 9px 14px;
+  margin: 12px 0 17px;
+  color: var(--lw-primary);
+}
+.pressPage .readerFeedback {
+  margin: 14px 0 10px;
+}
+.pressPage .readerFeedback summary,
+.readerHint summary,
+.readerHouses summary {
+  cursor: pointer;
+  color: var(--lw-primary);
+}
+.readerFeedback svg {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+  margin-right: 5px;
+  fill: #deba65;
+  stroke: #ad843f;
+}
+.pressPage .readerHint p {
+  font-size: var(--lw-size-13);
+  margin-bottom: 4px;
+}
+.readerDates,
+.readerChartSummary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.readerDates > div {
+  display: grid;
+  border: 1px solid var(--lw-border);
+  padding: 7px 10px;
+  background: var(--lw-paper);
+  border-radius: 7px;
+}
+.readerDates .selected {
+  border-color: var(--lw-primary);
+  background: var(--lw-soft);
+}
+.readerVoice {
+  display: grid;
+  grid-template-columns: 95px 100px 1fr;
+  padding: 8px 0;
+  border-top: 1px solid var(--lw-line);
+  gap: 5px;
+}
+.readerVoice:first-of-type {
+  margin-top: 8px;
+}
+.readerFeedback small,
+.legacyEdition {
+  display: block;
+  margin-top: 10px;
+}
+.readerModes,
+.readerModes small,
+.readerFilters,
+.readerHouses > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.readerModes,
+.readerHouses > div {
+  justify-content: space-between;
+}
+.readerModes {
+  margin-bottom: 18px;
+}
+.readerGrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+  align-items: start;
+}
+.readerGrid > div {
+  min-width: 0;
+}
+.readerGrid .hubPanel h3 svg {
+  color: var(--lw-secondary);
+}
+.readerTrendsList {
+  margin: 15px 0;
+}
+.readerTrendsList button {
+  width: 100%;
+  border: 1px solid transparent;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 38px 34px;
+  padding: 13px 14px;
+  align-items: center;
+  gap: 12px;
+  text-align: right;
+}
+.readerTrendsList button b {
+  text-align: left;
+  font-size: var(--lw-size-16);
+}
+.readerTrendsList button[aria-pressed="true"] {
+  background: var(--lw-soft);
+  border-color: var(--lw-edge);
+}
+.readerTrendsList button strong {
+  font-size: var(--lw-size-18);
+}
+.readerRise {
+  color: var(--lw-secondary);
+}
+.readerDrop {
+  color: var(--lw-danger);
+}
+.readerSpark {
+  color: var(--lw-secondary);
+  width: 100%;
+  height: 40px;
+}
+.readerFocus .pressLine button {
+  color: var(--lw-primary);
+  font-size: var(--lw-size-13);
+  background: var(--lw-soft);
+}
+.readerMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  background: var(--lw-warning);
+  padding: 14px 18px;
+  margin: 15px 0 21px;
+  border-radius: 9px;
+}
+.readerMetrics strong {
+  display: block;
+  color: var(--lw-gold);
+  font-size: 21px;
+  line-height: 1.4;
+}
+.readerMix {
+  display: grid;
+  grid-template-columns: 85px minmax(48px, 1fr) 39px minmax(152px, 48%);
+  font-size: var(--lw-size-13);
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+}
+.readerMix > div {
+  background: var(--lw-soft);
+  height: 7px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.readerMix > div span {
+  display: block;
+  height: 100%;
+  background: #578869;
+  border-radius: 4px;
+}
+.readerOffers {
+  margin: 10px 0 7px;
+  max-height: 215px;
+  overflow-y: auto;
+}
+.readerOffer,
+.readerRank {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.1fr;
+  align-items: center;
+  gap: 7px;
+  border-top: 1px solid var(--lw-line);
+  padding: 10px 0;
+}
+.readerOffer small {
+  text-align: right;
+}
+.readerFilters {
+  gap: 12px;
+  justify-content: space-between;
+}
+.readerFilters button,
+.readerModes button {
+  font-size: var(--lw-size-14);
+}
+.pressPage .readerFilters select {
+  margin: 0;
+  width: auto;
+  min-width: 124px;
+}
+.readerOwn {
+  border: 1px solid var(--lw-line);
+}
+.readerOwn[aria-pressed="true"] {
+  background: var(--lw-primary);
+  color: var(--lw-onPrimary);
+}
+.readerChartSummary {
+  background: var(--lw-rail);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 18px 0 12px;
+}
+.readerChartSummary small,
+.readerRank small {
+  display: block;
+  margin-top: 3px;
+  font-size: var(--lw-size-12);
+}
+.readerHouses {
+  margin-bottom: 12px;
+}
+.readerHouses > div {
+  max-width: 500px;
+  padding: 5px 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 45px;
+  text-align: right;
+}
+.readerHouses b {
+  text-align: left;
+}
+.readerRank {
+  grid-template-columns: 60px minmax(145px, 2fr) minmax(120px, 1.3fr) 65px 65px;
+  padding: 11px 14px;
+  gap: 10px;
+}
+.readerRank:nth-of-type(-n + 7) strong {
+  color: var(--lw-gold);
+}
+.readerRank strong {
+  color: var(--lw-secondary);
+  font:
+    600 18px Georgia,
+    serif;
+}
+.readerRank > :nth-last-child(-n + 2) {
+  text-align: right;
+}
+.readerRank em {
+  margin-left: 6px;
+}
+.readerMyBook {
+  white-space: normal;
+  text-align: left;
+  border: 1px solid var(--lw-border);
+  width: 100%;
+  background: var(--lw-rail);
+}
+.readerHead {
+  font-size: var(--lw-size-13);
+  color: var(--lw-secondary);
+  background: var(--lw-canvas);
+}
+.readerCharts > small {
+  margin-top: 12px;
+  display: block;
+}
+@container (max-width:930px) {
+  .readerMix {
+    grid-template-columns: 85px 1fr 39px;
+    gap: 3px 10px;
+    margin-top: 9px;
+  }
+  .readerMix small {
+    grid-column: 1/-1;
+  }
+  .readerTrendsList button {
+    grid-template-columns: 32px minmax(24px, 1fr) 33px 29px;
+    gap: 8px;
+    padding: 10px 7px;
+  }
+  .readerTrendsList button b,
+  .readerTrendsList button strong {
+    font-size: var(--lw-size-14);
+  }
+  .readerMetrics {
+    padding: 11px 14px;
+  }
+  .readerMetrics strong {
+    font-size: var(--lw-size-18);
+  }
+  .readerOffer {
+    grid-template-columns: 1fr 1fr;
+  }
+  .readerOffer small {
+    text-align: left;
+    grid-column: 1/-1;
+  }
+  .readerRank {
+    grid-template-columns: 38px minmax(122px, 2fr) 1.5fr 44px 44px;
+    padding: 10px;
+    gap: 7px;
+  }
+  .readerFilters {
+    gap: 6px;
+  }
+  .readerFilters button,
+  .readerModes button {
+    font-size: var(--lw-size-13);
+    padding: 7px;
+  }
+  .readerVoice {
+    grid-template-columns: 1fr 1fr;
+  }
+  .readerVoice span:last-child {
+    grid-column: 1/-1;
+  }
+  .pressPage .townNav button {
+    padding: 10px;
+  }
+  .readerGrid {
+    gap: 12px;
+  }
+}
+@container (max-width:700px) {
+  .readerGrid {
+    display: block;
+  }
+  .readerTrendsList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .readerTrendsList button {
+    padding: 6px;
+  }
+  .readerSpark {
+    height: 27px;
+  }
+  .readerRank {
+    font-size: var(--lw-size-13);
+  }
+  .readerChartSummary {
+    padding: 12px;
+  }
+  .readerChartSummary b {
+    font-size: var(--lw-size-13);
+  }
+  .pressPage .townNav button {
+    gap: 5px;
+    padding: 10px 7px;
+  }
+}

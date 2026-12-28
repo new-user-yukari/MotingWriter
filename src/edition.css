@@ -1,0 +1,401 @@
+.editionDialog,
+.continuousRead {
+  background: var(--lw-paper);
+  color: var(--lw-ink);
+  border: 1px solid var(--lw-line);
+  box-shadow: 0 15px 65px #102f2528;
+  line-height: 1.65;
+  padding: 0;
+}
+.editionDialog::backdrop,
+.continuousRead::backdrop {
+  background: #152c2440;
+}
+.editionDialog {
+  width: min(565px, 92vw);
+  max-height: 89vh;
+  border-radius: 16px;
+  overflow: auto;
+}
+.editionDialog fieldset {
+  border: 0;
+  padding: 20px 23px;
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+  margin: 0;
+}
+.ednTop,
+.ednLine,
+.ednFoot,
+.ednSwitch,
+.ednBounds,
+.editionDialog label,
+.readTop,
+.readBottom,
+.readControls,
+.readerAction,
+.readControls label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ednLine,
+.readControls,
+.ednFoot,
+.readerAction {
+  flex-wrap: wrap;
+}
+.ednTop {
+  padding: 14px 21px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--lw-size-17);
+}
+.ednTop button {
+  margin-left: auto;
+}
+.ednSwitch {
+  gap: 2px;
+  border-radius: 9px;
+  background: var(--lw-rail);
+  padding: 3px;
+  flex-wrap: wrap;
+}
+.ednSwitch button {
+  font-size: var(--lw-size-14);
+  padding: 6px 13px;
+  white-space: nowrap;
+}
+.ednSwitch [aria-pressed="true"] {
+  background: var(--lw-field);
+  color: var(--green);
+  box-shadow: 0 1px 4px #2345321a;
+  font-weight: 600;
+}
+.ednLine strong {
+  min-width: 44px;
+  font-size: var(--lw-size-14);
+}
+.ednLine label {
+  margin-left: auto;
+}
+.editionDialog label {
+  margin-block: 0;
+  font-size: var(--lw-size-14);
+  cursor: pointer;
+  gap: 6px;
+}
+.editionDialog input,
+.continuousRead input {
+  accent-color: var(--green);
+}
+.editionDialog select,
+.continuousRead select {
+  padding: 7px 10px;
+  border: 1px solid var(--lw-border);
+  border-radius: 7px;
+  min-width: 0;
+  background: var(--lw-field);
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.ednLine select,
+.ednBounds select {
+  flex: 1;
+}
+.ednChecks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+.ednSummary,
+.ednSaved {
+  padding: 14px;
+  background: var(--lw-rail);
+  border-radius: 10px;
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.ednSummary span {
+  font-size: var(--lw-size-13);
+}
+.ednSummary small {
+  color: var(--lw-secondary);
+}
+.ednWarn {
+  color: var(--lw-gold);
+  overflow-wrap: anywhere;
+}
+.ednSaved {
+  font-size: var(--lw-size-13);
+  user-select: text;
+}
+.ednFoot {
+  justify-content: end;
+}
+.ednFoot .primaryEdition,
+.readSave {
+  color: var(--lw-onPrimary);
+  background: var(--lw-primary);
+  padding: 8px 16px;
+}
+.ednFoot .primaryEdition:hover,
+.readSave:hover {
+  background: color-mix(in srgb, var(--lw-primary) 89%, var(--lw-ink));
+  color: var(--lw-onPrimary);
+}
+.continuousRead {
+  color-scheme: light;
+  --paper: #fbfbf8;
+  --ink: #26382f;
+  --muted: #617369;
+  --edge: #dfe7df;
+  --hover: #e7f0e9;
+  --accent: #286652;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.continuousRead[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.continuousRead[data-theme="暖黄"] {
+  --paper: #f7eedb;
+  --ink: #4c3d2b;
+  --muted: #86735b;
+  --edge: #e6d7bf;
+  --hover: #eee1c9;
+  --accent: #855e2e;
+}
+.continuousRead[data-theme="夜间"] {
+  --paper: #202a2b;
+  --ink: #d6dfda;
+  --muted: #a3b8af;
+  --edge: #394747;
+  --hover: #344744;
+  --accent: #9dd4bd;
+  color-scheme: dark;
+}
+.continuousRead button {
+  white-space: nowrap;
+  color: var(--accent);
+  gap: 6px;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+.continuousRead button:hover,
+.continuousRead button[aria-pressed="true"] {
+  background: var(--hover);
+}
+.continuousRead :is(select, input[type="text"], input:not([type])) {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  font: inherit;
+  padding: 7px;
+  border-radius: 7px;
+  margin: 0;
+}
+.continuousRead small {
+  color: var(--muted);
+}
+.readTop,
+.readBottom,
+.readControls,
+.readerAction {
+  flex: none;
+  min-width: 0;
+  padding: 10px clamp(15px, 3vw, 50px);
+  font-size: 14px;
+}
+.readTop,
+.readControls {
+  border-bottom: 1px solid var(--edge);
+}
+.readTop strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: 6px;
+}
+.readTop small {
+  margin-right: auto;
+  flex: none;
+}
+.readTop .readEdit {
+  background: var(--hover);
+}
+.readControls {
+  justify-content: center;
+  gap: 14px;
+}
+.readControls label {
+  font: inherit;
+  margin: 0;
+  gap: 7px;
+  color: var(--muted);
+}
+.readControls input[type="range"] {
+  width: 96px;
+}
+.readerFlow {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  outline: none;
+  overflow-anchor: none;
+  scrollbar-color: var(--edge) transparent;
+  user-select: text;
+}
+.readPage {
+  width: min(38em, 87%);
+  margin: auto;
+  font-family: var(--read-font), serif;
+  font-size: var(--read-size);
+  line-height: var(--read-line);
+  padding: 30px 0 70vh;
+  overflow-wrap: anywhere;
+}
+.readLeaf + .readLeaf {
+  margin-top: 3em;
+  border-top: 1px solid var(--edge);
+  padding-top: 3em;
+}
+.readHead {
+  margin-bottom: 1.5em;
+}
+.readHead small {
+  font:
+    14px/1.6 "Microsoft YaHei UI",
+    sans-serif;
+  letter-spacing: 0.1em;
+}
+.readHead h2 {
+  display: block;
+  font:
+    600 1.5em/1.55 var(--read-font),
+    serif;
+  margin: 0.32em 0;
+  color: inherit;
+}
+.readLeaf p {
+  font: inherit;
+  line-height: inherit;
+  min-height: 1em;
+  white-space: pre-wrap;
+  text-indent: 2em;
+  margin: 0.65em 0;
+  cursor: text;
+}
+.readLeaf mark {
+  background: #f2d48765;
+  color: inherit;
+  border-bottom: 1px solid #b8a064;
+  cursor: pointer;
+}
+.readLeaf mark[data-kind="书签"] {
+  background: #8ac9ee59;
+  border-color: #8eb1c9;
+}
+.readLeaf mark[data-done="true"] {
+  background: transparent;
+  border-bottom: 1px dashed var(--muted);
+}
+.readEnd,
+.readEmpty {
+  text-align: center;
+  color: var(--muted);
+  font: 14px/1.8 sans-serif;
+  padding: 40px 0;
+}
+.readBottom,
+.readerAction {
+  border-top: 1px solid var(--edge);
+  justify-content: center;
+}
+.readBottom select {
+  max-width: min(50vw, 400px);
+}
+.readerAction {
+  gap: 8px;
+}
+.readExcerpt {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 32%;
+  overflow: hidden;
+  color: var(--muted);
+}
+.readerAction input {
+  min-width: 120px;
+  flex: 1;
+  max-width: 520px;
+}
+.readerAction span {
+  max-width: 78%;
+  overflow-wrap: anywhere;
+  max-height: 5em;
+  overflow: auto;
+}
+.readerAction .readSave {
+  background: var(--accent);
+  color: var(--paper);
+}
+@container (max-width:805px) {
+  main > header .openPublish span,
+  main > header .openReading span {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .readTop,
+  .readBottom,
+  .readControls {
+    gap: 5px;
+    padding: 7px;
+    flex-wrap: wrap;
+  }
+  .continuousRead button {
+    padding-inline: 6px;
+  }
+  .readTop strong {
+    max-width: 26vw;
+  }
+  .ednSwitch button {
+    padding-inline: 7px;
+  }
+  .ednChecks {
+    grid-template-columns: 1fr;
+  }
+  .ednLine label {
+    margin-left: 0;
+  }
+}
+.projectSummary {
+  gap: 7px;
+}
+.projectSummary b {
+  margin-bottom: 4px;
+}
+.projectHint {
+  font-size: var(--lw-size-14);
+  color: var(--lw-ink);
+}
+.projectPreset small {
+  display: block;
+  margin: 4px 0 0 22px;
+}
+.projectPreset small:not(.ednWarn) {
+  color: var(--lw-secondary);
+}

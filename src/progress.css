@@ -1,0 +1,181 @@
+.progressDialog {
+  width: min(650px, 91vw);
+  height: min(640px, 86vh);
+  border: 1px solid var(--lw-border);
+  border-radius: 14px;
+  box-shadow: 0 16px 55px #132b2026;
+  padding: 20px;
+  background: var(--lw-paper);
+  color: var(--lw-ink);
+}
+.progressDialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.progressDialog::backdrop {
+  background: #15362745;
+}
+.phaseBar,
+.phaseList label,
+.phaseAll,
+.phaseBar label,
+.phaseList em {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--lw-size-14);
+}
+.phaseBar b {
+  font-size: 19px;
+}
+.phaseBar button {
+  margin-left: auto;
+}
+.phaseFilters input {
+  flex: 1;
+  min-width: 80px;
+}
+.phaseBar :is(select, input[type="search"]),
+.stageFilter {
+  border: 1px solid var(--lw-line);
+  border-radius: 7px;
+  background: var(--lw-field);
+  color: var(--lw-ink);
+  padding: 7px 10px;
+  font: inherit;
+  max-width: 45%;
+}
+.phaseList {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  border-block: 1px solid var(--line);
+}
+.phaseList label {
+  padding: 12px 6px;
+  cursor: pointer;
+}
+.phaseList label:has(:checked) {
+  background: var(--lw-rail);
+}
+.phaseList span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.phaseList small {
+  max-width: 25%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.phaseList em {
+  font-style: normal;
+  font-size: var(--lw-size-13);
+  min-width: 84px;
+  justify-content: end;
+}
+.phaseList svg {
+  width: 14px;
+}
+.progressDialog input[type="checkbox"] {
+  accent-color: var(--green);
+  width: 15px;
+  height: 15px;
+}
+.phaseApply {
+  background: var(--green);
+  color: var(--lw-onPrimary);
+}
+.phaseApply:hover {
+  background: color-mix(in srgb, var(--lw-primary) 89%, var(--lw-ink));
+  color: var(--lw-onPrimary);
+}
+.phaseError {
+  color: var(--lw-gold);
+}
+.phaseButton {
+  padding: 5px 7px;
+  font-size: var(--lw-size-12);
+  white-space: nowrap;
+}
+.stageFilter {
+  max-width: 100%;
+  font-size: var(--lw-size-12);
+  padding: 4px;
+  background: transparent;
+}
+.row .stageDot {
+  width: 22px;
+  flex: none;
+  padding: 3px 2px;
+  justify-content: center;
+  color: var(--lw-secondary);
+}
+.row .stageDot svg {
+  width: 14px;
+  height: 14px;
+}
+.row .stageDot[data-stage="已定稿"] {
+  color: var(--lw-primary);
+}
+.row .stageDot[data-stage="修订中"] {
+  color: var(--lw-gold);
+}
+.row .stageDot[data-stage="初稿完成"] {
+  color: var(--lw-blue);
+}
+.phaseHint {
+  background: var(--lw-warning);
+  color: var(--lw-gold);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  font-size: var(--lw-size-13);
+}
+.phaseHint button {
+  margin-left: auto;
+  font-size: var(--lw-size-12);
+  padding: 3px 8px;
+}
+.noteFields,
+.noteFields label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--lw-size-13);
+}
+.noteFields {
+  justify-content: space-between;
+  margin: 10px 0;
+}
+.noteFields select {
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  color: var(--green);
+  font: inherit;
+}
+.noteFields input[type="checkbox"] {
+  width: 15px;
+  accent-color: var(--green);
+}
+.ProseMirror mark[data-kind="书签"] {
+  background: var(--lw-info);
+  border-bottom: 2px solid var(--lw-edge);
+}
+.ProseMirror mark[data-kind="待修改"] {
+  background: var(--lw-warning);
+}
+.ProseMirror mark[data-kind="待核对"] {
+  background: var(--lw-error);
+}
+.ProseMirror mark[data-kind="灵感"] {
+  background: var(--lw-info);
+}
+.ProseMirror mark[data-done="true"] {
+  background: var(--lw-soft);
+  border-bottom: 1px dashed var(--lw-edge);
+}

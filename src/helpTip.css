@@ -1,0 +1,87 @@
+.mtHelp {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 5px;
+  font: normal var(--lw-size-14)/1.6 var(--lw-font);
+  letter-spacing: normal;
+  white-space: normal;
+}
+.mtHelp > button[data-help] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 6px;
+  color: var(--lw-secondary);
+  height: 24px;
+  width: 24px;
+  cursor: pointer;
+}
+.mtHelp > button[data-help]:hover,
+.mtHelp > button[data-help]:focus-visible {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}
+.mtHelp > button[data-help] svg {
+  height: 17px;
+  width: 17px;
+}
+.mtHelp .mtHelpBox {
+  margin: 0;
+  position: fixed;
+  inset: auto;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100vh - 20px);
+  width: 302px;
+  padding: 15px 17px;
+  border-radius: 12px;
+  border: 1px solid var(--lw-line);
+  box-shadow: 0 10px 35px #153d3329;
+  background: var(--lw-paper);
+  color: var(--lw-ink);
+  font: normal var(--lw-size-14)/1.7 var(--lw-font);
+  text-align: left;
+  white-space: normal;
+}
+.mtHelpBox:not(:popover-open) {
+  display: none !important;
+}
+.mtHelp .mtHelpBox:popover-open {
+  display: block;
+}
+.mtHelp .mtHelpBox > b {
+  display: block;
+  font-size: var(--lw-size-15);
+  margin: 0 0 5px;
+  color: var(--lw-primary);
+}
+.mtHelp .mtHelpBox > span {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  color: var(--lw-ink);
+}
+.mtHelp .mtHelpBox > button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--lw-soft);
+  border: 0;
+  color: var(--lw-primary);
+  font-size: var(--lw-size-13);
+  padding: 6px 10px;
+  border-radius: 7px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+.mtHelp .mtHelpBox > button svg {
+  width: 14px;
+  height: 14px;
+}
+[data-practice="true"] .mtHelp .mtHelpBox > button {
+  display: none;
+}

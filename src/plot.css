@@ -1,0 +1,662 @@
+.toolWindow[data-id="plot"] > .body {
+  padding: 0;
+  overflow: hidden;
+}
+.toolWindow[data-id="plot"] > header {
+  padding: 15px 23px;
+}
+.toolWindow[data-id="plot"] > footer {
+  padding: 8px 20px;
+}
+.plotActions,
+.pWrap,
+.pBetween,
+.pChoices,
+.plotTabs,
+.sheetFoot,
+.pInline,
+.pCheck,
+.pLines,
+.pSecrets,
+.pCandidate,
+.pAlertRow,
+.lineInfo h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.plotActions {
+  margin-left: auto;
+  flex: none;
+}
+.plotDesk {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--lw-canvas);
+  color: var(--lw-ink);
+  line-height: 1.7;
+}
+.plotTabs {
+  background: var(--lw-paper);
+  gap: 20px;
+  padding: 0 25px;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+}
+.plotTabs button {
+  padding: 12px 5px;
+  font-size: var(--lw-size-15);
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+.plotTabs [aria-pressed="true"] {
+  color: var(--green);
+  border-color: var(--green);
+  font-weight: 600;
+}
+.plotTabs span,
+.pTag,
+.pImportant,
+.pAttention {
+  padding: 2px 9px;
+  font-size: var(--lw-size-12);
+  background: var(--lw-soft);
+  border-radius: 22px;
+  color: var(--green);
+  line-height: 1.6;
+}
+.plotTabs span,
+.pAttention {
+  color: var(--lw-gold);
+  background: var(--lw-warning);
+}
+.pImportant {
+  color: var(--lw-danger);
+  background: var(--lw-rail);
+}
+.plotScroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.plotMain {
+  max-width: 1450px;
+  padding: 24px clamp(20px, 3vw, 42px);
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.plotMain p {
+  font-size: var(--lw-size-14);
+  margin: 6px 0;
+  white-space: pre-wrap;
+}
+.plotMain .pIntro {
+  color: var(--faint);
+  margin: 14px 0 20px;
+}
+.plotDesk :is(button, select, input, textarea) {
+  font-size: var(--lw-size-14);
+}
+.plotDesk button {
+  padding: 7px 11px;
+}
+.plotDesk .plotTabs button {
+  padding: 12px 5px;
+  font-size: var(--lw-size-15);
+}
+.plotDesk select,
+.plotDesk input:not([type="checkbox"]),
+.plotDesk textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--lw-line);
+  background: var(--lw-field);
+  border-radius: 8px;
+  width: 100%;
+  min-width: 0;
+  color: inherit;
+  text-overflow: ellipsis;
+  line-height: 1.6;
+}
+.plotDesk textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+.plotDesk select {
+  height: 39px;
+}
+.plotDesk :is(select, input, textarea):focus {
+  outline: 2px solid var(--lw-edge);
+  outline-offset: 1px;
+}
+.plotDesk .plotSearch {
+  max-width: 231px;
+}
+.plotDesk .pFilter,
+.plotDesk .pNav select {
+  max-width: 204px;
+}
+.pBetween {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.pWrap,
+.pChoices {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pChoices {
+  padding: 4px;
+  background: var(--lw-soft);
+  border-radius: 10px;
+}
+.pChoices button {
+  font-size: var(--lw-size-14);
+  padding: 6px 12px;
+}
+.pChoices [aria-pressed="true"] {
+  color: var(--lw-primary);
+  background: var(--lw-field);
+  box-shadow: 0 1px 3px #1b483019;
+  font-weight: 600;
+}
+.pWrap button,
+.hookFoot button,
+.lineInfo button,
+.pEvent > button:last-child,
+.plotDesk summary {
+  font-size: var(--lw-size-13);
+  color: var(--green);
+}
+.pWrap button {
+  padding: 5px 9px;
+  border: 1px solid var(--lw-line);
+}
+.pWrap [aria-pressed="true"] {
+  background: var(--lw-soft);
+  border-color: var(--lw-edge);
+}
+.plotDesk :is(button, span, h3) > i {
+  display: inline-block;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--lineHue, #398563);
+  flex: none;
+}
+.plotDesk [data-hue="松绿"] {
+  --lineHue: #368868;
+}
+.plotDesk [data-hue="靛蓝"] {
+  --lineHue: #5379af;
+}
+.plotDesk [data-hue="绛红"] {
+  --lineHue: #ac5765;
+}
+.plotDesk [data-hue="赭黄"] {
+  --lineHue: #a97929;
+}
+.plotDesk [data-hue="紫藤"] {
+  --lineHue: #8665a4;
+}
+.plotDesk [data-hue="湖蓝"] {
+  --lineHue: #328597;
+}
+.pEmpty {
+  margin-top: 28px;
+  border: 1px dashed var(--lw-border);
+  line-height: 2;
+  text-align: center;
+  padding: 60px 25px;
+  color: var(--lw-secondary);
+  border-radius: 12px;
+}
+.pStack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+.hookCard,
+.lineInfo,
+.pCandidate,
+.scanSettings,
+.pAlertRow {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--lw-paper);
+  padding: 17px 21px;
+}
+.hookCard h3 {
+  font-size: var(--lw-size-18);
+  margin-right: 9px;
+}
+.hookMeta {
+  font-size: var(--lw-size-13);
+  color: var(--lw-secondary);
+  margin: 5px 0;
+}
+.plotDesk blockquote {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  padding: 10px 13px;
+  margin: 10px 0;
+  background: var(--lw-rail);
+  color: var(--lw-primary);
+  max-height: 142px;
+  overflow: auto;
+  border-left: 3px solid var(--lw-edge);
+  border-radius: 0 7px 7px 0;
+  font-size: var(--lw-size-14);
+}
+.hookFoot {
+  padding-top: 8px;
+}
+.plotDesk summary {
+  cursor: pointer;
+  margin: 10px 0 4px;
+}
+.plotDesk .newLine {
+  background: var(--lw-soft);
+  color: var(--green);
+}
+.pNav {
+  margin: 16px 0;
+}
+.lineInfo {
+  margin: 15px 0;
+}
+.lineGrid {
+  overflow: auto;
+  max-height: 58vh;
+  border: 1px solid var(--line);
+  background: var(--lw-paper);
+  border-radius: 12px;
+}
+.lineGrid table {
+  border-spacing: 0;
+  min-width: 100%;
+  font-size: var(--lw-size-14);
+}
+.lineGrid :is(th, td) {
+  padding: 12px;
+  min-width: 141px;
+  width: 168px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+}
+.lineGrid th {
+  background: var(--lw-rail);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.lineGrid thead th {
+  top: 0;
+  left: auto;
+  z-index: 2;
+  vertical-align: middle;
+}
+.lineGrid thead th:first-child {
+  left: 0;
+  z-index: 3;
+}
+.lineGrid th button {
+  padding: 2px 0;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.lineGrid small {
+  display: block;
+  margin-top: 6px;
+  font-weight: 400;
+}
+.lineGrid [data-current="true"] {
+  background: var(--lw-rail);
+  box-shadow: inset 0 3px var(--lw-edge);
+}
+.lineGrid td button {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.lineGrid td .lineNode {
+  background: color-mix(in srgb, var(--lineHue) 15%, var(--lw-paper));
+  border-left: 3px solid var(--lineHue);
+  margin-bottom: 8px;
+  text-align: left;
+}
+.lineGrid .gridAdd {
+  color: var(--lw-secondary);
+  justify-content: center;
+}
+.pTimeline {
+  margin-top: 14px;
+  background: var(--lw-paper);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding-inline: 20px;
+}
+.pEvent {
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pEvent:last-child {
+  border: 0;
+}
+.pEventText,
+.pEvent .pTime {
+  display: block;
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pEventText strong {
+  font-size: var(--lw-size-16);
+}
+.pEvent small,
+.pCandidate small,
+.scanSettings small {
+  display: block;
+}
+.pEvent .pTime {
+  padding: 5px 0 5px 14px;
+  border-left: 3px solid var(--lw-edge);
+}
+.pEventText .pWrap span {
+  font-size: var(--lw-size-12);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--lineHue) 15%, var(--lw-paper));
+}
+.pInline input[type="number"] {
+  max-width: 68px;
+}
+.pAlertRow,
+.pCandidate {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: 12px;
+  text-align: left;
+  gap: 12px;
+}
+.plotDesk .pAlertRow {
+  padding: 14px 18px;
+}
+.pAlertRow div,
+.pCandidate div {
+  flex: 1;
+  min-width: 0;
+}
+.pAlertRow p {
+  margin: 0;
+  color: var(--lw-secondary);
+}
+.pAlertRow > svg:first-child {
+  color: var(--lw-gold);
+}
+.pCandidate button {
+  flex: none;
+}
+.scanSettings {
+  margin-bottom: 25px;
+}
+.plotSheet {
+  border: 0;
+  border-radius: 16px;
+  background: var(--lw-paper);
+  padding: 0;
+  color: var(--lw-ink);
+  width: min(720px, 94vw);
+  box-shadow: 0 18px 54px #16291e22;
+}
+.plotSheet[open] {
+  max-height: 91vh;
+  display: flex;
+  flex-direction: column;
+}
+.plotSheet::backdrop {
+  background: #102b1e52;
+}
+.sheetTop,
+.sheetFoot {
+  padding: 12px 22px;
+  flex: none;
+}
+.sheetTop {
+  border-bottom: 1px solid var(--line);
+}
+.sheetTop h3 {
+  font-size: var(--lw-size-18);
+}
+.sheetFoot {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+}
+.sheetFoot .dangerLink,
+.sheetFoot small {
+  margin-right: auto;
+}
+.sheetFoot .dangerLink {
+  color: var(--lw-danger);
+}
+.sheetContent {
+  overflow: auto;
+  padding: 18px 22px;
+  overflow-wrap: anywhere;
+}
+.pSecrets {
+  display: block;
+  padding: 12px 16px;
+  background: var(--lw-rail);
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.sheetContent label,
+.pPair label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: var(--lw-size-14);
+  font-weight: 500;
+  min-width: 0;
+}
+.sheetContent label :is(select, textarea, input:not([type="checkbox"])),
+.pPair label select {
+  margin-top: 5px;
+  display: block;
+}
+.pPair,
+.eventName {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin: 9px 0;
+}
+.eventName {
+  grid-template-columns: minmax(0, 1fr) 190px;
+}
+.sheetContent .pCheck {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 6px 0;
+}
+.plotDesk input[type="checkbox"] {
+  accent-color: var(--green);
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.sheetContent .pLines {
+  align-items: flex-start;
+  flex-direction: column;
+  margin-top: 15px;
+}
+.pLines label {
+  width: 100%;
+}
+.pSendList {
+  max-height: 220px;
+  overflow: auto;
+}
+.plotError {
+  padding: 8px 22px;
+  color: var(--lw-danger);
+  background: var(--lw-error);
+}
+@media (max-width: 820px) {
+  .plotDesk .plotTabs {
+    gap: 8px;
+    padding: 0 15px;
+    justify-content: space-between;
+  }
+  .plotDesk .plotTabs button {
+    font-size: var(--lw-size-14);
+    gap: 4px;
+  }
+  .plotDesk .plotTabs svg {
+    display: none;
+  }
+  .plotMain {
+    padding: 16px;
+  }
+  .pEvent {
+    grid-template-columns: 110px minmax(0, 1fr) auto;
+    gap: 5px;
+  }
+  .plotDesk .plotSearch {
+    max-width: 190px;
+  }
+  .plotDesk .pFilter {
+    max-width: 140px;
+  }
+  .toolWindow[data-id="plot"] > header {
+    padding: 12px 16px;
+  }
+}
+.plotDesk .pNav .pWrap,
+.plotDesk .pBetween > .pWrap:has(.pFilter) {
+  flex-wrap: nowrap;
+}
+.plotDesk .pNav select,
+.plotDesk .pBetween > .pWrap .pFilter {
+  width: 172px;
+}
+.plotDesk .pBetween > .pWrap input.plotSearch {
+  width: 210px;
+}
+.trackGrid td .lineNode div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.trackGrid td .lineNode small {
+  margin: 1px 0 0;
+}
+@media (max-width: 820px) {
+  .plotDesk .pBetween > .pWrap input.plotSearch {
+    width: 184px;
+  }
+  .plotDesk .pChoices button {
+    padding-inline: 8px;
+  }
+}
+.plotDesk .auditTabs {
+  margin-bottom: 20px;
+  width: fit-content;
+}
+.plotDesk .auditKinds {
+  margin: 14px 0;
+  gap: 8px;
+}
+.plotDesk .auditKinds button {
+  background: var(--lw-rail);
+  border: 1px solid var(--lw-line);
+  padding: 6px 14px;
+}
+.plotDesk .auditKinds button[aria-pressed="true"] {
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+  border-color: var(--lw-border);
+}
+.plotHistory,
+.auditCard,
+.itemNow {
+  margin: 16px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--lw-line);
+  border-radius: 12px;
+  background: var(--lw-field);
+  overflow-wrap: anywhere;
+}
+.plotHistory summary {
+  cursor: pointer;
+  color: var(--green);
+}
+.plotHistory .pBetween {
+  margin: 12px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.plotDesk .auditCard > button {
+  display: block;
+  text-align: left;
+  white-space: normal;
+  margin: 6px 0;
+  padding: 9px 14px;
+  line-height: 1.7;
+  background: var(--lw-rail);
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+.plotDesk .auditCard .auditNote {
+  background: var(--lw-soft);
+}
+.auditCard p {
+  line-height: 1.8;
+  font-size: var(--lw-size-15);
+}
+.plotDesk .timeFilter {
+  margin-top: 16px;
+  gap: 14px;
+}
+.timeFilter input {
+  width: 105px;
+}
+.timeFilter select {
+  max-width: 190px;
+}
+.plotDesk .itemSummary,
+.itemNow {
+  color: var(--green);
+  font-weight: 500;
+}
+.itemNow {
+  background: var(--lw-rail);
+}
+.itemFields .pPair {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-block: 10px;
+}
+.plotDesk .plotHistory .pBetween {
+  flex-wrap: wrap;
+}
+.plotDesk .pCheck {
+  white-space: normal;
+}

@@ -1,0 +1,245 @@
+/* Isolate the wallpaper from the scrolling page and the editable text. */
+[data-wallpaper] :is(.primaryPane, .referencePane:has(.roughPane)),
+.lookPreview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--lw-paper);
+}
+[data-wallpaper]
+  :is(.primaryPane, .referencePane:has(.roughPane), .lookPreview)::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--lw-blur));
+  z-index: -1;
+  background: var(--lw-wallpaper) var(--lw-position) / cover no-repeat;
+  opacity: var(--lw-opacity);
+  filter: blur(var(--lw-blur));
+  pointer-events: none;
+}
+.lookPanel,
+.lookBlock {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lookPanel {
+  container-type: inline-size;
+}
+.lookBlock {
+  border: 1px solid var(--lw-line);
+  background: var(--lw-paper);
+  border-radius: 14px;
+  padding: 18px 22px;
+}
+.lookHeading,
+.lookActions,
+.lookSaved,
+.lookSaved > div,
+.lookPanel label,
+.lookCards button > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.lookHeading,
+.lookCards button > span:last-child {
+  justify-content: space-between;
+}
+.lookHeading strong {
+  font-size: var(--lw-size-16);
+  font-weight: 600;
+}
+.lookPanel .lookBlock label {
+  margin: 0;
+  color: var(--lw-ink);
+  font-size: var(--lw-size-13);
+  white-space: nowrap;
+}
+.lookPanel .lookBlock small {
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-12);
+}
+.lookCards,
+.lookFonts,
+.lookColors,
+.lookSliders {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.lookColors,
+.lookSliders {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lookFonts {
+  grid-template-columns: minmax(0, 2fr) minmax(135px, 1fr);
+}
+.lookPanel .lookBlock button:not(.primary) {
+  color: var(--lw-primary);
+  border: 1px solid var(--lw-line);
+  background: var(--lw-field);
+  padding: 7px 12px;
+  font-size: var(--lw-size-13);
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.lookPanel .lookBlock button:hover:not(:disabled) {
+  background: var(--lw-soft);
+  border-color: var(--lw-edge);
+}
+.lookPanel .lookBlock button.lookReset {
+  border-color: transparent;
+  background: none;
+}
+.lookPanel .lookBlock .lookCards button {
+  display: grid;
+  padding: 4px;
+  border-radius: 11px;
+  gap: 0;
+  color: var(--lw-ink);
+  justify-content: stretch;
+}
+.lookPanel .lookBlock .lookCards button[aria-pressed="true"] {
+  border-color: var(--lw-primary);
+  box-shadow: 0 0 0 1px var(--lw-primary);
+  color: var(--lw-primary);
+  font-weight: 600;
+}
+.lookPanel .lookCards button > span:last-child {
+  padding: 7px 7px 4px;
+}
+.lookSwatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  border-radius: 7px;
+  gap: 14px;
+  box-shadow: inset 0 0 0 1px #75757520;
+}
+.lookSwatch > span:first-child {
+  font:
+    600 24px/1 SimSun,
+    serif;
+}
+.lookSwatch > span:last-child {
+  height: 6px;
+  width: 36%;
+  border-radius: 3px;
+  box-shadow:
+    0 -9px currentColor,
+    0 9px currentColor;
+}
+.lookPanel .lookBlock :is(input:not([type="file"]), select) {
+  font: inherit;
+  color: var(--lw-ink);
+  min-width: 0;
+  margin: 0;
+  background: var(--lw-field);
+  border: 1px solid var(--lw-border);
+  padding: 7px 9px;
+  border-radius: 7px;
+  flex: 1;
+  outline-offset: 2px;
+}
+.lookPanel .lookBlock :is(input, select, button):focus-visible {
+  outline: 2px solid var(--lw-primary);
+}
+.lookPanel .lookBlock input[type="color"] {
+  height: 32px;
+  cursor: pointer;
+  padding: 3px;
+}
+.lookPanel input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.lookPanel input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+.lookPreview {
+  border: 1px solid var(--lw-line);
+  border-radius: 9px;
+  padding: 20px 7%;
+  line-height: 1.9;
+  color: var(--lw-ink);
+}
+.lookPreview b {
+  display: block;
+  font-size: var(--lw-size-17);
+  margin-bottom: 3px;
+}
+.lookPreview > span {
+  font:
+    17px/1.8 SimSun,
+    serif;
+}
+.lookPreview > span span {
+  color: var(--lw-selected);
+  background: var(--lw-selection);
+}
+.lookSliders label {
+  flex-direction: column;
+  align-items: stretch;
+}
+.lookPanel .lookBlock input[type="range"] {
+  accent-color: var(--lw-primary);
+  width: 100%;
+  padding: 0;
+}
+.lookSaved {
+  flex-wrap: wrap;
+}
+.lookSaved > div {
+  gap: 0;
+  max-width: 100%;
+}
+.lookPanel .lookBlock .lookSaved button:first-child {
+  overflow: hidden;
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex-shrink: 1;
+  border-radius: 7px 0 0 7px;
+}
+.lookPanel .lookBlock .lookSaved button:last-child {
+  border-left: 0;
+  border-radius: 0 7px 7px 0;
+  align-self: stretch;
+}
+.lookNotice {
+  position: sticky;
+  bottom: 0;
+  padding: 8px 15px;
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.lookNotice[data-error="true"] {
+  color: var(--lw-danger);
+  background: var(--lw-error);
+}
+@container (max-width:590px) {
+  .lookBlock {
+    padding: 14px;
+  }
+  .lookCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lookFonts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lookColors label {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lookPanel .lookBlock input[type="color"] {
+    width: 100%;
+    flex: none;
+  }
+}

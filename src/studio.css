@@ -1,0 +1,280 @@
+.toolWindow[data-id="studio"] > .body {
+  padding: 0;
+  overflow: hidden;
+}
+.studio {
+  height: 100%;
+  display: grid;
+  grid-template-columns: clamp(165px, 19vw, 207px) minmax(0, 1fr);
+  font:
+    15px/1.7 "Microsoft YaHei UI",
+    sans-serif;
+  color: var(--lw-ink);
+}
+.studioNav {
+  background: var(--lw-rail);
+  border-right: 1px solid var(--line);
+  padding: 20px 12px;
+  overflow: auto;
+}
+.studioNav button {
+  width: 100%;
+  padding: 11px 14px;
+  justify-content: flex-start;
+  margin-bottom: 6px;
+  gap: 10px;
+  white-space: nowrap;
+}
+.studioNav small {
+  margin-left: auto;
+}
+.studio button[aria-pressed="true"] {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  font-weight: 600;
+}
+.studioScroll {
+  min-width: 0;
+  overflow: auto;
+  background: var(--lw-paper);
+}
+.studioPane {
+  padding: clamp(20px, 3vw, 40px);
+  max-width: 900px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.studio h2 {
+  margin: 0 0 14px;
+  font-size: 23px;
+  line-height: 1.4;
+}
+.studio h3 {
+  font-size: var(--lw-size-15);
+  margin: 24px 0 10px;
+}
+.studioPane label {
+  display: block;
+  font-size: var(--lw-size-14);
+  font-weight: 500;
+}
+.studioPane :is(input:not([type="checkbox"]), textarea, select) {
+  display: block;
+  padding: 10px 13px;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--lw-line);
+  border-radius: 8px;
+  color: var(--lw-ink);
+  background: var(--lw-field);
+  font:
+    15px/1.7 "Microsoft YaHei UI",
+    sans-serif;
+  margin-top: 6px;
+  text-overflow: ellipsis;
+}
+.studioPane textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.95;
+}
+.studioPane textarea.longText {
+  min-height: 190px;
+}
+.studioPane .studioTick {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-block: 14px;
+}
+.studioTick input {
+  width: 16px;
+  accent-color: var(--green);
+}
+.studioPane blockquote {
+  background: var(--lw-rail);
+  padding: 12px 17px;
+  white-space: pre-wrap;
+  margin: 14px 0;
+  border-left: 3px solid var(--lw-edge);
+  max-height: 160px;
+  overflow: auto;
+  user-select: text;
+}
+.studioIntro {
+  font-size: var(--lw-size-14);
+  line-height: 1.8;
+  color: var(--lw-secondary);
+  margin: 12px 0 20px;
+}
+.studioTop,
+.studioRun,
+.studioButtons,
+.studioChoices {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.studioTop,
+.studioRun {
+  justify-content: space-between;
+}
+.studioTop {
+  margin-bottom: 18px;
+}
+.studioTop h2 {
+  margin: 0;
+}
+.studioRun {
+  margin-top: 30px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--lw-rail);
+}
+.studioRun small {
+  display: block;
+}
+.studioChoices button {
+  border: 1px solid var(--lw-line);
+  padding: 7px 14px;
+  font-size: var(--lw-size-14);
+}
+.studioPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+.studioEditable {
+  margin: 15px 0;
+  display: grid;
+  gap: 16px;
+}
+.studioList {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.studioItem {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  text-align: left;
+  justify-content: space-between;
+  min-width: 0;
+  background: var(--lw-field);
+  padding: 13px 17px;
+}
+.studioItem div {
+  min-width: 0;
+}
+.studioItem p,
+.studioItem strong,
+.studioItem small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+.studioItem p {
+  font-size: var(--lw-size-14);
+  color: var(--lw-secondary);
+}
+.studioButtons {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.studioButtons .primary {
+  margin-left: auto;
+}
+.studioEmpty {
+  text-align: center;
+  color: var(--lw-secondary);
+  padding: 45px 0;
+}
+.studioBack {
+  margin-bottom: 12px;
+  padding-left: 0;
+  color: var(--green);
+}
+.toolWindow[data-id="studio"] footer small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.creationGrid .openStudio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: var(--lw-size-14);
+  padding: 9px 10px;
+  color: var(--green);
+  margin: 10px 0 15px;
+  border: 1px solid var(--lw-border);
+  background: var(--lw-canvas);
+}
+.openStudio span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--lw-size-12);
+}
+@media (max-width: 810px) {
+  .studio {
+    grid-template-columns: 148px minmax(0, 1fr);
+  }
+  .studioNav {
+    padding: 12px 6px;
+  }
+  .studioNav button {
+    padding: 9px;
+    gap: 6px;
+    font-size: var(--lw-size-14);
+  }
+  .studioPair {
+    gap: 12px;
+  }
+  .studioChoices button {
+    padding: 6px 10px;
+  }
+  .studio h2 {
+    font-size: 20px;
+  }
+  .studioTop {
+    gap: 12px;
+  }
+  .studioItem {
+    padding: 10px 12px;
+  }
+}
+.studio .reviewLinks {
+  margin-bottom: 16px;
+}
+.studio .reviewLinks button {
+  color: var(--green);
+  border: 0;
+  background: var(--lw-rail);
+}
+.studio .mergePreview {
+  border-radius: 10px;
+  background: var(--lw-rail);
+  padding: 14px 17px;
+  min-width: 0;
+}
+.studio .mergePreview blockquote {
+  margin: 8px 0;
+  padding: 4px 12px;
+  max-height: 110px;
+}
+.studio .mergePreview select {
+  margin-bottom: 10px;
+}
+.studioPane textarea.mergeNote {
+  height: 112px;
+}
+.studioPane:has(.mergePreview) .studioButtons {
+  position: sticky;
+  bottom: 0;
+  background: var(--lw-paper);
+  padding-block: 8px;
+}

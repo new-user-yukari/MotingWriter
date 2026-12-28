@@ -1,0 +1,359 @@
+.modelForm {
+  width: min(535px, 94vw);
+  max-height: 94vh;
+  overflow: auto;
+  padding: 20px 25px;
+}
+.modelForm fieldset {
+  padding: 0;
+  min-width: 0;
+  border: none;
+  margin: 0;
+}
+.modelForm fieldset label {
+  display: block;
+  margin: 12px 0 5px;
+  font-size: var(--lw-size-14);
+}
+.modelForm fieldset input:not([type="checkbox"]),
+.modelForm select {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  margin-top: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--lw-field);
+  color: inherit;
+  font: inherit;
+}
+.modelForm .modelRow,
+.modelForm .modelCheck,
+.usageHeading {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.modelForm .modelCheck {
+  font-size: var(--lw-size-13);
+}
+.modelForm .modelCheck input {
+  width: 16px;
+  margin: 0;
+  accent-color: var(--green);
+}
+.modelForm .modelRow input#currentModel {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--lw-size-14);
+}
+.modelForm .modelRow button {
+  flex: none;
+  justify-content: center;
+  background: var(--lw-soft);
+  color: var(--green);
+  padding: 10px 14px;
+  font-size: var(--lw-size-14);
+}
+.modelForm .modelSave {
+  margin: 15px 0 8px;
+}
+.modelForm .modelRow .primary {
+  background: var(--green);
+  color: var(--lw-onPrimary);
+  flex: 1;
+  width: auto;
+  margin: 0;
+}
+.probeOK,
+.probeError {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--lw-rail);
+  color: var(--lw-primary);
+  font-size: var(--lw-size-13);
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.probeError {
+  background: var(--lw-error);
+  color: var(--lw-gold);
+}
+.usageButton {
+  color: var(--green);
+  font-size: var(--lw-size-13);
+  padding: 5px 9px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.usagePanel {
+  border: 1px solid var(--lw-line);
+  width: min(850px, 94vw);
+  max-height: 90vh;
+  padding: 20px 24px;
+  color: var(--lw-ink);
+  background: var(--lw-paper);
+  border-radius: 16px;
+  font-size: var(--lw-size-14);
+}
+.usagePanel::backdrop {
+  background: #18392655;
+}
+.usageHeading {
+  justify-content: space-between;
+}
+.usageHeading h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.usageStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+.usageStats div {
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: var(--lw-rail);
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-13);
+}
+.usageStats b {
+  display: block;
+  font-size: 20px;
+  color: var(--lw-primary);
+}
+.usagePanel p {
+  margin: 10px 0 16px;
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-13);
+  line-height: 1.65;
+}
+.usageList {
+  max-height: 41vh;
+  overflow: auto;
+  margin-top: 8px;
+}
+.usageList table {
+  border-collapse: collapse;
+  width: 100%;
+  white-space: nowrap;
+  font-size: var(--lw-size-13);
+}
+.usageList :is(td, th) {
+  padding: 9px 7px;
+  text-align: right;
+  border-bottom: 1px solid var(--lw-line);
+}
+.usageList :is(td, th):nth-child(-n + 2) {
+  text-align: left;
+}
+.usageList th {
+  position: sticky;
+  top: 0;
+  background: var(--lw-rail);
+}
+.usageList small {
+  display: block;
+  max-width: 158px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--lw-size-12);
+}
+.toolWindow[data-id="chat"] > footer > small {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.budgetDetails {
+  font-size: var(--lw-size-13);
+  color: var(--lw-primary);
+  background: var(--lw-rail);
+  border-radius: 7px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  max-height: 155px;
+  overflow: auto;
+}
+.budgetDetails summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.talk .readerSheet label.smartReader {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 10px 0 0;
+}
+.talk .readerSheet label.smartReader input {
+  width: 15px;
+  accent-color: var(--green);
+}
+.modelForm.profileForm {
+  width: min(1060px, 96vw);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.profileForm > header,
+.profileForm > .modelSave {
+  padding: 15px 22px;
+  margin: 0;
+  flex: none;
+}
+.profileForm > header {
+  border-bottom: 1px solid var(--line);
+}
+.profileForm > .modelSave {
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+}
+.modelForm.profileForm .modelSave .primary {
+  max-width: 180px;
+}
+.modelForm .profileGrid {
+  display: grid;
+  grid-template-columns: 21% minmax(0, 1fr) 29%;
+  min-height: 0;
+  overflow: auto;
+}
+.profileGrid > div {
+  min-width: 0;
+  padding: 18px 20px;
+  overflow: auto;
+}
+.profileGrid .profileList {
+  background: var(--lw-rail);
+  padding: 15px 11px;
+}
+.profileList .profileTitle,
+.profileItem span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.profileList .profileTitle {
+  padding: 0 5px 9px;
+}
+.profileList .profileItem {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-radius: 8px;
+  padding: 9px 11px;
+  overflow-wrap: anywhere;
+}
+.profileList .profileItem small,
+.profileDetails {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profileList .profileItem[aria-pressed="true"] {
+  background: var(--lw-soft);
+  color: var(--green);
+}
+.profileGrid .profileTitle button,
+.profileGrid .profileParams,
+.profileGrid .testModel {
+  color: var(--green);
+  font-size: var(--lw-size-14);
+  padding: 6px;
+}
+.profileEdit .profileParams {
+  margin: 5px 0;
+}
+.profileEdit .testModel {
+  margin-top: 8px;
+  border: 1px solid var(--lw-border);
+  display: flex;
+  padding-inline: 12px;
+}
+.profileEdit .profileDetails {
+  margin-bottom: 10px;
+}
+.profileGrid .profileRoutes {
+  background: var(--lw-canvas);
+}
+.profileGrid .profileRoutes select {
+  font-size: var(--lw-size-14);
+}
+.profileRoutes > small {
+  display: block;
+  margin-top: 15px;
+}
+.profileGrid .modelRow input[aria-label="配置名称"] {
+  margin-top: 0;
+  font-weight: 600;
+  min-width: 0;
+}
+.parameterDialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-height: 89vh;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.parameterDialog::backdrop {
+  background: #20392e55;
+}
+.parameterDialog .parameterBody {
+  display: flex;
+  flex-direction: column;
+  width: min(570px, 91vw);
+  max-height: 86vh;
+  position: relative;
+  background: var(--lw-canvas);
+  margin: 0;
+  border: 0;
+}
+.parameterDialog .talk {
+  min-width: 0;
+  display: flex;
+}
+.parameterDialog .talkRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+}
+.parameterDialog .talkBody {
+  padding: 12px 20px;
+  overflow: auto;
+}
+.parameterDialog .sampleHead input {
+  width: 100%;
+}
+.parameterDialog .sampleHead input[type="number"] {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.parameterDialog .sampleHead label {
+  margin: 0;
+}
+.parameterDialog .sampleHead select {
+  width: 100%;
+}
+.parameterDialog .sampleBottom button {
+  margin: 0;
+}
+.parameterDialog .talkGreen {
+  background: var(--green);
+  color: var(--lw-onPrimary);
+}
+.profileEdit .httpWarning {
+  color: var(--lw-danger);
+  background: var(--lw-error);
+  padding: 7px 10px;
+  border-radius: 6px;
+  line-height: 1.55;
+}

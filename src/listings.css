@@ -1,0 +1,119 @@
+.townPage .listingBoard.hubPanel {
+  padding: 14px 20px;
+  margin-bottom: 16px;
+}
+.listingBoard summary,
+.listingRows button,
+.pastListing,
+.poolRows > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.listingBoard summary {
+  cursor: pointer;
+  font-size: var(--lw-size-15);
+  font-weight: 600;
+  color: var(--lw-primary);
+  list-style: none;
+}
+.listingBoard summary small {
+  margin-left: auto;
+  font-weight: 400;
+}
+.listingBoard summary svg {
+  width: 17px;
+  height: 17px;
+}
+.listingBoard[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.listingBoard .assetModes {
+  margin: 16px 0 10px;
+}
+.listingRows button,
+.pastListing,
+.poolRows > div {
+  width: 100%;
+  padding: 10px 4px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  text-align: left;
+  font-size: var(--lw-size-13);
+}
+.listingRows button strong,
+.listingRows button span {
+  min-width: 110px;
+  font-weight: 500;
+}
+.listingRows button small,
+.pastListing > small {
+  margin-left: auto;
+}
+.listingRows button svg {
+  width: 16px;
+  height: 16px;
+}
+.poolRows span,
+.pastListing span {
+  flex: 1;
+  line-height: 1.6;
+}
+.poolRows strong {
+  width: 80px;
+  font-weight: 500;
+}
+.poolRows span[data-current="true"] {
+  color: var(--lw-primary);
+  font-weight: 600;
+}
+.poolRows small,
+.pastListing span small {
+  display: block;
+  font-size: var(--lw-size-12);
+}
+.stockFlag {
+  display: inline-block;
+  min-width: 18px;
+  font-weight: 550;
+  font-size: var(--lw-size-12);
+  color: var(--lw-primary);
+}
+.listingNotice {
+  background: var(--lw-rail);
+  color: var(--lw-primary);
+  font-size: var(--lw-size-13);
+  line-height: 1.6;
+  padding: 8px 12px;
+  border-radius: 7px;
+  margin: 8px 0;
+}
+.listingNotice[data-warn="true"],
+.listingRows em[data-risk="true"] {
+  color: var(--lw-gold);
+  background: var(--lw-warning);
+}
+.stockFlag[data-risk="true"] {
+  color: var(--lw-gold);
+}
+@container (max-width:800px) {
+  .listingRows button strong,
+  .listingRows button span {
+    min-width: 75px;
+  }
+  .poolRows strong {
+    width: 60px;
+  }
+  .poolRows > div {
+    gap: 6px;
+  }
+  .poolRows span {
+    font-size: var(--lw-size-12);
+  }
+  .townQuotes button {
+    gap: 5px;
+  }
+  .listingBoard summary {
+    flex-wrap: wrap;
+  }
+}

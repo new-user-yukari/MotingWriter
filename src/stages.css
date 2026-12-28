@@ -1,0 +1,125 @@
+.stagePanel,
+.stageEditor {
+  padding: 16px 19px;
+  margin: 14px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--lw-paper);
+  overflow-wrap: anywhere;
+}
+.stagePanel progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--green);
+  margin: 12px 0;
+}
+.stagePanel details,
+.stageEditor .editStage {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+.stagePanel details summary {
+  font-size: var(--lw-size-15);
+  font-weight: 600;
+  cursor: pointer;
+}
+.stagePanel summary span {
+  font-size: var(--lw-size-12);
+  border-radius: 5px;
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+  display: inline-block;
+  margin-right: 12px;
+  padding: 2px 7px;
+}
+.stagePanel details p {
+  white-space: pre-wrap;
+  color: var(--lw-secondary);
+  margin: 9px 0;
+  line-height: 1.7;
+}
+.stagePanel .stageNode {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  background: var(--lw-canvas);
+  margin-top: 8px;
+  white-space: normal;
+  line-height: 1.65;
+  gap: 12px;
+  padding: 10px 14px;
+}
+.stageNode div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stageNode small {
+  display: block;
+}
+.stageNode span,
+.stageOrder,
+.stageRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.stageNode span,
+.stageOrder {
+  flex: none;
+  color: var(--green);
+  font-size: var(--lw-size-13);
+}
+.stageNode svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-right: 5px;
+  color: var(--green);
+}
+.stageOutlines p {
+  max-height: 180px;
+  overflow: auto;
+  user-select: text;
+}
+.stageOutlines div {
+  margin-top: 10px;
+  font-size: var(--lw-size-14);
+}
+.stageEditor {
+  background: var(--lw-rail);
+  padding: 14px;
+}
+.stageEditor .stageRow {
+  margin: 10px 0;
+}
+.stageEditor .stageRow input,
+.stageNodeEdit label {
+  min-width: 0;
+}
+.stageEditor .stageOrder button {
+  padding: 5px;
+}
+.stageOrder svg {
+  width: 15px;
+  height: 15px;
+}
+.stageNodeEdit {
+  margin: 10px 0 4px;
+  padding: 1px 10px;
+  background: var(--lw-paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.stageNodeEdit select {
+  width: 100%;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.stageEditor .newStage,
+.plotDesk .newStageNode,
+.plotDesk .manageStages {
+  color: var(--green);
+  font-size: var(--lw-size-14);
+}

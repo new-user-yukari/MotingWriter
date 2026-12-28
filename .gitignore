@@ -1,0 +1,22 @@
+node_modules/
+build/
+release/
+*.log
+.env*
+# Private exports and migration originals
+.private/
+
+# Local planning notes and unused concept artwork
+/docs/handoff.md
+/TODO.md
+/images/fish-samples/
+
+# Local accounts, manuscripts, backups and credentials
+accounts.json
+model.json
+*.mtw
+*.mtbak
+*.lw
+*.lwbak
+*.pem
+*.key

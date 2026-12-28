@@ -1,0 +1,105 @@
+.talk .replyUsage {
+  display: block;
+  margin-top: 7px;
+  font-size: var(--lw-size-12);
+  line-height: 1.6;
+  color: var(--lw-secondary);
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+.talk .readerBar .samplingToggle {
+  margin-left: auto;
+}
+.talk .readerBar .samplingToggle.isSet {
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+}
+.samplingPanel p {
+  font-size: var(--lw-size-13);
+  margin: 0 0 13px;
+  color: var(--lw-ink);
+}
+.talk .sampleHead {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 88px;
+  align-items: center;
+  gap: 13px;
+}
+.talk .sampleHead label,
+.talk .sampleQuick,
+.talk .sampleBottom {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.talk .sampleQuick {
+  flex-wrap: wrap;
+  font-size: var(--lw-size-13);
+  margin: 5px 0 9px;
+}
+.talk .sampleQuick button {
+  border: 1px solid var(--lw-line);
+  padding: 4px 9px;
+}
+.talk .sampleQuick [aria-pressed="true"] {
+  background: var(--lw-soft);
+  color: var(--green);
+  border-color: var(--lw-border);
+}
+.talk .sampleRow {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.talk .sampleRow small {
+  display: block;
+  margin: 3px 0 0 22px;
+}
+.talk .sampleHead input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--green);
+  margin: 0;
+}
+.talk .sampleHead input[type="range"] {
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: none;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.talk .sampleRow[data-active="false"] input[type="range"] {
+  opacity: 0.42;
+  accent-color: var(--lw-secondary);
+}
+.talk .sampleHead input[type="number"],
+.talk .sampleHead select {
+  font: inherit;
+  font-size: var(--lw-size-13);
+  min-width: 0;
+  padding: 5px 7px;
+  border-radius: 6px;
+}
+.talk .sampleRow:has([aria-invalid="true"]) small {
+  color: var(--lw-danger);
+}
+.talk .samplingPanel summary {
+  font-size: var(--lw-size-14);
+  font-weight: 600;
+  padding: 11px 0;
+  color: var(--green);
+}
+.talk .sampleBottom {
+  position: sticky;
+  bottom: -16px;
+  background: var(--lw-canvas);
+  justify-content: space-between;
+  padding: 13px 0 6px;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.talk .samplePreview {
+  margin-top: 8px;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}

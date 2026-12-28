@@ -1,0 +1,252 @@
+.compareDesk,
+.comparePane,
+.draftMirror {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.compareDesk.isSplit {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+.compareDesk.isSplit.vertical {
+  grid-template-columns: minmax(0, 1fr);
+}
+.compareDesk .primaryPane > article {
+  min-height: 0;
+}
+.compareDesk.flipped.isSplit .primaryPane {
+  order: -2;
+}
+.compareDesk.flipped.isSplit .compareDivider {
+  order: -1;
+}
+.splitToggle[aria-pressed="true"] {
+  color: var(--green);
+  background: var(--lw-soft);
+  font-weight: 600;
+}
+.compareTop,
+.compareSub {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--lw-size-13);
+  flex: none;
+  color: var(--lw-secondary);
+  background: var(--lw-canvas);
+}
+.compareTop {
+  min-height: 50px;
+  box-shadow: inset 0 -2px transparent;
+}
+.comparePane[data-active="true"] > .compareTop {
+  color: var(--green);
+  background: var(--lw-rail);
+  box-shadow: inset 0 -2px var(--lw-edge);
+}
+.compareTop > small,
+.compareSub > b,
+.compareSub small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.compareSub > b {
+  margin-right: auto;
+  font-weight: 500;
+  min-width: 0;
+}
+.compareSub small {
+  flex: none;
+}
+.compareTop > select,
+.compareSub > select {
+  border: 1px solid var(--lw-line);
+  background: var(--lw-field);
+  color: var(--lw-primary);
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 9px;
+  font: inherit;
+  border-radius: 7px;
+  text-overflow: ellipsis;
+}
+.compareSub > select {
+  flex: 1;
+}
+.compareTop > select:first-child {
+  max-width: 170px;
+}
+.compareTop .secondaryMode {
+  max-width: 83px;
+}
+.compareTop button,
+.compareSub button {
+  padding: 6px;
+  gap: 5px;
+  flex: none;
+  color: var(--green);
+}
+.compareTop button {
+  margin-left: auto;
+}
+.compareSub button[aria-pressed="true"] {
+  background: var(--lw-soft);
+}
+.compareSub {
+  background: var(--lw-canvas);
+  min-height: 43px;
+  padding-block: 5px;
+}
+.compareDivider {
+  background: var(--lw-rail);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-inline: 1px solid var(--lw-line);
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  color: var(--lw-secondary);
+}
+.compareDivider svg {
+  width: 13px;
+  height: 17px;
+}
+.compareDivider:is(:hover, :focus-visible) {
+  background: var(--lw-hover);
+  color: var(--green);
+  outline: none;
+}
+.vertical .compareDivider {
+  cursor: row-resize;
+  border-inline: 0;
+  border-block: 1px solid var(--lw-line);
+}
+.vertical .compareDivider svg {
+  transform: rotate(90deg);
+}
+.compareScroll,
+.compareOutline {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.isSplit .paper,
+.comparePage {
+  padding: 28px clamp(20px, 3.5cqw, 60px) 0;
+}
+.isSplit .paper input,
+.comparePage h3 {
+  display: block;
+  font-size: 22px;
+  line-height: 1.6;
+  margin-bottom: 21px;
+  font-weight: 600;
+}
+.isSplit .ProseMirror {
+  min-height: 48vh;
+  padding-bottom: 14vh;
+}
+.referencePane {
+  background: var(--lw-canvas);
+}
+.compareText,
+.compareOutline {
+  font:
+    var(--size)/var(--lineHeight) var(--face),
+    serif;
+  letter-spacing: var(--spacing);
+  white-space: pre-wrap;
+  line-height: var(--lineHeight);
+  padding-bottom: 15vh;
+  color: var(--lw-ink);
+}
+.compareDesk textarea.compareOutline {
+  resize: none;
+  padding: 20px clamp(20px, 3cqw, 45px);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+}
+.compareEmpty {
+  margin: auto;
+  max-width: 380px;
+  text-align: center;
+  padding: 22px;
+  color: var(--lw-secondary);
+  line-height: 1.8;
+  font-size: var(--lw-size-14);
+}
+.compareTop button:focus-visible,
+.compareSub button:focus-visible,
+.compareDesk select:focus-visible {
+  outline: 2px solid var(--lw-edge);
+}
+@container (max-width:895px) {
+  .compareTop,
+  .compareSub {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+  .compareTop .secondaryMode {
+    flex: none;
+  }
+  .isSplit .paper,
+  .comparePage {
+    padding-inline: 20px;
+  }
+}
+@container (max-width:625px) {
+  .compareTop {
+    min-height: 40px;
+    padding-block: 4px;
+  }
+  .isSplit .paper,
+  .comparePage {
+    padding-top: 16px;
+  }
+  .isSplit .paper input,
+  .comparePage h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+  .isSplit .ProseMirror {
+    min-height: 18vh;
+    padding-bottom: 6vh;
+  }
+}
+.shell:has(.isSplit) {
+  overflow: clip;
+}
+.shell > section[style*="visibility: hidden"] {
+  padding-inline: 0;
+  border: 0;
+}
+.peerTools {
+  gap: 5px;
+}
+.peerTools button {
+  padding: 5px 4px;
+}
+.referencePane:has(.peerLock[aria-pressed="true"]):focus-within .compareTop {
+  box-shadow: inset 0 -2px var(--lw-edge);
+}
+.referencePane:has(.peerLock[aria-pressed="true"]):focus-within
+  ~ .primaryPane
+  .compareTop {
+  box-shadow: none;
+  background: var(--lw-canvas);
+}

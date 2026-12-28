@@ -1,0 +1,339 @@
+.officeState,
+.officeState b,
+.officeDesk .officeName,
+.officePlaces button,
+.officeSkills,
+.officeUnit b,
+.officeMember,
+.officePay > div:last-child,
+.officePreview,
+.officeRecord {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.officeState {
+  background: var(--lw-soft);
+  padding: 13px 18px;
+  gap: 20px;
+  color: var(--lw-primary);
+  border-radius: 10px;
+  line-height: 1.7;
+  font-size: var(--lw-size-13);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.officeState b {
+  font-size: var(--lw-size-15);
+}
+.officeState em {
+  font-style: normal;
+  color: var(--lw-gold);
+  margin-left: auto;
+}
+.officeDesk {
+  display: grid;
+  grid-template-columns: minmax(270px, 34fr) minmax(0, 66fr);
+  gap: 18px;
+  align-items: start;
+}
+.officePlaces {
+  margin: 14px 0;
+}
+.officePlaces button {
+  width: 100%;
+  border: 1px solid var(--lw-line);
+  border-radius: 9px;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  text-align: left;
+  gap: 14px;
+}
+.officePlaces button[aria-pressed="true"] {
+  background: var(--lw-soft);
+  border-color: var(--lw-edge);
+  color: var(--lw-primary);
+}
+.officePlaces button > svg:first-child {
+  width: 23px;
+  height: 23px;
+  color: var(--lw-secondary);
+}
+.officePlaces div + svg {
+  margin-left: auto;
+}
+.officePlaces small,
+.officePeople small,
+.officeApplied small,
+.officePlan > small {
+  display: block;
+}
+.officeBudget {
+  background: var(--lw-warning);
+  border-radius: 9px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+.officeBudget strong,
+.officeBudget b {
+  color: var(--lw-gold);
+  font-size: var(--lw-size-16);
+}
+.officePlan > small,
+.officePeople > small {
+  font-size: var(--lw-size-12);
+  line-height: 1.7;
+  margin: 10px 0 0;
+}
+.officePay {
+  margin-top: 14px;
+  border-top: 1px solid var(--lw-line);
+  padding-top: 12px;
+}
+.officePay > div:last-child {
+  margin-top: 9px;
+}
+.officePay .primary {
+  flex: 1;
+  justify-content: center;
+}
+.officePeople .officeModes {
+  margin-bottom: 20px;
+  width: fit-content;
+}
+.officePeople .officeTip {
+  font-size: var(--lw-size-13);
+  margin: 6px 0 12px;
+}
+.officeCandidates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.officeCandidate {
+  border: 1px solid var(--lw-line);
+  border-radius: 10px;
+  padding: 13px 15px;
+  min-width: 0;
+}
+.officeCandidate:has(button[aria-pressed="true"]) {
+  background: var(--lw-rail);
+  border-color: var(--lw-edge);
+}
+.officeName b {
+  font-size: var(--lw-size-15);
+}
+.officeAvatar {
+  font:
+    600 18px SimSun,
+    serif;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  border-radius: 50%;
+  flex: none;
+}
+.officeAvatar.tone1 {
+  background: var(--lw-warning);
+  color: var(--lw-gold);
+}
+.officeAvatar.tone2 {
+  background: var(--lw-info);
+  color: var(--lw-blue);
+}
+.officeSkills {
+  gap: 8px;
+  margin: 9px 0 12px;
+  flex-wrap: wrap;
+  font-size: var(--lw-size-12);
+  color: var(--lw-secondary);
+}
+.officeSkills span {
+  padding: 1px 5px;
+  background: var(--lw-rail);
+  border-radius: 4px;
+}
+.officeSkills .mainSkill,
+.officeCandidate button {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}
+.officeCandidate .pressLine {
+  font-size: var(--lw-size-13);
+  gap: 6px;
+}
+.officeCandidate button,
+.officeMember button {
+  padding: 5px 9px;
+  font-size: var(--lw-size-13);
+}
+.officeCandidate button[aria-pressed="true"] {
+  background: var(--lw-paper);
+  color: var(--lw-gold);
+}
+.officeCandidate button:hover:not(:disabled) {
+  background: var(--lw-hover);
+}
+.pressPage .officePreview select,
+.pressPage .officeMember select {
+  width: auto;
+  margin: 0;
+  min-width: 100px;
+  font-size: var(--lw-size-13);
+}
+.officeUnit {
+  padding: 15px 0 9px;
+  border-bottom: 1px solid var(--lw-line);
+}
+.officeUnit > .pressLine {
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: var(--lw-rail);
+}
+.officeUnit .pressLine b {
+  font-size: var(--lw-size-14);
+}
+.officeUnit .pressLine small {
+  color: var(--lw-primary);
+}
+.officeVacancy {
+  margin-top: 5px;
+  font-size: var(--lw-size-13);
+  color: var(--lw-secondary);
+}
+.officeMember {
+  margin-top: 10px;
+  padding: 2px 6px;
+  font-size: var(--lw-size-13);
+  flex-wrap: wrap;
+}
+.officeMember select {
+  max-width: 145px;
+  margin-left: auto !important;
+}
+.officeMember button {
+  color: var(--lw-danger);
+}
+.officeRecord {
+  display: grid;
+  grid-template-columns: 1fr 1fr 45px;
+  padding: 12px 0;
+  border-top: 1px solid var(--lw-line);
+  font-size: var(--lw-size-13);
+}
+.officeRecord > b {
+  text-align: right;
+}
+.officeApplied,
+.pressPage .officeCosts {
+  font-size: var(--lw-size-13);
+  padding: 10px 14px;
+  background: var(--lw-warning);
+  border-radius: 9px;
+  color: var(--lw-gold);
+}
+.officeApplied small {
+  font-size: var(--lw-size-12);
+}
+@container (max-width:930px) {
+  .pressPage .townNav button {
+    padding: 10px 8px;
+    gap: 5px;
+    font-size: var(--lw-size-13);
+  }
+  .officeDesk {
+    grid-template-columns: minmax(215px, 35fr) minmax(0, 65fr);
+    gap: 12px;
+  }
+  .officePeople .officeModes button {
+    font-size: var(--lw-size-13);
+    gap: 5px;
+    padding: 7px;
+  }
+  .officePeople .officeModes svg {
+    display: none;
+  }
+  .officeCandidate {
+    padding: 10px;
+  }
+  .officeCandidates {
+    gap: 7px;
+  }
+  .officeSkills {
+    gap: 4px;
+  }
+  .officeSkills span {
+    padding: 1px 3px;
+  }
+  .officeCandidate .pressLine,
+  .officeCandidate button,
+  .officePeople small {
+    font-size: var(--lw-size-12);
+  }
+  .officePlaces button {
+    padding: 8px;
+    gap: 8px;
+  }
+  .officePlaces button > svg:first-child {
+    width: 19px;
+    height: 19px;
+  }
+  .officePlaces small {
+    font-size: var(--lw-size-12);
+  }
+  .officeState {
+    gap: 9px;
+  }
+  .officeMember {
+    gap: 7px;
+  }
+  .officeMember .officeAvatar {
+    display: none;
+  }
+}
+@container (max-width:775px) {
+  .pressPage .townNav svg {
+    display: none;
+  }
+  .officeDesk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .officePlan .officePlaces {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .officePlaces button > svg:first-child {
+    display: none;
+  }
+  .officePlan {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+  }
+  .officePlan > .pressLine,
+  .officePlan > .officePlaces {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .officeBudget,
+  .officePay {
+    margin: 0;
+  }
+  .officePay {
+    padding: 0;
+    border: 0;
+  }
+  .officePeople .officeModes svg {
+    display: block;
+  }
+  .officeCandidate {
+    padding: 12px 15px;
+  }
+  .officeMember .officeAvatar {
+    display: grid;
+  }
+}

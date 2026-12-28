@@ -1,0 +1,207 @@
+.presetName .openPresetHistory {
+  color: var(--lw-primary);
+}
+.presetVersions {
+  width: min(840px, 94vw);
+  height: min(670px, 91vh);
+  max-height: 91vh;
+  padding: 0;
+  background: var(--lw-paper);
+  color: var(--lw-ink);
+  border: 1px solid var(--lw-border);
+  border-radius: 15px;
+  box-shadow: 0 16px 65px #12282035;
+  font-size: var(--lw-size-14);
+}
+.presetVersions[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.presetVersions::backdrop {
+  background: #15312755;
+}
+.revisionTitle,
+.revisionTools form,
+.revisionHead,
+.revisionBottom,
+.revisionConfirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.revisionTitle,
+.revisionBottom,
+.revisionConfirm {
+  padding: 12px 20px;
+  flex: none;
+}
+.revisionTitle {
+  font-size: var(--lw-size-17);
+  border-bottom: 1px solid var(--lw-line);
+}
+.revisionTitle b {
+  flex: none;
+}
+.revisionTitle span {
+  margin-right: auto;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-14);
+}
+.revisionTools {
+  padding: 14px 20px 10px;
+}
+.revisionTools input,
+.revisionTools select {
+  min-width: 0;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--lw-border);
+  background: var(--lw-field);
+  color: inherit;
+  font: inherit;
+  border-radius: 7px;
+  text-overflow: ellipsis;
+}
+.presetVersions button {
+  font-size: var(--lw-size-14);
+  flex: none;
+  white-space: nowrap;
+}
+.presetVersions small {
+  display: block;
+  font-size: var(--lw-size-13);
+  line-height: 1.65;
+  color: var(--lw-secondary);
+  overflow-wrap: anywhere;
+}
+.revisionTools > small {
+  margin: 6px 0 10px;
+}
+.revisionSelectors,
+.revisionSides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.revisionSelectors label {
+  min-width: 0;
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-13);
+}
+.revisionSelectors select {
+  margin-top: 4px;
+  color: var(--lw-ink);
+}
+.revisionRows {
+  flex: 1;
+  min-height: 85px;
+  padding: 0 20px 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.revisionRows > p {
+  padding: 16px 10px;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--lw-secondary);
+}
+.revisionRow {
+  border-top: 1px solid var(--lw-line);
+}
+.revisionHead button:first-child {
+  flex: 1;
+  min-width: 0;
+  justify-content: start;
+  text-align: left;
+  padding: 12px 0;
+}
+.revisionHead button:first-child::before {
+  content: "▸";
+  color: var(--lw-secondary);
+}
+.revisionHead button[aria-expanded="true"]:first-child::before {
+  content: "▾";
+}
+.revisionHead span {
+  font-size: var(--lw-size-12);
+  background: var(--lw-soft);
+  border-radius: 5px;
+  padding: 3px 6px;
+  color: var(--lw-primary);
+}
+.revisionHead b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.revisionSides {
+  margin-bottom: 12px;
+}
+.revisionSides > div {
+  background: var(--lw-rail);
+  padding: 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.revisionSides pre {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+  margin: 4px 0 0;
+}
+.revisionSides mark {
+  color: var(--lw-danger);
+  background: var(--lw-error);
+}
+.revisionSides > div + div mark {
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+  font-weight: 600;
+}
+.presetVersions .takeSnapshot,
+.presetVersions .restorePart {
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+}
+.presetVersions .restorePart {
+  font-size: var(--lw-size-13);
+  padding: 5px 9px;
+}
+.presetVersions .dropRevision,
+.presetVersions .revisionWarning {
+  color: var(--lw-danger);
+}
+.revisionBottom,
+.revisionConfirm {
+  border-top: 1px solid var(--lw-line);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.revisionBottom small,
+.revisionConfirm small {
+  margin-right: auto;
+  flex: 1;
+  min-width: 160px;
+}
+@media (max-width: 720px) {
+  .presetName .openPresetHistory,
+  .presetName .copyPreset,
+  .presetName .entryDelete {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  .revisionTools,
+  .revisionTitle,
+  .revisionBottom,
+  .revisionConfirm {
+    padding: 8px 12px;
+  }
+  .revisionRows {
+    padding-inline: 12px;
+  }
+}

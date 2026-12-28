@@ -1,0 +1,212 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f2f4ec;
+  color: #223e34;
+  font:
+    14px/1.6 "Microsoft YaHei UI",
+    sans-serif;
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border-radius: 7px;
+}
+button:focus-visible {
+  outline: 2px solid #5f9681;
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.7;
+  flex: none;
+}
+.authPage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  background: radial-gradient(ellipse at 12% 82%, #dce9df, transparent 65%);
+}
+.authCard {
+  width: min(855px, 100%);
+  display: grid;
+  grid-template-columns: 41% minmax(0, 1fr);
+  border-radius: 19px;
+  background: #fffefa;
+  overflow: hidden;
+  box-shadow:
+    0 18px 55px #1a402b18,
+    0 2px 6px #253e3010;
+}
+.authBrand {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#ecf0dc 0%, #e4ecdc 72%);
+  padding: 48px 0 0 37px;
+  min-height: 510px;
+}
+.authBrand div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #1f5746;
+  font:
+    600 31px Georgia,
+    serif;
+  position: relative;
+  z-index: 1;
+}
+.authBrand span {
+  font-family: "STZhongsong", "SimSun", serif;
+  letter-spacing: 5px;
+  line-height: 1.1;
+}
+.authBrand small {
+  display: block;
+  font:
+    12px Georgia,
+    serif;
+  letter-spacing: 1.5px;
+  margin-top: 5px;
+}
+.authBrand p {
+  position: relative;
+  z-index: 1;
+  letter-spacing: 2px;
+  margin: 15px 0 0;
+  color: #49695e;
+}
+.harbor {
+  width: 100%;
+  height: 76%;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+.authForm {
+  margin: auto 0;
+  padding: 36px clamp(34px, 5.1vw, 60px);
+}
+.authForm fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+}
+.authTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #507262;
+  font-size: 13px;
+}
+.authForm h1 {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+}
+.authForm p {
+  margin: 0;
+  color: #607268;
+  font-size: 13px;
+}
+.authForm fieldset > p {
+  margin-top: -7px;
+  margin-bottom: 5px;
+}
+.authForm small {
+  font-size: 12px;
+  color: #607268;
+}
+.authForm .authPrivacy {
+  line-height: 1.7;
+}
+.authToggle {
+  color: #246853;
+  font-weight: 500;
+  padding: 4px;
+  justify-self: center;
+}
+.authToggle:hover {
+  text-decoration: underline;
+}
+.authForm .acctPrimary {
+  margin-top: 4px;
+}
+.migration {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: #edf4ed;
+  font-size: 13px;
+}
+.migration strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #23604c;
+  font-weight: 600;
+}
+.migration p {
+  font-size: 12px;
+}
+@media (max-height: 775px) {
+  .authPage {
+    padding: 12px 22px;
+  }
+  .authForm {
+    padding-block: 26px;
+  }
+  .authForm fieldset {
+    gap: 11px;
+  }
+  .authBrand {
+    min-height: 455px;
+  }
+}
+@media (max-width: 780px) {
+  .authCard {
+    grid-template-columns: 36% minmax(0, 1fr);
+  }
+  .authBrand {
+    padding-left: 20px;
+  }
+  .authBrand div {
+    font-size: 25px;
+  }
+  .authBrand p {
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+}
+
+.authLinks {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-direction: row-reverse;
+}
+.authLinks:empty {
+  display: none;
+}
+.authLinks button:only-child {
+  margin: auto;
+}
+.authLinks .forgot {
+  padding: 4px;
+  color: #64776c;
+}

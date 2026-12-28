@@ -1,0 +1,448 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font: var(--lw-size-14)/1.6 var(--lw-font);
+  color: var(--lw-ink);
+  background: var(--lw-canvas);
+  --green: var(--lw-primary);
+  --line: var(--lw-line);
+  --faint: var(--lw-secondary);
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+button:hover {
+  background: var(--lw-soft);
+}
+button:disabled {
+  opacity: 0.54;
+  cursor: default;
+}
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+input,
+textarea {
+  padding: 9px 13px;
+  border: 1px solid var(--lw-line);
+  background: var(--lw-field);
+  border-radius: 9px;
+  width: 100%;
+  outline: none;
+}
+textarea {
+  resize: none;
+  line-height: 1.9;
+}
+textarea::placeholder,
+input::placeholder {
+  color: var(--lw-secondary);
+}
+textarea:focus,
+input:focus,
+.numbers span:focus-within {
+  border-color: var(--lw-primary);
+  box-shadow: 0 0 0 3px #dcece366;
+}
+::selection {
+  color: var(--lw-selected);
+  background: var(--lw-selection);
+}
+svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  stroke-width: 1.8;
+}
+small {
+  color: var(--faint);
+  font-size: var(--lw-size-13);
+}
+h1,
+h3,
+blockquote {
+  margin: 0;
+}
+h1 {
+  font-size: 21px;
+  line-height: 1.35;
+}
+h3 {
+  font-size: var(--lw-size-16);
+  line-height: 27px;
+}
+.toolWindow {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+header,
+footer,
+.heading > div,
+footer small,
+.subnav,
+.switches,
+.actions,
+.match {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header,
+footer {
+  padding: 18px 26px;
+  gap: 14px;
+  background: var(--lw-paper);
+  border-bottom: 1px solid var(--line);
+}
+.heading {
+  min-width: 0;
+}
+.heading > div {
+  font-size: var(--lw-size-13);
+  color: var(--faint);
+  margin-top: 3px;
+}
+.heading span,
+.match b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.heading svg {
+  width: 14px;
+  height: 14px;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--lw-soft);
+  color: var(--green);
+  width: 50px;
+  height: 50px;
+  flex: none;
+}
+.badge svg {
+  width: 26px;
+  height: 26px;
+}
+footer {
+  padding-block: 11px;
+  justify-content: space-between;
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+}
+footer small svg {
+  color: var(--green);
+}
+.close {
+  border: 1px solid var(--lw-border);
+  padding: 6px 22px;
+  background: var(--lw-field);
+  color: var(--green);
+}
+.body {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 20px 26px;
+}
+.notebook,
+.notes,
+.results,
+.dictionary,
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.subnav,
+.results h3 {
+  display: flex;
+  justify-content: space-between;
+}
+.switches {
+  padding: 4px;
+  background: var(--lw-soft);
+  border-radius: 10px;
+  gap: 4px;
+}
+.switches button {
+  padding: 5px 23px;
+  color: var(--lw-secondary);
+}
+.switches [aria-pressed="true"] {
+  background: var(--lw-field);
+  box-shadow: 0 1px 4px #0f433018;
+  color: var(--green);
+  font-weight: 600;
+}
+.journal,
+.dictionary textarea {
+  flex: 1;
+  min-height: 0;
+  padding: 14px 19px;
+  font-size: var(--lw-size-16);
+  line-height: 2;
+}
+.wordCheck {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  height: 100%;
+  gap: 22px;
+}
+.scroll {
+  min-height: 0;
+  overflow: auto;
+  flex: 1;
+}
+.match {
+  padding: 12px 10px;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  justify-content: flex-start;
+}
+.match b {
+  font-weight: 500;
+}
+.match small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.match svg {
+  color: var(--green);
+}
+.empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 16px;
+  text-align: center;
+  color: var(--faint);
+  font-size: var(--lw-size-14);
+}
+.empty svg {
+  height: 35px;
+  width: 35px;
+  color: var(--lw-secondary);
+}
+.notes input {
+  width: 50%;
+  padding: 6px 12px;
+  font-size: var(--lw-size-14);
+}
+.card {
+  background: var(--lw-field);
+  padding: 16px 18px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.card blockquote {
+  background: var(--lw-warning);
+  border-left: 3px solid var(--lw-gold);
+  line-height: 1.8;
+  max-height: 145px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+.card textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+.actions {
+  justify-content: flex-end;
+  font-size: var(--lw-size-14);
+}
+.actions button:first-child {
+  margin-right: auto;
+  color: var(--green);
+}
+.settings {
+  justify-content: center;
+  gap: 20px;
+  min-height: 235px;
+  max-width: 720px;
+  margin: auto;
+}
+.numbers {
+  display: flex;
+  gap: 14px;
+}
+.numbers label {
+  flex: 1;
+  color: var(--lw-ink);
+  min-width: 0;
+}
+.numbers span {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  background: var(--lw-field);
+  box-sizing: border-box;
+  border-radius: 9px;
+  border: 1px solid var(--lw-line);
+  padding: 7px 11px 7px 0;
+  white-space: nowrap;
+  font-size: var(--lw-size-14);
+  color: var(--faint);
+}
+.numbers input {
+  font-size: var(--lw-size-18);
+  font-weight: 500;
+  color: var(--lw-ink);
+  border: none;
+  padding: 2px 7px 2px 12px;
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+.estimate {
+  background: var(--lw-soft);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+  gap: 2px;
+  color: var(--green);
+  border-radius: 10px;
+}
+.estimate strong {
+  font-size: var(--lw-size-18);
+  font-variant-numeric: tabular-nums;
+}
+.primary {
+  background: var(--green);
+  color: var(--lw-onPrimary);
+}
+.primary:hover {
+  background: color-mix(in srgb, var(--lw-primary) 89%, var(--lw-ink));
+}
+.toggle {
+  padding: 10px;
+}
+.stop {
+  background: var(--lw-error);
+  color: var(--lw-danger);
+}
+.stop:hover {
+  background: var(--lw-warning);
+}
+.warning {
+  color: var(--lw-danger);
+}
+@media (max-height: 405px) {
+  header {
+    padding-block: 10px;
+  }
+  .body {
+    padding-block: 10px;
+  }
+  .settings {
+    gap: 10px;
+    min-height: 210px;
+  }
+  footer {
+    padding-block: 6px;
+  }
+}
+@media (max-width: 525px) {
+  header,
+  footer,
+  .body {
+    padding-inline: 16px;
+  }
+  .numbers {
+    gap: 8px;
+  }
+  .switches button {
+    padding-inline: 14px;
+  }
+}
+.settingModes {
+  align-self: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.settingModes small {
+  font-size: var(--lw-size-11);
+  color: var(--green);
+}
+.toolWindow:is([data-id="alarm"], [data-id="lock"]) .settings {
+  height: auto;
+  min-height: 100%;
+  gap: 16px;
+}
+.practiceHint {
+  color: var(--lw-ink);
+  background: var(--lw-soft);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--lw-size-13);
+}
+.practiceHint strong,
+.practiceHint svg {
+  color: var(--green);
+  flex: none;
+}
+.toolWindow:has(.practiceHint[data-goal="advance"]) .advanceHook,
+.toolWindow:has(.practiceHint[data-goal="resolve"]) .resolveHook,
+.toolWindow:has(.practiceHint[data-goal="knows"]) [data-cast="认知账本"],
+.toolWindow:has(.practiceHint[data-goal="candidate"]) .memorySave,
+.toolWindow:has(.practiceHint[data-goal="confirmed"]) .confirmMemory,
+.toolWindow:has(
+    .practiceHint[data-goal="round"],
+    .practiceHint[data-goal="checked"]
+  )
+  .openReviewDesk {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+.toolWindow:has(.practiceHint[data-goal="refs"])
+  .talkChecks
+  [data-fixed="本章细纲"],
+.toolWindow:has(
+    .practiceHint[data-goal="reply"],
+    .practiceHint[data-goal="verifyPrompt"]
+  )
+  .talkSend,
+.toolWindow:has(.practiceHint[data-goal="draftOne"]) .generate,
+.toolWindow:has(.practiceHint[data-goal="draftTwo"]) .regenerate,
+.toolWindow:has(.practiceHint[data-goal="compare"]) [aria-label="对比版本"],
+.toolWindow:has(.practiceHint[data-goal="acceptDemo"]) .applyDraft,
+.toolWindow:has(.practiceHint[data-goal="preset"])
+  :is(
+    [title="管理提示词预设"],
+    .copyPreset:not(:disabled),
+    .savePreset:not(:disabled)
+  ) {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+  border-radius: 5px;
+}

@@ -1,0 +1,405 @@
+.townPage {
+  max-width: 1180px;
+  margin: 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+.shelf .townPage .hubTitle {
+  margin-bottom: 14px;
+}
+.townWallet,
+.townHero button,
+.dailyRow,
+.townGoods .primary,
+.townOrder,
+.townCurrent,
+.townNav,
+.townBetween,
+.townNav small,
+.townQuotes button,
+.townOrder label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.townPage .townWallet {
+  padding: 9px 15px;
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}
+.townWallet svg:first-child {
+  fill: #448768;
+}
+.townNav {
+  border-bottom: 1px solid var(--lw-line);
+  margin-bottom: 20px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.townNav small {
+  margin-left: auto;
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-13);
+}
+.townNav button {
+  padding: 11px 17px;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 3px solid transparent;
+  color: var(--lw-secondary);
+}
+.townNav button[aria-pressed="true"] {
+  border-color: var(--lw-primary);
+  font-weight: 600;
+  color: var(--lw-primary);
+}
+.townHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-radius: 15px;
+  min-height: 190px;
+  padding: 24px 30px;
+  background: linear-gradient(
+    105deg,
+    var(--lw-soft),
+    var(--lw-warning) 65%,
+    var(--lw-hover)
+  );
+  margin-bottom: 18px;
+  border: 1px solid var(--lw-border);
+}
+.townHero .townArt {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 60%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 29%);
+  z-index: -1;
+}
+.townHero > div {
+  width: 49%;
+}
+.townHero strong {
+  display: block;
+  font-weight: 600;
+  font-size: clamp(20px, 2.1cqw, 25px);
+  line-height: 1.52;
+  margin: 8px 0 14px;
+  letter-spacing: 0.4px;
+  color: var(--lw-ink);
+}
+.townHero small {
+  color: var(--lw-secondary);
+  letter-spacing: 1px;
+  font-size: var(--lw-size-13);
+}
+.townHero button {
+  background: var(--lw-field);
+  color: var(--lw-primary);
+  font-size: var(--lw-size-13);
+  padding: 7px 11px;
+}
+.townHero button:hover {
+  background: var(--lw-paper);
+}
+.townColumns,
+.townGoods,
+.townExchange,
+.townMetrics {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1.25fr 1fr;
+}
+.townPage .hubPanel {
+  padding: 20px;
+}
+.townBetween {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  min-height: 34px;
+}
+.townBetween button {
+  font-size: var(--lw-size-13);
+  color: var(--lw-primary);
+}
+.townPage .townBulletin,
+.townPage .dailyRow {
+  width: 100%;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 10px 4px 3px;
+  line-height: 1.65;
+  text-align: left;
+}
+.townPage .townBulletin,
+.townPage .dailyRow small {
+  display: block;
+}
+.townBulletin small {
+  display: block;
+  margin-bottom: 3px;
+}
+.townPage .dailyRow {
+  justify-content: space-between;
+  padding: 13px 4px 6px;
+}
+.dailyRow b,
+.townGoods .townPrice {
+  color: var(--lw-primary);
+  font-weight: 500;
+}
+.townPage p {
+  margin: 14px 0 0;
+  color: var(--sub);
+  line-height: 1.8;
+  font-size: var(--lw-size-13);
+}
+.townGoods {
+  margin-top: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dealArt {
+  height: 136px;
+  background: linear-gradient(135deg, #80b8ac, #266e6b);
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 11px;
+  margin-bottom: 16px;
+}
+.dealArt svg {
+  color: white;
+  width: 62px;
+  height: 62px;
+  stroke-width: 1.3;
+  filter: drop-shadow(0 1px 5px #0003);
+}
+.dealArt b {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  border-radius: 6px;
+  background: #ffefd3;
+  color: #754221;
+  padding: 3px 10px;
+  font-weight: 500;
+}
+.townGoods small {
+  margin-left: auto;
+  font-weight: 400;
+}
+.townPrice {
+  margin: 12px 0;
+  font-size: var(--lw-size-18);
+}
+.townPrice del {
+  font-size: var(--lw-size-13);
+  color: var(--lw-secondary);
+}
+.townGoods .primary {
+  width: 100%;
+  justify-content: center;
+}
+.townExchange {
+  grid-template-columns: minmax(292px, 34%) minmax(0, 1fr);
+}
+.townQuotes button {
+  width: 100%;
+  padding: 14px 8px;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: var(--lw-size-14);
+}
+.townQuotes button[aria-pressed="true"] {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  font-weight: 600;
+}
+.townQuotes b {
+  margin-left: auto;
+  font-weight: 500;
+}
+.townQuotes .townChange {
+  width: 61px;
+  text-align: right;
+  font-size: var(--lw-size-13);
+}
+.townChange {
+  color: var(--lw-danger);
+}
+.townChange[data-up="true"] {
+  color: var(--lw-gain);
+}
+.townCurrent {
+  font-size: 28px;
+  font-weight: 600;
+  flex-wrap: wrap;
+  margin: 11px 0;
+}
+.townCurrent .townChange,
+.townCurrent small {
+  font-weight: 400;
+  font-size: var(--lw-size-14);
+}
+.townChart {
+  margin: 10px 0 16px;
+  padding: 6px 14px;
+  background: var(--lw-rail);
+  border-radius: 12px;
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-12);
+}
+.townChart svg {
+  display: block;
+  height: 154px;
+  width: 100%;
+  overflow: visible;
+  cursor: crosshair;
+}
+.townOrder {
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+.townOrder label {
+  border: 1px solid var(--lw-line);
+  padding: 6px 10px;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 95px;
+}
+.townOrder input {
+  width: 100%;
+  min-width: 52px;
+}
+.townOrder label:focus-within {
+  outline: 2px solid var(--lw-primary);
+}
+.townOrder .tradeSubmit {
+  padding: 9px 16px;
+}
+.tradePanel .townBetween b {
+  font-size: var(--lw-size-13);
+  font-weight: 500;
+  color: var(--lw-primary);
+}
+.tradePanel .hubSwitch button {
+  white-space: nowrap;
+}
+.townMetrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.townMetrics .hubPanel {
+  padding: 15px 18px;
+}
+.townMetrics strong {
+  font-size: 22px;
+  display: block;
+  margin-top: 6px;
+}
+.townHold .townLine {
+  font-size: var(--lw-size-13);
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  gap: 6px;
+  padding: 11px 5px;
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, 1fr);
+  width: 100%;
+  align-items: center;
+  text-align: right;
+}
+.townLine > span:first-child {
+  text-align: left;
+}
+.townLine:has(> span:nth-child(6)) {
+  grid-template-columns: 1.65fr 0.62fr 1.1fr 1.28fr 0.7fr 0.78fr;
+}
+.townHold div.townLine:first-of-type,
+.townHold .townBetween + .townLine {
+  color: var(--sub);
+}
+@container (max-width:970px) {
+  .townNav button {
+    padding-inline: 11px;
+  }
+  .townQuotes button {
+    font-size: var(--lw-size-13);
+  }
+  .townPage .hubPanel {
+    padding: 15px;
+  }
+  .townExchange,
+  .townGoods,
+  .townMetrics,
+  .townColumns {
+    gap: 12px;
+  }
+  .townGoods h3 {
+    flex-wrap: wrap;
+  }
+  .townHero {
+    padding: 20px;
+  }
+  .townHero .townArt {
+    width: 63%;
+  }
+  .townHero > div {
+    width: 51%;
+  }
+  .townHero {
+    min-height: 158px;
+  }
+  .townOrder {
+    gap: 6px;
+  }
+}
+@container (max-width:870px) {
+  .townExchange {
+    grid-template-columns: 1fr;
+  }
+  .townQuotes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 12px;
+  }
+  .townQuotes > .townBetween {
+    grid-column: 1/-1;
+  }
+  .townQuotes button {
+    padding: 8px;
+  }
+  .townNav {
+    gap: 2px;
+  }
+  .townHero strong {
+    font-size: 19px;
+  }
+  .townMetrics .hubPanel {
+    padding: 12px;
+  }
+  .townMetrics strong {
+    font-size: 19px;
+  }
+  .townGoods .dealArt {
+    height: 110px;
+  }
+  .townGoods .dealArt svg {
+    height: 45px;
+    width: 45px;
+  }
+  .townColumns {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .townHold .townLine {
+    font-size: var(--lw-size-12);
+  }
+  .townGoods .townPrice {
+    font-size: var(--lw-size-15);
+  }
+  .townHero button {
+    font-size: var(--lw-size-12);
+  }
+}

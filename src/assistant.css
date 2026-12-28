@@ -1,0 +1,409 @@
+.chapterOutline {
+  margin: 10px 0 8px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--lw-line);
+  position: relative;
+}
+.chapterOutline header {
+  padding: 4px 0;
+  gap: 3px;
+}
+.chapterOutline header button {
+  padding: 5px;
+  gap: 4px;
+  color: var(--green);
+  font-weight: 600;
+}
+.chapterOutline header small {
+  flex: 1;
+  text-align: right;
+}
+.chapterOutline textarea {
+  display: block;
+  max-height: max(100px, 100vh - 437px);
+  min-height: 85px;
+  resize: none;
+  line-height: 1.85;
+  background: var(--lw-canvas);
+  padding: 9px 11px;
+}
+.outlineGrip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  top: -5px;
+  cursor: ns-resize;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+}
+.outlineGrip:before {
+  content: "";
+  width: 26px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--lw-border);
+}
+.outlineGrip:hover:before {
+  background: var(--green);
+}
+.assistant h3 {
+  margin: 0 0 16px;
+  color: var(--lw-ink);
+}
+.assistant .modes {
+  margin: 0;
+}
+.assistant label {
+  margin: 14px 0 6px;
+}
+.assistant select,
+.assistant input[type="number"] {
+  display: block;
+  color: var(--lw-ink);
+  background: var(--lw-field);
+  font: inherit;
+  border: 1px solid var(--lw-line);
+  border-radius: 7px;
+  width: 100%;
+  padding: 7px 10px;
+  margin-top: 6px;
+  outline-color: var(--green);
+}
+.assistant textarea {
+  margin-top: 6px;
+  min-height: 78px;
+  display: block;
+  font-size: var(--lw-size-14);
+  color: var(--lw-ink);
+}
+.assistant .goalRow {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 10px;
+}
+.assistant .presets {
+  display: flex;
+  gap: 6px;
+  margin: 2px 0 12px;
+}
+.assistant .presets button {
+  font-size: var(--lw-size-12);
+  background: var(--lw-field);
+  padding: 4px;
+  flex: 1;
+  justify-content: center;
+  border: 1px solid var(--line);
+}
+.assistant .presets button:hover,
+.assistant .presets button[aria-pressed="true"] {
+  background: var(--lw-soft);
+  color: var(--green);
+  border-color: var(--lw-border);
+}
+.scopeSummary,
+.outlineInfo,
+.previewDraft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+  font-size: var(--lw-size-13);
+  margin: 10px 0 5px;
+}
+.scopeSummary {
+  padding: 9px 10px;
+  background: var(--lw-soft);
+  border-radius: 8px;
+}
+.outlineInfo {
+  width: 100%;
+  justify-content: space-between;
+  padding: 5px 8px;
+  margin: 0;
+}
+.assistant summary {
+  cursor: pointer;
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-13);
+}
+.assistant summary:hover {
+  color: var(--green);
+}
+.refBox,
+.payload {
+  margin-top: 10px;
+}
+.refBox label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 8px 0;
+}
+.refBox label small {
+  margin-left: auto;
+}
+.refBox input {
+  accent-color: var(--green);
+}
+.assistant .creationPrevious input[type="number"] {
+  margin: 0;
+  width: 62px;
+  padding: 4px 6px;
+}
+.refBox input[type="search"] {
+  width: 100%;
+  font: inherit;
+  border-radius: 7px;
+  border: 1px solid var(--lw-line);
+  background: var(--lw-field);
+  padding: 7px 9px;
+  color: var(--lw-ink);
+  outline-color: var(--green);
+}
+.creationCatalog {
+  max-height: 142px;
+  overflow-y: auto;
+  padding: 2px 9px;
+  margin: 6px 0;
+  background: var(--lw-canvas);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.creationCatalog span {
+  overflow-wrap: anywhere;
+}
+.creationCatalog small {
+  flex-shrink: 0;
+}
+.assistant .creationCatalog label {
+  margin: 6px 0;
+  cursor: pointer;
+}
+.payload pre,
+.assistant .response p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 220px;
+  overflow: auto;
+  margin: 8px 0;
+  font: inherit;
+}
+.payload pre {
+  background: var(--lw-field);
+  padding: 10px;
+  font-size: var(--lw-size-12);
+}
+.issue {
+  display: block;
+  margin-top: 12px;
+  color: var(--lw-gold);
+}
+.assistant .response header {
+  color: var(--green);
+  font-weight: 600;
+}
+.assistant .response small {
+  display: block;
+  margin-block: 5px;
+}
+.assistant .response .primary {
+  margin-bottom: 0;
+}
+.pendingNote header {
+  margin-top: 8px;
+}
+@media (max-height: 700px) {
+  .shell aside {
+    padding-block: 10px;
+  }
+  .shell h2 {
+    margin-bottom: 10px;
+  }
+  .shell .book {
+    margin-bottom: 4px;
+  }
+}
+.promptPicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.promptPicker label,
+.promptPicker select {
+  margin: 0;
+}
+.promptPicker select {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--lw-size-13);
+  padding: 6px;
+  text-overflow: ellipsis;
+}
+.promptPicker button {
+  padding: 5px 2px;
+  color: var(--green);
+  font-size: var(--lw-size-13);
+  gap: 4px;
+}
+.toolWindow[data-id="chat"] > header {
+  padding: 14px 24px;
+}
+.toolWindow[data-id="chat"] .modes {
+  margin-left: auto;
+  display: flex;
+  flex: none;
+  align-items: center;
+  background: var(--lw-soft);
+  padding: 4px;
+  border-radius: 10px;
+  gap: 4px;
+}
+.toolWindow[data-id="chat"] .modes button {
+  color: var(--lw-secondary);
+  padding: 7px 24px;
+  font-size: var(--lw-size-14);
+}
+.toolWindow[data-id="chat"] .modes .chosen {
+  background: var(--lw-field);
+  color: var(--green);
+  font-weight: 600;
+  box-shadow: 0 1px 4px #2e5a3d20;
+}
+.talkCompact .talkCenter {
+  padding: 12px 22px 6px;
+  background: var(--lw-paper);
+}
+.talkCompact .talkPersona {
+  max-width: 340px;
+}
+.talkCompact .talkBar select {
+  margin-left: 16px;
+}
+.creationGrid {
+  display: grid;
+  grid-template-columns: minmax(260px, 26%) minmax(0, 1fr) minmax(260px, 27%);
+  width: 100%;
+  font-size: var(--lw-size-14);
+  line-height: 1.7;
+}
+.creationGrid > div {
+  min-width: 0;
+  overflow: auto;
+  padding: 21px clamp(16px, 1.8vw, 29px);
+}
+.creationGrid .createSetup {
+  background: var(--lw-rail);
+}
+.creationGrid .createRefs {
+  grid-area: 1/3;
+  background: var(--lw-canvas);
+}
+.creationGrid .createBody {
+  grid-area: 1/2;
+  background: var(--lw-paper);
+  border-inline: 1px solid var(--line);
+}
+.creationGrid h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--lw-size-16);
+  margin-bottom: 18px;
+}
+.creationGrid label {
+  display: block;
+}
+.creationGrid .refBox label {
+  display: flex;
+}
+.creationGrid input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.creationGrid .creationCatalog {
+  max-height: clamp(160px, 32vh, 380px);
+}
+.creationGrid .createBody textarea {
+  height: clamp(100px, 19vh, 220px);
+  resize: vertical;
+  padding: 12px 15px;
+}
+.creationGrid .outlineInfo {
+  text-align: left;
+  flex-wrap: wrap;
+}
+.creationGrid .outlineInfo small {
+  color: var(--green);
+}
+.creationGrid .generate,
+.creationGrid .response .primary {
+  width: 100%;
+  margin-top: 15px;
+  background: var(--green);
+  color: var(--lw-onPrimary);
+}
+.creationGrid .response {
+  margin-top: 19px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--lw-canvas);
+}
+.creationGrid .response header {
+  padding: 0 0 8px;
+  justify-content: space-between;
+  background: transparent;
+}
+.creationGrid .response button:not(.primary) {
+  padding: 5px;
+}
+.creationGrid .error {
+  color: var(--lw-danger);
+}
+.creationGrid .payload pre {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.creationGrid .promptPicker {
+  align-items: center;
+}
+@media (max-width: 949px) {
+  .creationGrid {
+    grid-template-columns: minmax(240px, 36%) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    overflow: auto;
+  }
+  .creationGrid .createRefs {
+    grid-area: 2/1;
+  }
+  .creationGrid .createBody {
+    grid-area: 1/2/3/3;
+  }
+  .creationGrid > div {
+    overflow: visible;
+  }
+}
+.toolWindow[data-id="chat"] .fastModel {
+  margin-left: auto;
+  max-width: min(32vw, 330px);
+  flex: none;
+  font-size: var(--lw-size-14);
+  color: var(--green);
+  background: var(--lw-field);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-overflow: ellipsis;
+}
+.toolWindow[data-id="chat"] .fastModel + .modes {
+  margin-left: 0;
+}
+@media (max-width: 800px) {
+  .toolWindow[data-id="chat"] .modes button {
+    padding-inline: 13px;
+  }
+}

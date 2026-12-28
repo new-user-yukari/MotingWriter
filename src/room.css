@@ -1,0 +1,703 @@
+.roomPage {
+  max-width: 1180px;
+  margin: 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+.roomPage .hubTitle {
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.studyControls,
+.studyControls label,
+.studyPanelTitle,
+.studyPages,
+.roomChips,
+.roomApply,
+.studyBlank,
+.roomFishCaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.studyControls {
+  flex-wrap: wrap;
+  font-size: var(--lw-size-13);
+}
+.studyControls label,
+.studyLamp,
+.roomPage .roomInk {
+  color: var(--lw-primary);
+  background: var(--paper);
+  padding: 6px 10px;
+  border: 1px solid var(--lw-line);
+  border-radius: 9px;
+  gap: 7px;
+  min-height: 37px;
+}
+.shelfMain .collection .studyControls select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+  width: auto;
+  border-radius: 2px;
+}
+.studyLamp[aria-pressed="true"] {
+  color: var(--lw-gold);
+  background: var(--lw-warning);
+  border-color: var(--lw-gold);
+}
+.roomPage .roomInk {
+  background: var(--lw-soft);
+  border-color: transparent;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.roomPage .roomInk svg:first-child {
+  fill: #50886d;
+}
+.roomPage .roomInk:hover,
+.studyToolbar button:hover,
+.studyControls label:hover {
+  background: var(--lw-hover);
+}
+.studyLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.studyLayout[data-editing="true"] {
+  grid-template-columns: minmax(0, 1fr) clamp(295px, 30cqw, 345px);
+}
+.studyLeft {
+  min-width: 0;
+  container-type: inline-size;
+}
+.studyFrame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #8e7956;
+  box-shadow: 0 5px 16px #3e49361c;
+}
+.studyScene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000/530;
+  stroke-width: 1;
+}
+.studyTank {
+  position: absolute;
+  left: 72%;
+  top: 38.15%;
+  width: 24.2%;
+  height: 22%;
+  overflow: hidden;
+}
+.studySea {
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+.studySea .seaScape,
+.tankGlass {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  display: block;
+}
+.tankGlass {
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 16px #062b4455,
+    inset 2px 0 1px #eafffd88,
+    inset -2px 0 1px #eafffd88;
+  background: linear-gradient(
+    117deg,
+    transparent 16%,
+    #fff1 16% 22%,
+    transparent 22% 84%,
+    #fff1 84% 87%,
+    transparent 87%
+  );
+}
+.studyWeed {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: studySway 4.5s ease-in-out infinite alternate;
+}
+@keyframes studySway {
+  from {
+    rotate: -2deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+.studyRain {
+  animation: studyRain linear infinite;
+}
+.studySnow {
+  animation: studySnow linear infinite;
+}
+.studySteam {
+  animation: studySteam 3s ease-out infinite;
+}
+.studyBubble {
+  animation: studyBubble linear infinite;
+}
+.swimPath {
+  position: absolute;
+  animation: studySwim 15s linear infinite;
+  transform-origin: center;
+}
+.swimPath .catchArt {
+  height: auto;
+  display: block;
+  width: 100%;
+  aspect-ratio: 124/90;
+  animation: studyBob 3.3s ease-in-out alternate infinite;
+  filter: drop-shadow(0 2px 2px #1438434d);
+}
+.swimPath:nth-child(even) .catchArt {
+  animation-delay: -3s;
+  animation-duration: 2.8s;
+}
+@keyframes studySwim {
+  0% {
+    left: var(--fish-start);
+    transform: scaleX(-1);
+  }
+  46% {
+    left: var(--fish-end);
+    transform: scaleX(-1);
+  }
+  50% {
+    left: var(--fish-end);
+    transform: scaleX(1);
+  }
+  96% {
+    left: var(--fish-start);
+    transform: scaleX(1);
+  }
+  100% {
+    left: var(--fish-start);
+    transform: scaleX(-1);
+  }
+}
+@keyframes studyBob {
+  from {
+    transform: translateY(-6%) rotate(3deg);
+  }
+  to {
+    transform: translateY(9%) rotate(-4deg);
+  }
+}
+@keyframes studyBubble {
+  0% {
+    transform: translateY(3px);
+    opacity: 0;
+  }
+  17% {
+    opacity: 0.84;
+  }
+  90% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate(6px, -121px);
+    opacity: 0;
+  }
+}
+@keyframes studyRain {
+  to {
+    transform: translate(-68px, 248px);
+  }
+}
+@keyframes studySnow {
+  0% {
+    transform: none;
+  }
+  50% {
+    transform: translate(15px, 120px);
+  }
+  100% {
+    transform: translate(-9px, 238px);
+  }
+}
+@keyframes studySteam {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  25% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, -15px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studyFrame *,
+  .studySea * {
+    animation: none !important;
+  }
+  .studyRain,
+  .studySnow {
+    display: none;
+  }
+}
+.studyFrame .studyHotspot {
+  position: absolute;
+  background: transparent;
+  display: block;
+  outline-offset: -2px;
+  border-radius: 7px;
+  padding: 0;
+}
+.studyFrame .studyHotspot:is(:hover, :focus-visible) {
+  background: #fff5c816;
+  outline: 2px solid #ffefb2;
+  box-shadow: 0 0 14px #ffefb284;
+}
+.studyHot-books {
+  inset: 14% 73% 17% 3%;
+}
+.studyHot-awards {
+  inset: 11% 4% 67% 72%;
+}
+.studyHot-tank {
+  inset: 36% 3% 38% 71%;
+}
+.studyHot-lamp {
+  inset: 39% 56% 41% 35%;
+}
+.studyFrame .studyZoom {
+  position: absolute;
+  top: 39.1%;
+  right: 4.4%;
+  background: #163f42a8;
+  color: white;
+  border-radius: 5px;
+  padding: 5px;
+  opacity: 0.88;
+}
+.studyFrame .studyZoom:hover {
+  opacity: 1;
+  background: #194542;
+}
+.studyZoom svg {
+  width: 14px;
+  height: 14px;
+}
+.studyPreview {
+  position: absolute;
+  left: 16px;
+  top: 15px;
+  background: #fff9e5e8;
+  box-shadow: 0 1px 5px #36240021;
+  padding: 5px 13px;
+  font-size: 13px;
+  border-radius: 16px;
+  color: #744529;
+}
+.studyToolbar {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.studyToolbar button {
+  background: var(--paper);
+  border: 1px solid var(--lw-line);
+  border-radius: 12px;
+  min-height: 66px;
+  text-align: left;
+  gap: 12px;
+  padding: 11px 15px;
+  color: var(--lw-primary);
+  font-size: var(--lw-size-15);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.studyToolbar button svg {
+  width: 35px;
+  height: 35px;
+  padding: 7px;
+  background: var(--lw-soft);
+  border-radius: 50%;
+  color: var(--lw-primary);
+}
+.studyToolbar button:first-child svg {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}
+.studyToolbar button:nth-child(3) svg {
+  background: var(--lw-warning);
+  color: var(--lw-gold);
+}
+.studyToolbar button:nth-child(4) svg {
+  background: var(--lw-warning);
+  color: var(--lw-danger);
+}
+.studyToolbar button[aria-pressed="true"] {
+  background: var(--lw-soft);
+  border-color: var(--lw-edge);
+}
+.studyToolbar small,
+.studyPanelTitle small,
+.studyRow small,
+.studyPages,
+.studyBlank {
+  color: var(--sub);
+  font-size: var(--lw-size-13);
+  font-weight: 400;
+}
+.studyToolbar small {
+  margin-left: auto;
+}
+.studyPanel {
+  background: var(--paper);
+  border: 1px solid var(--lw-line);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 15px;
+  padding: 18px;
+  max-height: calc(100vh - 147px);
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.studyPanelTitle h3 {
+  margin: 0;
+  font-size: var(--lw-size-17);
+  font-weight: 600;
+}
+.studyPanelTitle button {
+  margin-left: auto;
+  padding: 6px;
+}
+.studyPanel p {
+  font-size: var(--lw-size-13);
+  line-height: 1.75;
+  margin: 12px 0;
+  color: var(--lw-secondary);
+}
+.studyRows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow: auto;
+  scrollbar-width: thin;
+  min-height: 115px;
+  max-height: 440px;
+  padding: 2px;
+}
+.studyPanel:has(.roomChips) .studyRows {
+  flex: none;
+  max-height: none;
+  min-height: 0;
+}
+.studyRows:empty:before {
+  content: "没有符合条件的记录";
+  display: block;
+  color: var(--sub);
+  padding: 18px;
+  font-size: var(--lw-size-13);
+  text-align: center;
+}
+.studyRow {
+  width: 100%;
+  border: 1px solid var(--lw-line);
+  gap: 11px;
+  padding: 9px;
+  text-align: left;
+  color: var(--lw-ink);
+  background: var(--lw-canvas);
+  flex: none;
+  min-height: 60px;
+}
+.studyRow > svg:first-child:not(.catchArt) {
+  width: 21px;
+  height: 21px;
+}
+.studyRow .catchArt {
+  width: 52px;
+  height: 39px;
+}
+.studyRow > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.studyRow small {
+  display: block;
+  margin-top: 3px;
+  font-size: var(--lw-size-12);
+}
+.studyRow[aria-pressed="true"] {
+  border-color: var(--lw-edge);
+  background: var(--lw-soft);
+}
+.studyRow > svg:last-child {
+  margin-left: auto;
+  color: var(--lw-primary);
+}
+.studyPanel .roomQuery {
+  font-size: var(--lw-size-13);
+  background: var(--lw-rail);
+  border: 1px solid var(--lw-line);
+  border-radius: 7px;
+  padding: 8px 12px;
+  width: 100%;
+  margin: 0 0 8px;
+  flex: none;
+}
+.roomQuery:focus {
+  outline: 2px solid var(--lw-primary);
+}
+.studyPages {
+  justify-content: center;
+  margin: 0 0 8px;
+}
+.studyPages button {
+  padding: 5px 8px;
+}
+.studyReset {
+  color: var(--green);
+  font-size: var(--lw-size-13);
+  align-self: center;
+  margin: 6px 0;
+}
+.studyBlank {
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 8px;
+}
+.studyBlank > svg {
+  width: 30px;
+  height: 30px;
+}
+.studyBlank button {
+  color: var(--green);
+}
+.roomChips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 13px;
+  gap: 5px;
+}
+.roomChips button {
+  font-size: var(--lw-size-13);
+  background: var(--lw-rail);
+  justify-content: center;
+  padding: 6px 5px;
+}
+.roomChips button[aria-pressed="true"] {
+  color: var(--lw-onPrimary);
+  background: var(--lw-primary);
+}
+.studySwatch {
+  flex: none;
+  width: 43px;
+  height: 35px;
+  box-shadow: inset 0 0 0 1px #0001;
+  border-radius: 7px;
+}
+.roomApply {
+  margin-top: 14px;
+  justify-content: end;
+  font-size: var(--lw-size-13);
+}
+.roomApply button {
+  padding: 9px 12px;
+}
+.shelf dialog.roomViewer {
+  width: min(84vw, 1090px, 150vh);
+  max-width: 94vw;
+  max-height: 94vh;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  padding: 19px 22px;
+  color: var(--lw-primary);
+  background: var(--paper);
+}
+.roomViewer .studySea {
+  border: 6px solid var(--lw-primary);
+  height: auto;
+  aspect-ratio: 300/144;
+  border-radius: 12px;
+  margin: 14px 0;
+}
+.roomFishCaption {
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: var(--lw-size-13);
+  gap: 8px 20px;
+  color: var(--sub);
+}
+@container (max-width:940px) {
+  .studyToolbar button {
+    gap: 7px;
+    font-size: var(--lw-size-13);
+    padding: 9px 10px;
+    min-height: 54px;
+  }
+  .studyToolbar {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .studyToolbar button svg {
+    width: 27px;
+    height: 27px;
+    padding: 5px;
+  }
+  .studyToolbar small {
+    font-size: var(--lw-size-12);
+  }
+}
+@container (max-width:755px) {
+  .studyToolbar button {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 6px;
+    justify-content: center;
+  }
+  .studyToolbar button svg {
+    grid-row: span 2;
+  }
+  .studyToolbar small {
+    margin: 0;
+  }
+  .studyToolbar button span {
+    font-size: var(--lw-size-13);
+  }
+}
+@container (max-width:915px) {
+  .studyLayout[data-editing="true"] {
+    grid-template-columns: 1fr;
+  }
+  .studyPanel {
+    max-height: none;
+    padding: 14px 18px;
+  }
+  .studyRows {
+    max-height: 290px;
+  }
+  .roomChips {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .roomChips button {
+    padding: 7px 14px;
+  }
+  .studyPanel:has(.roomChips) .studyRows {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .roomPage .hubTitle {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+}
+.roomOffset,
+.roomHandles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.roomOffset button {
+  pointer-events: auto;
+}
+.roomHandles button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed #fff4c9;
+  color: white;
+  border-radius: 9px;
+  touch-action: none;
+  cursor: grab;
+  pointer-events: auto;
+  user-select: none;
+  background: #15403025;
+  padding: 0;
+}
+.roomHandles button:is(:hover, :focus-visible, :active) {
+  z-index: 2;
+  background: #f6db8060;
+  outline: 2px solid #fff1ad;
+}
+.roomHandles button:active {
+  cursor: grabbing;
+}
+.roomHandles span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  background: #204935ec;
+  box-shadow: 0 2px 6px #1e30243b;
+}
+.roomHandles button[data-piece="rug"] {
+  align-items: end;
+  padding-bottom: 7px;
+}
+.roomHandles button[data-piece="left"] span,
+.roomHandles button[data-piece="right"] span {
+  font-size: 12px;
+  padding: 4px;
+}
+.roomPage .startLayout {
+  background: var(--lw-soft);
+  color: var(--green);
+  font-size: var(--lw-size-13);
+  padding: 9px 12px;
+}
+.roomPage .studyControls .saveLayout {
+  padding: 8px 14px;
+}
+.layoutInstructions {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--lw-soft);
+  color: var(--lw-ink);
+  line-height: 1.8;
+}
+@container (max-width:810px) {
+  .roomPage .hubTitle {
+    gap: 8px;
+  }
+  .roomPage .studyControls {
+    gap: 5px;
+  }
+  .roomPage .studyControls label,
+  .roomPage .studyLamp,
+  .roomPage .startLayout,
+  .roomPage .roomInk {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .roomHandles span {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .roomHandles span svg {
+    display: none;
+  }
+}

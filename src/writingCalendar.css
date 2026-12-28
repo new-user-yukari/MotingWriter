@@ -1,0 +1,312 @@
+.writingCalendar {
+  width: min(926px, 95vw);
+  max-height: 94vh;
+  padding: 0;
+  border: 1px solid var(--lw-border);
+  border-radius: 16px;
+  color: var(--lw-ink);
+  background: var(--lw-paper);
+  box-shadow: 0 20px 70px #12261c36;
+  font-variant-numeric: tabular-nums;
+  --rust: var(--lw-danger);
+  --muted: var(--lw-secondary);
+}
+.writingCalendar::backdrop {
+  background: #13271e55;
+}
+.wcRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wcHeading {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+.wcHeading > b {
+  font-size: 19px;
+  white-space: nowrap;
+}
+.wcHeading > svg {
+  width: 21px;
+  height: 21px;
+  color: var(--green);
+}
+.wcHeading > span {
+  color: var(--muted);
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wcScope {
+  display: flex;
+  background: var(--lw-soft);
+  padding: 3px;
+  border-radius: 9px;
+  gap: 3px;
+}
+.wcScope button {
+  font-size: var(--lw-size-13);
+  padding: 5px 16px;
+}
+.wcScope button[aria-pressed="true"],
+.bookTarget .saveTarget {
+  background: var(--green);
+  color: var(--lw-onPrimary);
+}
+.writingCalendar button:focus-visible,
+.bookTarget input:focus {
+  outline: 2px solid var(--lw-edge);
+  outline-offset: 1px;
+}
+.wcMain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 252px;
+  gap: 24px;
+  padding: 20px 24px;
+}
+.wcMonthNav {
+  gap: 4px;
+}
+.wcMonthNav b {
+  font-size: var(--lw-size-17);
+  min-width: 125px;
+  text-align: center;
+}
+.wcMonthNav button {
+  padding: 6px;
+}
+.wcMonthNav .wcToday,
+.bookTarget .setTarget {
+  color: var(--green);
+  background: var(--lw-rail);
+  padding: 6px 11px;
+  font-size: var(--lw-size-13);
+}
+.wcToday {
+  margin-left: auto;
+}
+.wcSummary {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 1.2fr 0.8fr;
+  gap: 12px;
+  margin: 18px 0;
+}
+.wcSummary div {
+  display: grid;
+  gap: 3px;
+  align-content: start;
+}
+.wcSummary b {
+  font-size: var(--lw-size-18);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.wcSummary span,
+.wcLegend,
+.wcDetails span,
+.wcDetails dt,
+.wcTotals,
+.wcHint,
+.wcMonth small,
+.wcDetails small {
+  color: var(--muted);
+  font-size: var(--lw-size-13);
+}
+.wcDates {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.wcDates > span {
+  font-size: var(--lw-size-12);
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 4px;
+}
+.wcDates button {
+  background: var(--lw-rail);
+  min-height: clamp(44px, 7vh, 56px);
+  padding: 5px 2px;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: center;
+  line-height: 1.35;
+  font-size: var(--lw-size-13);
+}
+.wcDates button[data-active="true"] {
+  background: var(--lw-soft);
+}
+.wcDates button[data-negative="true"] {
+  background: var(--lw-error);
+}
+.wcDates b,
+.wcMonthNet,
+.wcNet {
+  color: var(--green);
+}
+.wcDates b {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.wcDates button[aria-pressed="true"],
+.wcDates button:hover:enabled {
+  box-shadow: inset 0 0 0 2px var(--green);
+}
+.wcDates button[data-negative="true"][aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--rust);
+}
+.wcDates button[aria-current="date"] span {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.wcDates button:disabled {
+  background: transparent;
+}
+.wcDates button span {
+  position: relative;
+}
+.wcDates em,
+.wcLegend em {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b98423;
+}
+.wcDates em {
+  position: absolute;
+  top: 5px;
+  right: -10px;
+}
+.wcLegend {
+  margin: 13px 0;
+  font-size: var(--lw-size-12);
+  gap: 18px;
+}
+.wcTotals {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.wcTotals b {
+  color: var(--lw-ink);
+  font-size: var(--lw-size-14);
+}
+.wcDetails {
+  padding: 19px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--lw-rail);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.wcDetails .wcRow {
+  justify-content: space-between;
+}
+.wcDetails > .wcRow:first-child b {
+  font-size: var(--lw-size-16);
+}
+.wcNet {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wcNet strong {
+  font-size: 31px;
+  line-height: 1.25;
+}
+.wcNet span {
+  margin-left: auto;
+}
+.wcDetails dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 9px;
+}
+.wcDetails dd {
+  text-align: right;
+  margin: 0;
+}
+.wcEmpty {
+  text-align: center;
+  margin: auto 0;
+  padding: 22px 0;
+  color: var(--muted);
+}
+.bookTarget {
+  margin-top: auto;
+  border-top: 1px solid var(--lw-line);
+  padding-top: 15px;
+  display: grid;
+  gap: 10px;
+}
+.bookTarget progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--green);
+}
+.bookTarget input {
+  background: var(--lw-field);
+  border: 1px solid var(--lw-border);
+  border-radius: 7px;
+  padding: 8px;
+  min-width: 0;
+  width: 100%;
+}
+.bookTarget .setTarget {
+  justify-self: start;
+  background: var(--lw-soft);
+}
+.bookTarget button {
+  padding: 5px 10px;
+}
+.wcHint {
+  padding: 12px 24px;
+  border-top: 1px solid var(--line);
+  font-size: var(--lw-size-12);
+}
+.writingCalendar [data-negative="true"] b,
+.wcNet[data-negative="true"],
+.wcMonthNet[data-negative="true"] {
+  color: var(--rust);
+}
+@media (max-width: 850px) {
+  .wcMain {
+    grid-template-columns: minmax(0, 1fr) 217px;
+    gap: 14px;
+    padding: 15px;
+  }
+  .wcDates {
+    gap: 3px;
+  }
+  .wcDates b {
+    font-size: var(--lw-size-12);
+  }
+  .wcDetails {
+    padding: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .wcMain {
+    grid-template-columns: 1fr;
+  }
+  .wcHeading {
+    gap: 6px;
+    padding: 12px;
+  }
+  .wcScope button {
+    padding-inline: 7px;
+  }
+}

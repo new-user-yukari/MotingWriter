@@ -1,0 +1,93 @@
+.acctField {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+  font-size: var(--lw-size-14);
+  min-width: 0;
+}
+.acctField input,
+.shelf .acctField input {
+  font: inherit;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  background: var(--lw-field);
+  border: 1px solid var(--lw-border);
+  border-radius: 8px;
+  outline: 0;
+  padding: 10px 12px;
+  color: var(--lw-ink);
+  line-height: 1.5;
+}
+.acctField input:focus,
+.shelf .acctField input:focus {
+  border-color: var(--lw-primary);
+  box-shadow: 0 0 0 3px #27816a13;
+}
+.acctPassword {
+  position: relative;
+}
+.acctPassword input,
+.shelf .acctPassword input {
+  padding-right: 41px;
+}
+.acctPassword button {
+  display: flex;
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  padding: 8px;
+  color: var(--lw-secondary);
+}
+.acctOptions {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  flex-wrap: wrap;
+}
+.acctOptions label,
+.shelf .acctOptions label,
+.authConsent {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: var(--lw-size-13);
+  font-weight: 400;
+  color: var(--lw-ink);
+  cursor: pointer;
+  margin: 0;
+}
+.acctOptions input,
+.shelf .acctOptions input,
+.authConsent input {
+  margin: 0;
+  accent-color: var(--lw-primary);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+.acctError {
+  color: var(--lw-danger);
+  font-size: var(--lw-size-13);
+  overflow-wrap: anywhere;
+}
+.acctPrimary,
+.shelf .acctPrimary {
+  display: flex;
+  background: var(--lw-primary);
+  color: var(--lw-onPrimary);
+  font-size: var(--lw-size-14);
+  line-height: 1.5;
+  font-weight: 500;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 18px;
+  border-radius: 8px;
+}
+.acctPrimary:hover:not(:disabled),
+.shelf .acctPrimary:hover {
+  background: color-mix(in srgb, var(--lw-primary) 89%, var(--lw-ink));
+}

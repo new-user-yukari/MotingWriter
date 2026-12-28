@@ -1,0 +1,266 @@
+.ipDesk .pressIntro {
+  gap: 16px;
+  margin: 0 0 16px;
+}
+.ipDesk .pressCover {
+  width: 65px;
+}
+.ipDesk .pressIntro > div:nth-child(2) {
+  min-width: 0;
+}
+.ipSales {
+  margin-left: auto;
+  color: var(--lw-primary);
+  font-size: var(--lw-size-13);
+  padding: 7px;
+  white-space: nowrap;
+}
+.ipSummary {
+  color: var(--lw-ink);
+  font-size: var(--lw-size-13);
+  margin-top: 5px;
+}
+.ipSummary em {
+  margin-left: 8px;
+}
+.ipTabs {
+  width: fit-content;
+  margin-bottom: 21px;
+}
+.ipDesk .ipTabs button {
+  padding: 8px 12px;
+}
+.ipDesk .ipTabs button svg {
+  width: 16px;
+  height: 16px;
+}
+.ipDesk .pressLine h3 {
+  font-size: var(--lw-size-17);
+}
+.ipOffers,
+.ipPrizes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin: 14px 0;
+}
+.ipOffers > div,
+.ipPrizes > div {
+  border: 1px solid var(--lw-line);
+  border-radius: 10px;
+  padding: 18px;
+  background: var(--lw-canvas);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.ipOffers > div.ipSigned {
+  background: var(--lw-rail);
+}
+.ipOffers strong {
+  display: block;
+  font-size: 20px;
+  color: var(--lw-primary);
+  font-weight: 600;
+  margin: 0 0 14px;
+  margin-top: auto;
+}
+.ipOffers button,
+.ipDone,
+.ipGo,
+.ipName,
+.ipPrize,
+.ipNominee {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ipOffers button {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  font-size: var(--lw-size-14);
+  justify-content: center;
+}
+.ipOffers button:hover:not(:disabled) {
+  color: var(--lw-onPrimary);
+  background: color-mix(in srgb, var(--lw-primary) 89%, var(--lw-ink));
+}
+.ipOffers button svg {
+  width: 14px;
+}
+.ipOffers b,
+.ipPrizes b {
+  font-size: var(--lw-size-16);
+}
+.ipOffers b.ipDone {
+  font-size: var(--lw-size-13);
+  color: var(--lw-primary);
+}
+.ipDesk .ipOffers p,
+.ipDesk .ipPrizes p {
+  font-size: var(--lw-size-13);
+  margin: 6px 0 15px;
+}
+.ipDesk .ipPrizes p {
+  margin: 5px 0 0;
+}
+.ipDesk .pressNote {
+  margin: 12px 0 0;
+}
+.ipPrize {
+  background: linear-gradient(105deg, var(--lw-warning), var(--lw-warning));
+  border: 1px solid var(--lw-border);
+  padding: 18px;
+  border-radius: 9px;
+  gap: 16px;
+}
+.ipPrize b,
+.ipPrize h3,
+.ipPrize svg {
+  color: var(--lw-gold);
+}
+.ipPrize svg {
+  width: 36px;
+  height: 36px;
+}
+.ipPrize b {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.ipDesk .ipEnter,
+.ipDesk .ipNominee {
+  margin: 15px 0;
+}
+.ipNominee,
+.ipGo {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}
+.ipGo {
+  margin-top: 16px;
+  font-size: var(--lw-size-13);
+}
+.ipDesk > small {
+  display: block;
+  margin-top: 12px;
+}
+.ipResult {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--lw-rail);
+  padding: 15px 18px;
+  border-radius: 9px;
+  margin: 16px 0;
+  gap: 8px;
+}
+.ipResult strong {
+  display: block;
+  font-weight: 600;
+  font-size: var(--lw-size-18);
+  color: var(--lw-primary);
+}
+.ipStages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin: 22px 0;
+}
+.ipStages span {
+  text-align: center;
+  padding: 8px 0;
+  font-size: var(--lw-size-13);
+  background: var(--lw-rail);
+  color: var(--lw-secondary);
+  border-radius: 5px;
+}
+.ipStages span.reached {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  font-weight: 600;
+}
+.ipJury summary {
+  cursor: pointer;
+  color: var(--lw-primary);
+  margin-bottom: 10px;
+}
+.ipJury .pressLine {
+  border-top: 1px solid var(--lw-line);
+  padding: 6px 10px;
+}
+.ipJury .pressLine b {
+  font-size: var(--lw-size-13);
+}
+.pressPage .ipCosts {
+  font-size: var(--lw-size-13);
+  color: var(--lw-primary);
+  background: var(--lw-rail);
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+@container (max-width:1020px) {
+  .pressPage .townNav button {
+    font-size: var(--lw-size-13);
+    padding: 10px 9px;
+    gap: 5px;
+  }
+}
+@container (max-width:890px) {
+  .pressPage .townNav button svg {
+    display: none;
+  }
+  .ipOffers > div,
+  .ipPrizes > div {
+    padding: 12px;
+  }
+  .ipDesk .pressIntro {
+    gap: 11px;
+  }
+  .ipDesk .pressCover {
+    width: 53px;
+  }
+  .ipDesk .ipTabs button {
+    padding: 7px 9px;
+    font-size: var(--lw-size-13);
+  }
+  .ipResult strong,
+  .ipOffers strong {
+    font-size: var(--lw-size-16);
+  }
+  .ipDesk .ipSales {
+    gap: 2px;
+  }
+  .ipDesk .ipName {
+    gap: 5px;
+  }
+}
+@container (max-width:745px) {
+  .pressPage .townNav {
+    gap: 3px;
+  }
+  .pressPage .townNav button {
+    padding: 10px 6px;
+  }
+  .ipDesk .pressIntro {
+    flex-wrap: wrap;
+  }
+  .ipOffers,
+  .ipPrizes {
+    gap: 8px;
+  }
+  .ipOffers button {
+    font-size: var(--lw-size-13);
+    padding: 8px 4px;
+    gap: 3px;
+  }
+  .ipDesk .pressIntro h3 {
+    font-size: var(--lw-size-18);
+  }
+  .ipDesk .ipSales {
+    padding: 5px;
+  }
+  .ipSummary em {
+    display: block;
+    width: fit-content;
+    margin: 4px 0 0;
+  }
+}

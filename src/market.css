@@ -1,0 +1,349 @@
+.marketHero,
+.marketBreadth,
+.marketRank,
+.flatFirms,
+.marketModes,
+.plotOptions,
+.plotOptions label,
+.marketStats,
+.maReadout,
+.payoutLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.marketHero {
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 28px;
+  background: linear-gradient(105deg, var(--lw-soft), var(--lw-canvas));
+  border: 1px solid var(--lw-line);
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+.marketHero h3,
+.firmProfile h3,
+.firmNews h3 {
+  margin: 0;
+  font-size: var(--lw-size-16);
+  font-weight: 600;
+  color: var(--lw-primary);
+}
+.indexNumber {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 7px 0;
+  color: var(--lw-ink);
+}
+.indexNumber span {
+  font-size: var(--lw-size-15);
+  margin-left: 10px;
+}
+.marketBreadth {
+  white-space: nowrap;
+  font-size: var(--lw-size-13);
+  color: var(--lw-secondary);
+}
+.marketBreadth span:first-child {
+  color: var(--lw-gain);
+}
+.marketBreadth span:last-child {
+  color: var(--lw-danger);
+}
+.indexPlot {
+  width: 64%;
+  max-width: 700px;
+  min-width: 0;
+  color: var(--sub);
+}
+.indexPlot svg {
+  width: 100%;
+  height: 116px;
+  display: block;
+}
+.indexPlot .townBetween {
+  min-height: 25px;
+  font-size: var(--lw-size-14);
+}
+.rankColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.marketRank {
+  width: 100%;
+  padding: 12px 8px;
+  border-top: 1px solid var(--line);
+  font-size: var(--lw-size-14);
+  text-align: left;
+  border-radius: 0;
+}
+.marketRank em {
+  width: 25px;
+  text-align: center;
+}
+.marketRank b {
+  margin-left: auto;
+  font-weight: 500;
+}
+.marketRank small {
+  margin-left: 10px;
+}
+.marketRank .townChange {
+  min-width: 63px;
+  text-align: right;
+}
+.marketRank svg {
+  color: var(--lw-secondary);
+}
+.rankColumns .townBetween {
+  margin-bottom: 8px;
+}
+.rankColumns .hubPanel {
+  margin-bottom: 0;
+}
+.flatFirms {
+  margin-top: 10px;
+  font-size: var(--lw-size-13);
+  color: var(--sub);
+}
+.marketModes {
+  gap: 5px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+.marketModes button {
+  padding: 6px 12px 8px;
+  color: var(--sub);
+  border-radius: 7px 7px 0 0;
+  border-bottom: 2px solid transparent;
+  font-size: var(--lw-size-13);
+}
+.marketModes button[aria-pressed="true"] {
+  color: var(--green);
+  font-weight: 600;
+  border-color: var(--green);
+  background: var(--lw-rail);
+}
+.plotOptions,
+.maReadout {
+  font-size: var(--lw-size-12);
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--lw-secondary);
+  margin: 6px 0;
+}
+.plotOptions label {
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.plotOptions input {
+  margin: 0;
+  accent-color: var(--green);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+.plotOptions label:has(input:disabled) {
+  opacity: 0.52;
+  cursor: default;
+}
+.marketAnalysis .townChart {
+  margin-bottom: 8px;
+  padding: 3px 14px 5px;
+}
+.marketAnalysis .townChart svg {
+  height: clamp(138px, 20vh, 213px);
+  touch-action: pan-y;
+}
+.marketAnalysis .townChart .townBetween {
+  min-height: 28px;
+  gap: 5px;
+}
+.marketStats {
+  color: var(--sub);
+  font-size: var(--lw-size-12);
+  gap: 8px 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.marketStats span {
+  cursor: help;
+}
+.marketStats b {
+  font-weight: 500;
+  color: var(--lw-ink);
+  font-size: var(--lw-size-13);
+}
+.marketAnalysis + .townOrder {
+  margin-top: 16px;
+}
+.townPage .tradePanel > p {
+  margin-top: 5px;
+  font-size: var(--lw-size-12);
+}
+.plotNote {
+  font-size: var(--lw-size-12);
+  padding: 5px 0;
+  max-height: 60px;
+  overflow: auto;
+}
+.tradeMark,
+.newsMark {
+  cursor: help;
+}
+.firmGrid,
+.firmSpecial {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 10px 0;
+}
+.firmGrid div,
+.firmSpecial div {
+  padding: 8px 12px;
+  background: var(--lw-rail);
+  border-radius: 8px;
+}
+.firmGrid b,
+.firmSpecial b {
+  display: block;
+  font-size: var(--lw-size-16);
+  font-weight: 600;
+}
+.firmSpecial {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+.firmSpecial div {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}
+.newsScroll {
+  max-height: 280px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  margin: 10px 0;
+  font-size: var(--lw-size-13);
+}
+.newsScroll > div {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.newsScroll strong {
+  display: block;
+  font-size: var(--lw-size-14);
+  font-weight: 500;
+  margin: 4px 0;
+}
+.townPage .firmProfile p,
+.townPage .firmNews p {
+  font-size: var(--lw-size-12);
+  margin-top: 4px;
+}
+.payoutLine {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1.5fr) 1.3fr repeat(3, 1fr);
+  font-size: var(--lw-size-13);
+  text-align: right;
+  padding: 9px 2px;
+  border-top: 1px solid var(--line);
+}
+.payoutLine span:first-child,
+.payoutLine span:nth-child(2) {
+  text-align: left;
+}
+.dividendPanel p {
+  margin: 10px 0;
+}
+.dividendPanel b {
+  color: var(--lw-primary);
+  font-weight: 500;
+}
+.townNav button {
+  padding-inline: 13px;
+}
+@container (max-width:1000px) {
+  .marketRank small {
+    display: block;
+    margin: 4px 0 0;
+  }
+  .marketRank {
+    gap: 8px;
+  }
+  .marketHero {
+    padding: 16px 20px;
+  }
+  .marketModes button {
+    padding-inline: 9px;
+  }
+  .plotOptions {
+    gap: 8px;
+  }
+  .marketHero .indexPlot small {
+    font-size: var(--lw-size-11);
+  }
+  .indexNumber {
+    font-size: 28px;
+  }
+  .townNav button {
+    padding-inline: 9px;
+  }
+  .townNav small {
+    gap: 5px;
+    font-size: var(--lw-size-12);
+  }
+  .marketHero .indexPlot {
+    width: 58%;
+  }
+  .marketStats {
+    gap: 6px;
+  }
+}
+@container (max-width:750px) {
+  .townNav button {
+    padding-inline: 7px;
+    font-size: var(--lw-size-13);
+  }
+  .marketHero {
+    gap: 12px;
+  }
+  .marketRank {
+    padding: 10px 2px;
+  }
+  .marketRank small {
+    font-size: var(--lw-size-12);
+  }
+  .marketHero .indexPlot .townBetween small:nth-child(2) {
+    display: none;
+  }
+}
+.firmPayout,
+.firmShifts {
+  font-size: var(--lw-size-13);
+  line-height: 1.75;
+  color: var(--lw-primary);
+  margin: 8px 0;
+}
+.firmPayout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.firmShifts {
+  border-block: 1px solid var(--line);
+  padding: 7px 0;
+}
+.firmShifts summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.firmShifts div {
+  margin-top: 5px;
+}
+.firmShifts div span {
+  color: var(--sub);
+  margin-right: 6px;
+}

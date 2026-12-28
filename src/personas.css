@@ -1,0 +1,229 @@
+.toolWindow[data-id="personas"] {
+  > .body {
+    padding: 0;
+    overflow: hidden;
+  }
+  .currentPersona,
+  .personaName,
+  .personaLabel,
+  .personaHint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .currentPersona {
+    margin-left: auto;
+    flex: none;
+    gap: 6px;
+    font-size: var(--lw-size-14);
+    color: var(--green);
+  }
+  .currentPersona b,
+  .personaList span,
+  .personaModel {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .currentPersona b {
+    max-width: 34vw;
+  }
+  > footer small {
+    min-width: 0;
+    max-height: 3.2em;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    align-items: safe center;
+  }
+  > footer button {
+    flex: none;
+  }
+  .savePersona {
+    margin-left: auto;
+  }
+  .personaLayout {
+    display: grid;
+    height: 100%;
+    grid-template-columns: clamp(178px, 28vw, 300px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .personaLibrary,
+  .personaEditor {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .personaLibrary {
+    padding: 22px 14px 16px;
+    gap: 14px;
+    background: var(--lw-rail);
+    border-right: 1px solid var(--line);
+  }
+  .addPersona {
+    background: var(--lw-field);
+    border: 1px solid var(--lw-border);
+    color: var(--green);
+    font-weight: 600;
+  }
+  .personaList {
+    flex: 1;
+    overflow: auto;
+    padding: 3px;
+    margin: -3px;
+  }
+  .personaList button {
+    width: 100%;
+    padding: 8px 10px;
+    margin-bottom: 4px;
+    gap: 7px;
+  }
+  .personaList span {
+    margin-right: auto;
+  }
+  .personaList small {
+    flex: none;
+    font-size: var(--lw-size-12);
+    font-weight: 400;
+  }
+  .personaList [aria-pressed="true"] {
+    color: var(--lw-primary);
+    background: var(--lw-soft);
+    font-weight: 600;
+  }
+  .personaList svg {
+    color: var(--green);
+  }
+  .personaList i {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    background: var(--lw-gold);
+    border-radius: 50%;
+  }
+  .personaLibrary > small {
+    border-top: 1px solid var(--line);
+    padding: 12px 4px 0;
+    line-height: 1.8;
+  }
+  .personaEditor {
+    overflow: auto;
+    padding: 22px 28px;
+  }
+  .personaEditor label {
+    font-weight: 600;
+  }
+  .personaName,
+  .personaLabel {
+    flex: none;
+    white-space: nowrap;
+  }
+  .personaName input {
+    min-width: 0;
+    flex: 1;
+    padding: 8px 13px;
+    font-size: var(--lw-size-16);
+  }
+  .personaEditor button {
+    flex: none;
+    padding: 6px 9px;
+    font-size: var(--lw-size-14);
+  }
+  .copyPersona,
+  .undoRefine,
+  .refinePersona {
+    color: var(--green);
+  }
+  .refinePersona {
+    background: var(--lw-soft);
+    font-weight: 600;
+  }
+  .addPersona:hover:enabled,
+  .refinePersona:hover:enabled {
+    background: var(--lw-hover);
+  }
+  .personaLabel {
+    margin: 16px 0 7px;
+    font-variant-numeric: tabular-nums;
+  }
+  .personaModel {
+    margin-left: auto;
+  }
+  .personaEditor textarea {
+    flex: 1;
+    min-height: 86px;
+    font-size: var(--lw-size-16);
+    padding: 12px 16px;
+  }
+  #personaVoice {
+    flex-grow: 1.2;
+  }
+  .personaEditor :is(input, textarea):read-only {
+    background: var(--lw-rail);
+    color: var(--lw-ink);
+  }
+  .personaHint {
+    align-items: flex-start;
+    margin-top: 9px;
+    gap: 6px;
+  }
+  .personaHint svg {
+    width: 15px;
+    margin-top: 2px;
+  }
+  [data-blocked="true"] .personaHint {
+    color: var(--lw-danger);
+  }
+  @media (max-width: 860px), (max-height: 610px) {
+    > header,
+    > footer {
+      padding: 9px 16px;
+    }
+    .personaLibrary {
+      padding: 14px 10px;
+      gap: 10px;
+    }
+    .personaList button {
+      font-size: var(--lw-size-14);
+      padding: 7px;
+      gap: 5px;
+    }
+    .personaLibrary > small {
+      line-height: 1.6;
+      padding: 8px 2px 0;
+    }
+    .personaEditor {
+      padding: 14px 16px;
+    }
+    .personaName,
+    .personaLabel {
+      gap: 6px;
+    }
+    .personaEditor button {
+      padding: 4px 6px;
+    }
+  }
+  @media (max-height: 540px) {
+    > header,
+    > footer {
+      padding-block: 6px;
+    }
+    .personaEditor {
+      padding-block: 10px;
+    }
+    .personaName input {
+      padding-block: 5px;
+    }
+    .personaLabel {
+      margin: 7px 0 4px;
+    }
+    .personaHint {
+      margin-top: 5px;
+    }
+    .personaEditor textarea {
+      min-height: 68px;
+      padding: 7px 11px;
+      font-size: var(--lw-size-15);
+      line-height: 1.7;
+    }
+  }
+}

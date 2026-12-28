@@ -1,0 +1,459 @@
+.pressPage {
+  max-width: 1110px;
+  margin: 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+.pressPage .townWallet,
+.pressMarket {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}
+.pressPage .hubTitle {
+  margin-bottom: 15px;
+}
+.pressPage h1 {
+  overflow-wrap: anywhere;
+}
+.pressPage small,
+.pressPage p,
+.pressAction,
+.pressRestock,
+.pressPage details {
+  font-size: var(--lw-size-13);
+  color: var(--lw-secondary);
+  line-height: 1.8;
+}
+.pressPage p {
+  font-size: var(--lw-size-14);
+  margin: 10px 0 16px;
+}
+.pressPage b {
+  font-weight: 600;
+  color: var(--lw-ink);
+}
+.pressNumbers .pressLoss,
+.pressPage .pressLoss {
+  color: var(--lw-danger);
+}
+.pressPage .primary {
+  font-size: var(--lw-size-14);
+  padding: 10px 16px;
+}
+.pressPage select,
+.pressPage input {
+  display: block;
+  font: inherit;
+  font-size: var(--lw-size-14);
+  padding: 8px 10px;
+  width: 100%;
+  color: var(--lw-ink);
+  background: var(--lw-field);
+  border: 1px solid var(--lw-border);
+  border-radius: 7px;
+  outline-color: var(--lw-primary);
+  margin-top: 5px;
+}
+.pressPage input:focus,
+.pressPage select:focus {
+  border-color: var(--lw-primary);
+}
+.pressPage label,
+.pressTotal {
+  font-size: var(--lw-size-13);
+  color: var(--lw-secondary);
+  min-width: 0;
+}
+.pressFound {
+  text-align: center;
+  background: linear-gradient(var(--lw-soft), var(--lw-paper) 56%);
+  padding: clamp(30px, 5vw, 70px) 18px;
+}
+.pressFound h3,
+.pressFound form,
+.pressShelf {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.pressFound h3 {
+  font-size: 23px;
+  letter-spacing: 1px;
+  font-family: SimSun, serif;
+}
+.pressFound form {
+  align-items: end;
+  text-align: left;
+  margin: 30px auto 15px;
+}
+.pressFound label {
+  width: 260px;
+  max-width: 60%;
+}
+.pressShelf {
+  align-items: end;
+  padding: 20px 0;
+  margin-bottom: 12px;
+  gap: 0;
+}
+.pressShelf .pressCover {
+  width: 95px;
+  transform: rotate(-9deg);
+}
+.pressShelf .pressCover:last-child {
+  transform: rotate(9deg);
+}
+.pressShelf .pressCover:nth-child(2) {
+  transform: translateY(-14px) scale(1.07);
+  z-index: 1;
+}
+.pressDesk {
+  display: grid;
+  grid-template-columns: minmax(225px, 29%) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.pressIndex .hubPanel {
+  padding: 17px;
+}
+.pressIndex .pressLine {
+  padding: 0 6px;
+}
+.pressIndex small,
+.pressMarket small,
+.pressRow small {
+  display: block;
+  font-size: var(--lw-size-12);
+}
+.pressIndex .hubPanel > small {
+  margin: 13px 6px 0;
+}
+.pressLine,
+.pressIntro,
+.pressRestock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.pressLine {
+  flex-wrap: wrap;
+}
+.pressLine > b {
+  font-size: var(--lw-size-15);
+}
+.pressList {
+  margin-top: 12px;
+  max-height: 520px;
+  overflow: auto;
+}
+.pressList button,
+.pressMarket {
+  width: 100%;
+  text-align: left;
+  gap: 15px;
+  padding: 13px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  white-space: normal;
+}
+.pressList button {
+  margin-bottom: 5px;
+}
+.pressList .pressCover {
+  width: 45px;
+}
+.pressList b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: var(--lw-size-15);
+}
+.pressList button[aria-pressed="true"],
+.pressTerms button[aria-pressed="true"] {
+  background: var(--lw-soft);
+  border-color: var(--lw-edge);
+}
+.pressMarket {
+  justify-content: space-between;
+  background: var(--lw-warning);
+  padding: 15px 18px;
+}
+.pressMarket small,
+.pressMarket b,
+.pressMarket svg {
+  color: var(--lw-gold);
+}
+.pressIntro {
+  justify-content: flex-start;
+  gap: 22px;
+  margin: 0 0 19px;
+}
+.pressIntro h3,
+.pressSales h3 {
+  font-size: 21px;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.pressIntro p {
+  margin: 7px 0 0;
+  color: var(--lw-ink);
+}
+.pressTraits,
+.pressTerms,
+.pressFields,
+.pressNumbers,
+.pressRow {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+.pressTraits,
+.pressNumbers {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pressTraits {
+  gap: 22px;
+}
+.pressTraits span {
+  display: flex;
+  justify-content: space-between;
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-13);
+}
+.pressTraits div > div {
+  height: 5px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--lw-soft);
+  margin-top: 5px;
+}
+.pressTraits i {
+  height: 100%;
+  display: block;
+  background: #659778;
+  border-radius: 3px;
+}
+.pressPage .pressNote {
+  background: var(--lw-warning);
+  color: var(--lw-danger);
+  border-radius: 9px;
+  padding: 12px 15px;
+  font-size: var(--lw-size-13);
+}
+.pressNote b {
+  color: var(--lw-gold);
+}
+.pressTerms {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.pressTerms button {
+  display: block;
+  border: 1px solid var(--lw-line);
+  border-radius: 9px;
+  text-align: left;
+  padding: 13px;
+  white-space: normal;
+}
+.pressTerms span {
+  display: block;
+  font-size: var(--lw-size-13);
+  color: var(--lw-secondary);
+  margin-top: 4px;
+}
+.pressAction {
+  padding-top: 15px;
+  border-top: 1px solid var(--lw-line);
+  margin-top: 16px;
+}
+.pressFields {
+  grid-template-columns: 1fr 1fr;
+  gap: 13px 18px;
+}
+.pressTotal {
+  background: var(--lw-rail);
+  border-radius: 7px;
+  padding: 5px 12px;
+}
+.pressTotal strong,
+.pressNumbers strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--lw-primary);
+}
+.pressStudio .pressCover {
+  width: 53px;
+}
+.pressNumbers {
+  padding: 14px 18px;
+  background: var(--lw-rail);
+  border-radius: 9px;
+}
+.pressReport .pressNumbers {
+  margin-top: 0;
+}
+.pressChart {
+  height: 115px;
+  display: flex;
+  gap: 4px;
+  margin: 15px 0 6px;
+}
+.pressChart > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--lw-rail);
+}
+.pressChart i {
+  flex: none;
+}
+.pressPage label {
+  margin: 0;
+}
+.pressChart i,
+.pressLegend:before,
+.pressLegend span:before {
+  background: #d6a861;
+}
+.pressChart i:last-child,
+.pressLegend:before {
+  background: #56876e;
+}
+.pressLegend:before,
+.pressLegend span:before {
+  content: "";
+  display: inline-block;
+  border-radius: 2px;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+}
+.pressLegend span {
+  margin-left: 12px;
+}
+.pressRestock {
+  margin-top: 18px;
+  align-items: end;
+  flex-wrap: wrap;
+  justify-content: start;
+}
+.pressRestock > span {
+  margin: 0 0 8px auto;
+}
+.pressRestock select {
+  min-width: 155px;
+}
+.pressSales details {
+  margin-top: 15px;
+}
+.pressSales summary {
+  cursor: pointer;
+  color: var(--lw-primary);
+}
+.pressRow {
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  margin: 0;
+  align-items: center;
+  text-align: right;
+  width: 100%;
+  border-top: 1px solid var(--lw-line);
+  padding: 13px 10px;
+  color: var(--lw-secondary);
+  white-space: normal;
+}
+.pressRow > span:first-child {
+  text-align: left;
+}
+button.pressRow {
+  color: var(--lw-ink);
+}
+.pressReport > small {
+  display: block;
+  margin-top: 12px;
+}
+.pressEmpty {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 65px 15px;
+  color: var(--lw-secondary);
+}
+.pressEmpty svg:first-child {
+  width: 31px;
+  height: 31px;
+}
+@container (max-width:880px) {
+  .pressDesk {
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pressPage .hubPanel:not(.pressFound) {
+    padding: 16px;
+  }
+  .pressIndex .hubPanel:not(.pressFound) {
+    padding: 10px;
+  }
+  .pressList button {
+    padding: 10px 8px;
+    gap: 10px;
+  }
+  .pressIndex .pressLine {
+    margin: 5px 0;
+  }
+  .pressTerms button {
+    padding: 9px;
+  }
+  .pressTerms span {
+    font-size: var(--lw-size-12);
+  }
+  .pressIntro {
+    gap: 15px;
+  }
+  .pressTraits {
+    gap: 12px;
+  }
+  .pressNumbers {
+    gap: 7px;
+    padding: 11px;
+  }
+  .pressNumbers strong {
+    font-size: var(--lw-size-16);
+  }
+  .pressPage .townNav button {
+    padding: 10px 12px;
+  }
+  .pressRestock {
+    gap: 6px;
+  }
+  .pressRestock select {
+    min-width: 120px;
+  }
+  .pressAction {
+    gap: 6px;
+  }
+}
+@container (max-width:694px) {
+  .pressDesk {
+    display: block;
+  }
+  .pressList {
+    display: flex;
+    overflow: auto;
+  }
+  .pressList button {
+    flex: none;
+    width: 175px;
+  }
+  .pressMarket {
+    margin-bottom: 12px;
+  }
+  .pressIndex .hubPanel > small br {
+    display: none;
+  }
+  .pressPage .townNav svg {
+    display: none;
+  }
+}

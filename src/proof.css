@@ -1,0 +1,265 @@
+.proofDesk,
+.proofSide,
+.proofDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+.proofDesk .wordCheck {
+  min-height: 0;
+  flex: 1;
+}
+.proofTabs {
+  align-self: flex-start;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.proofTabs button {
+  white-space: nowrap;
+}
+.proofLine,
+.reviewChoices {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.proofLine label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--lw-size-14);
+}
+.proofLine.options {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.proofLine :is(input, select),
+.proofSide input,
+.proofAI textarea {
+  font: inherit;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--lw-line);
+  border-radius: 8px;
+  color: var(--lw-ink);
+  background: var(--lw-field);
+}
+.proofLine input {
+  width: 76px;
+}
+.proofLine .primary {
+  margin-left: auto;
+}
+.proofColumns {
+  display: grid;
+  grid-template-columns: minmax(153px, 29%) minmax(0, 1fr);
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+.proofSide {
+  border-right: 1px solid var(--line);
+  padding-right: 14px;
+}
+.proofSide input {
+  width: 100%;
+  font-size: var(--lw-size-14);
+}
+.proofTerm,
+.proofHit {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.proofDesk .proofTerm {
+  justify-content: space-between;
+  padding: 11px 12px;
+}
+.proofTerm span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.proofTerm b {
+  flex: none;
+  white-space: nowrap;
+  font-size: var(--lw-size-13);
+  font-variant-numeric: tabular-nums;
+}
+.proofDesk .proofTerm[aria-pressed="true"],
+.reviewChoices button[aria-pressed="true"] {
+  background: var(--lw-soft);
+  color: var(--green);
+  font-weight: 600;
+}
+.proofLine h3 {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.proofDetails .proofLine button {
+  font-size: var(--lw-size-13);
+  color: var(--green);
+  background: var(--lw-rail);
+}
+.proofDesk .proofHit {
+  display: block;
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+  background: var(--lw-paper);
+  line-height: 1.85;
+  padding: 11px 14px;
+  font-size: var(--lw-size-15);
+}
+.proofHit small {
+  display: block;
+}
+.proofHit svg {
+  width: 13px;
+  vertical-align: middle;
+}
+.proofHit mark {
+  background: var(--lw-warning);
+  color: var(--lw-gold);
+  padding: 1px 2px;
+  border-radius: 3px;
+}
+.proofDesk .proofHit:hover {
+  border-color: var(--green);
+}
+.proofIgnored {
+  max-height: 120px;
+  overflow: auto;
+}
+.proofDesk summary {
+  color: var(--green);
+  cursor: pointer;
+}
+.proofAI {
+  line-height: 1.7;
+  padding-right: 6px;
+}
+.proofAI h3 {
+  font-size: 20px;
+}
+.proofAI p {
+  font-size: var(--lw-size-14);
+  color: var(--lw-secondary);
+}
+.reviewChoices {
+  margin: 14px 0;
+}
+.reviewChoices button {
+  border: 1px solid var(--line);
+}
+.proofAI textarea {
+  width: 100%;
+  margin-block: 14px;
+  resize: vertical;
+}
+.proofAI pre {
+  max-height: 160px;
+  overflow: auto;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--lw-rail);
+  border-radius: 10px;
+  padding: 15px;
+  user-select: text;
+}
+.proofAI .proofSend {
+  margin: 18px 0;
+}
+@media (max-width: 690px) {
+  .proofDesk .proofTabs button {
+    padding: 7px 9px;
+    font-size: var(--lw-size-13);
+  }
+  .proofColumns {
+    gap: 10px;
+  }
+  .proofLine {
+    gap: 6px;
+  }
+  .proofSide {
+    padding-right: 9px;
+  }
+  .proofDesk {
+    gap: 8px;
+  }
+  .proofLine.options {
+    padding-bottom: 6px;
+  }
+  .proofLine .primary {
+    margin-left: 0;
+  }
+}
+.proofDesk .proofTabs button {
+  padding-inline: clamp(8px, 1.5vw, 18px);
+}
+.proofLine select[aria-label="检查范围"] {
+  max-width: min(100%, 200px);
+  text-overflow: ellipsis;
+}
+.variantCounts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-height: 105px;
+  overflow: auto;
+}
+.variantCounts span {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  padding: 4px 10px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.consistencyCard {
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--lw-border);
+  background: var(--lw-paper);
+}
+.consistencyCard .proofLine small {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.proofDesk .consistencyCard .proofHit {
+  margin: 5px 0 0;
+  padding: 5px;
+  border-color: transparent;
+  white-space: pre-wrap;
+  max-height: 34vh;
+  overflow: auto;
+}
+.consistencyCard .proofHit svg {
+  margin-left: 6px;
+  color: var(--lw-primary);
+}
+.consistencyCard .proofHit:hover {
+  border-color: var(--lw-edge);
+  background: var(--lw-rail);
+}
+@media (max-width: 680px) {
+  .proofDesk .proofTabs button {
+    padding: 4px 7px;
+  }
+  .proofDesk .proofLine.options select {
+    padding: 5px;
+  }
+  .consistencyCard {
+    padding: 7px;
+  }
+  .proofDesk .proofTabs {
+    gap: 2px;
+  }
+}

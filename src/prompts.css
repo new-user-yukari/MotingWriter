@@ -1,0 +1,820 @@
+.toolWindow[data-id="prompts"] .body {
+  padding: 0;
+}
+.currentPreset,
+.presetName,
+.promptLabel,
+.presetList button,
+.promptHint,
+.taskTabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.currentPreset {
+  margin-left: auto;
+  font-size: var(--lw-size-14);
+  color: var(--green);
+  gap: 6px;
+  flex: none;
+}
+.currentPreset b,
+.presetList span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 34vw;
+}
+.savePreset {
+  margin-left: auto;
+  flex: none;
+}
+.promptLayout {
+  display: grid;
+  height: 100%;
+  grid-template-columns: clamp(174px, 22vw, 260px) minmax(0, 1fr);
+}
+.presetLibrary,
+.presetEditor {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.presetLibrary {
+  padding: 22px 16px;
+  background: var(--lw-rail);
+  border-right: 1px solid var(--line);
+  gap: 16px;
+}
+.addPreset {
+  border: 1px solid var(--lw-border);
+  color: var(--green);
+  background: var(--lw-field);
+  font-weight: 600;
+}
+.presetList {
+  overflow: auto;
+  flex: 1;
+}
+.presetList button {
+  width: 100%;
+  padding: 10px 12px;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.presetList [aria-pressed="true"],
+.taskTabs [aria-pressed="true"] {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  font-weight: 600;
+}
+.presetList i {
+  background: var(--lw-gold);
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  flex: none;
+}
+.presetList svg {
+  color: var(--green);
+}
+.presetLibrary small {
+  line-height: 1.8;
+  padding: 12px 4px 0;
+  border-top: 1px solid var(--line);
+}
+.presetEditor {
+  padding: 22px 30px 16px;
+  overflow: auto;
+}
+.presetName input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 13px;
+  font-size: var(--lw-size-16);
+}
+.presetEditor label {
+  font-weight: 600;
+}
+.presetName button,
+.promptLabel button {
+  font-size: var(--lw-size-14);
+  padding: 6px 9px;
+}
+.presetName .copyPreset,
+.promptLabel button {
+  color: var(--green);
+}
+.promptLabel {
+  margin: 16px 0 7px;
+}
+.promptLabel button {
+  margin-left: auto;
+}
+.promptLabel svg {
+  width: 15px;
+}
+.presetEditor textarea {
+  min-height: 110px;
+  flex: 1;
+  padding: 12px 16px;
+  font-size: var(--lw-size-16);
+}
+.presetEditor #taskPrompt {
+  flex: 1.15;
+}
+.taskTabs {
+  gap: 3px;
+  padding-bottom: 10px;
+}
+.taskTabs button {
+  flex: 1;
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-14);
+  padding: 6px 0;
+  white-space: nowrap;
+}
+.promptHint {
+  align-items: flex-start;
+  margin-top: 15px;
+  line-height: 1.7;
+  gap: 7px;
+}
+.promptHint svg {
+  margin-top: 3px;
+  width: 15px;
+}
+@media (max-width: 860px) {
+  .presetEditor {
+    padding: 16px;
+  }
+  .presetLibrary {
+    padding: 16px 10px;
+  }
+  .presetName {
+    gap: 5px;
+  }
+  .presetName button {
+    padding-inline: 6px;
+  }
+  .taskTabs button {
+    font-size: var(--lw-size-13);
+  }
+}
+.presetFiles,
+.presetModes,
+.macroBar,
+.macroBar label,
+.blockHeading,
+.macroNames {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.presetFiles button {
+  flex: 1;
+  font-size: var(--lw-size-14);
+  padding: 6px;
+}
+.presetModes {
+  margin-top: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 9px;
+  flex-wrap: wrap;
+}
+.presetModes button {
+  font-size: var(--lw-size-14);
+  padding: 7px 11px;
+}
+.presetModes [aria-pressed="true"],
+.addBlock {
+  background: var(--lw-soft);
+  color: var(--green);
+  font-weight: 600;
+}
+.presetModes .presetParams {
+  margin-left: auto;
+  color: var(--green);
+}
+.presetEditor input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--green);
+  flex: none;
+}
+.promptBlocks {
+  padding: 15px 0;
+  flex: 1;
+}
+.macroBar {
+  justify-content: space-between;
+}
+.macroBar label {
+  font-size: var(--lw-size-14);
+  white-space: nowrap;
+}
+.macroBar input {
+  width: 165px;
+  padding: 6px 10px;
+}
+.macroNames {
+  font-size: var(--lw-size-13);
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  margin-bottom: 9px;
+}
+.macroNames code {
+  color: var(--lw-primary);
+  background: var(--lw-rail);
+  border-radius: 5px;
+  padding: 3px 5px;
+  user-select: all;
+}
+.promptBlocks p {
+  font-size: var(--lw-size-13);
+  margin: 12px 0;
+}
+.promptBlock {
+  border: 1px solid var(--lw-line);
+  border-radius: 12px;
+  margin-top: 13px;
+  padding: 11px;
+  background: var(--lw-canvas);
+}
+.blockHeading input[aria-label="条目名称"] {
+  padding: 6px 9px;
+  font: inherit;
+  min-width: 80px;
+  flex: 1;
+}
+.blockHeading button {
+  padding: 6px;
+}
+.blockHeading select {
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: inherit;
+  font: inherit;
+  font-size: var(--lw-size-13);
+}
+.blockHeading {
+  flex-wrap: wrap;
+}
+.promptBlock textarea {
+  margin-top: 9px;
+  min-height: 80px;
+  padding: 9px 12px;
+  font-size: var(--lw-size-14);
+  resize: vertical;
+}
+.blockEmpty {
+  color: var(--faint);
+  text-align: center;
+  padding: 40px 10px;
+}
+.createModel {
+  display: block;
+  margin: 5px 0 12px;
+}
+.branchInfo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--green);
+}
+.branchInfo button {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 93%;
+}
+@media (max-width: 900px) {
+  .presetFiles {
+    flex-wrap: wrap;
+  }
+  .presetEditor {
+    padding-inline: 15px;
+  }
+  .presetModes button {
+    padding-inline: 6px;
+  }
+}
+.presetPreview {
+  background: var(--lw-paper);
+  color: var(--lw-ink);
+  border: 1px solid var(--lw-line);
+  border-radius: 12px;
+  width: min(640px, 91vw);
+  padding: 22px;
+  max-height: 85vh;
+}
+.presetPreview::backdrop {
+  background: #183d2e52;
+}
+.presetPreview .previewHead {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: var(--lw-size-17);
+}
+.previewHead select {
+  font: inherit;
+  font-size: var(--lw-size-14);
+  padding: 6px;
+  border: 1px solid var(--lw-border);
+  border-radius: 7px;
+  background: var(--lw-field);
+  color: var(--lw-primary);
+}
+.previewHead button {
+  margin-left: auto;
+  font-size: var(--lw-size-14);
+}
+.presetPreview > p {
+  background: var(--lw-soft);
+  padding: 10px 14px;
+  border-radius: 7px;
+  font-size: var(--lw-size-14);
+}
+.presetPreview small {
+  font-size: var(--lw-size-13);
+  color: var(--lw-secondary);
+  line-height: 1.8;
+}
+.promptSequence > div {
+  border-top: 1px solid var(--lw-line);
+  padding-top: 13px;
+  margin-top: 13px;
+  font-size: var(--lw-size-14);
+}
+.promptSequence small,
+.promptSequence em {
+  margin-left: 10px;
+  font-size: var(--lw-size-12);
+}
+.promptSequence em {
+  font-style: normal;
+  background: var(--lw-warning);
+  color: var(--lw-gold);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.promptSequence p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  margin: 6px 0;
+}
+.promptBlocks {
+  min-width: 0;
+  container-type: inline-size;
+}
+.promptBlocks .macroBar,
+.blockModes,
+.blockActions,
+.groupHeader,
+.promptGroupDialog .groupTop,
+.promptGroupDialog .groupBottom,
+.groupModes {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.promptBlocks .macroBar,
+.groupHeader,
+.blockModes {
+  flex-wrap: wrap;
+}
+.promptBlocks .macroBar input {
+  width: 132px;
+}
+.promptBlocks button {
+  font-size: var(--lw-size-13);
+  white-space: nowrap;
+}
+.promptBlocks .macroBar button {
+  padding: 7px 10px;
+  color: var(--lw-primary);
+}
+.blockModes {
+  margin: 10px 0 0;
+  gap: 5px;
+}
+.blockModes button,
+.blockModes summary {
+  color: var(--lw-primary);
+  font-size: var(--lw-size-13);
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.blockModes details {
+  margin-left: auto;
+}
+.blockModes details[open] {
+  flex-basis: 100%;
+}
+.blockModes details[open] summary {
+  padding-left: 0;
+}
+.blockModes .macroNames {
+  margin: 0 0 8px;
+}
+.blockModes p {
+  margin: 6px 0 12px;
+}
+.blockList h4 {
+  font-weight: 500;
+  color: var(--lw-secondary);
+  margin: 20px 0 0;
+}
+.promptGroup {
+  border: 1px solid var(--lw-line);
+  border-radius: 11px;
+  margin-top: 12px;
+  background: var(--lw-paper);
+}
+.groupHeader {
+  padding: 9px 11px;
+  gap: 6px;
+}
+.groupHeader button {
+  padding: 6px 8px;
+  color: var(--lw-primary);
+}
+.groupHeader .foldGroup {
+  justify-content: start;
+  min-width: 120px;
+  flex: 1;
+  gap: 7px;
+  color: var(--lw-ink);
+  font-size: var(--lw-size-15);
+}
+.foldGroup strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.foldGroup small {
+  padding: 2px 7px;
+  font-size: var(--lw-size-12);
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+  border-radius: 6px;
+}
+
+.groupHeader > small {
+  margin-right: 6px;
+  white-space: nowrap;
+  font-size: var(--lw-size-12);
+}
+.groupHeader select,
+.groupHeader .flipGroup,
+.promptGroupDialog select {
+  background: var(--lw-field);
+  border: 1px solid var(--lw-border);
+  padding: 6px 9px;
+  font: inherit;
+  font-size: var(--lw-size-13);
+  border-radius: 7px;
+  color: var(--lw-primary);
+}
+.groupHeader select {
+  max-width: 160px;
+  min-width: 94px;
+  text-overflow: ellipsis;
+}
+.groupHeader .flipGroup {
+  min-width: 94px;
+}
+.groupInner {
+  border-top: 1px solid var(--lw-line);
+  padding: 10px 12px 12px;
+}
+.groupInner > small,
+.blockMeta {
+  display: block;
+  font-size: var(--lw-size-12);
+  line-height: 1.6;
+  margin: 1px 3px;
+  color: var(--lw-secondary);
+}
+.groupInner .promptBlock {
+  margin-top: 9px;
+  border-radius: 9px;
+}
+.promptBlocks .promptBlock textarea {
+  display: block;
+  min-height: 72px;
+  line-height: 1.7;
+}
+.promptBlocks .promptBlock[data-active="false"] {
+  background: var(--lw-canvas);
+}
+.promptBlocks .promptBlock[data-active="true"] {
+  background: var(--lw-soft);
+  border-color: var(--lw-edge);
+}
+.blockMeta {
+  margin-top: 5px;
+  text-align: right;
+}
+.promptBlocks .blockHeading {
+  gap: 6px;
+}
+.blockHeading input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--lw-primary);
+  margin: 0;
+  flex: none;
+}
+.blockHeading select {
+  background: var(--lw-field);
+  padding-inline: 5px;
+}
+.blockHeading .groupTarget {
+  max-width: 120px;
+  text-overflow: ellipsis;
+}
+.blockHeading .blockActions {
+  gap: 1px;
+  margin-left: auto;
+}
+.blockHeading .blockActions button {
+  padding: 5px;
+  color: var(--lw-secondary);
+}
+.blockHeading .blockActions button:hover {
+  color: var(--lw-primary);
+  background: var(--lw-field);
+}
+.promptGroupDialog {
+  width: min(430px, 92vw);
+  max-height: 89vh;
+  color: var(--lw-ink);
+  background: var(--lw-paper);
+  border-radius: 14px;
+  border: 1px solid var(--lw-border);
+  padding: 20px;
+  box-shadow: 0 16px 58px #16312430;
+}
+.promptGroupDialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.promptGroupDialog::backdrop {
+  background: #17292057;
+}
+.promptGroupDialog .groupTop {
+  justify-content: space-between;
+  font-size: var(--lw-size-17);
+  overflow-wrap: anywhere;
+}
+.promptGroupDialog .groupTop button {
+  padding: 6px;
+}
+.promptGroupDialog label {
+  font-size: var(--lw-size-13);
+}
+.promptGroupDialog label input {
+  margin-top: 5px;
+}
+.groupModes button {
+  flex: 1;
+  border: 1px solid var(--lw-border);
+}
+.groupModes button[aria-pressed="true"] {
+  background: var(--lw-soft);
+  border-color: var(--lw-edge);
+  color: var(--lw-primary);
+  font-weight: 600;
+}
+.promptGroupDialog small {
+  font-size: var(--lw-size-13);
+  line-height: 1.7;
+}
+.promptGroupDialog .groupBottom {
+  justify-content: end;
+  padding-top: 12px;
+  border-top: 1px solid var(--lw-line);
+}
+.groupBottom .dissolveGroup {
+  margin-right: auto;
+  color: var(--lw-danger);
+}
+.textPicker {
+  width: min(605px, 92vw);
+}
+.textPicker select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.textPicker pre {
+  min-height: 75px;
+  max-height: 38vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 11px 15px;
+  font: inherit;
+  font-size: var(--lw-size-14);
+  user-select: text;
+  background: var(--lw-rail);
+  border-radius: 8px;
+}
+@container (max-width:630px) {
+  .promptBlocks .macroBar label {
+    flex: 1;
+    min-width: 0;
+  }
+  .promptBlocks .macroBar input {
+    width: 100%;
+    min-width: 56px;
+    max-width: 135px;
+  }
+  .promptBlocks .macroBar button {
+    padding-inline: 6px;
+  }
+  .blockHeading input[aria-label="条目名称"] {
+    flex-basis: calc(100% - 26px);
+  }
+  .blockHeading .groupTarget {
+    max-width: 95px;
+  }
+  .groupHeader .foldGroup {
+    min-width: 93px;
+  }
+  .groupHeader {
+    gap: 3px;
+    padding-inline: 6px;
+  }
+  .groupHeader button {
+    padding-inline: 5px;
+  }
+  .groupHeader > small {
+    margin-inline: auto 3px;
+  }
+  .groupHeader .flipGroup,
+  .groupHeader select {
+    margin-left: auto;
+  }
+}
+.promptLabel {
+  flex-wrap: wrap;
+}
+.promptLabel .promptPrivacy {
+  margin-left: auto;
+  color: var(--lw-secondary);
+  padding: 5px;
+}
+.promptLabel .promptPrivacy + button {
+  margin-left: 0;
+}
+.presetEditor button.promptPrivacy[aria-pressed="true"] {
+  color: var(--lw-gold);
+  background: var(--lw-field);
+  box-shadow: inset 0 0 0 1px var(--lw-border);
+}
+.promptExport {
+  width: min(615px, 92vw);
+  max-height: 91vh;
+  overflow: auto;
+}
+.promptExport .groupTop span {
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-14);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-right: auto;
+}
+.promptExport .groupTop b,
+.shareTools button {
+  flex: none;
+}
+.promptExport .shareChoices,
+.promptExport .shareFile {
+  min-height: 105px;
+  height: min(420px, 55vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.shareFilters,
+.shareTools,
+.shareSection label,
+.shareSection summary,
+.shareFilters label,
+.shareStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--lw-size-14);
+}
+.shareFilters,
+.shareStatus {
+  flex-wrap: wrap;
+}
+.shareFilters {
+  padding: 11px 13px;
+  gap: 9px 18px;
+  background: var(--lw-soft);
+  border-radius: 9px;
+}
+.promptExport label,
+.shareSection summary {
+  cursor: pointer;
+  margin: 0;
+}
+.promptExport input[type="checkbox"] {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  accent-color: var(--lw-primary);
+}
+.shareTools {
+  padding: 7px 0;
+  gap: 3px;
+}
+.shareTools small {
+  margin-right: auto;
+}
+.shareTools button {
+  color: var(--lw-primary);
+  font-size: var(--lw-size-13);
+  padding: 7px;
+}
+.shareSection {
+  border-top: 1px solid var(--lw-line);
+}
+.shareSection summary {
+  padding: 10px 7px;
+  gap: 10px;
+}
+.shareSection summary::before {
+  content: "▸";
+  color: var(--lw-secondary);
+  width: 12px;
+}
+.shareSection[open] summary::before {
+  content: "▾";
+}
+.shareSection summary:only-child::before {
+  content: "";
+}
+.shareSection label {
+  padding: 5px 8px 5px 54px;
+  min-height: 32px;
+}
+.shareSection label:hover,
+.shareSection summary:hover {
+  background: var(--lw-rail);
+}
+.shareSection label:has(input:disabled) {
+  color: var(--lw-secondary);
+  cursor: default;
+}
+.shareSection b,
+.shareSection span {
+  overflow-wrap: anywhere;
+  margin-right: auto;
+}
+.shareSection small,
+.promptExport em {
+  flex: none;
+  font-size: var(--lw-size-13);
+}
+.promptExport em {
+  color: var(--lw-gold);
+  font-style: normal;
+}
+.shareFile {
+  margin: 0;
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  background: var(--lw-rail);
+  border-radius: 8px;
+  font-size: var(--lw-size-13);
+  line-height: 1.65;
+}
+.promptExport .groupBottom {
+  flex-wrap: wrap;
+}
+.previewShare {
+  margin-right: auto;
+  color: var(--lw-primary);
+}
+@media (max-height: 590px) {
+  .promptExport[open] {
+    padding: 13px 16px;
+    gap: 9px;
+  }
+}

@@ -1,0 +1,163 @@
+.checkManager {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 6px 4px 0;
+}
+.checkManager > * {
+  flex: none;
+}
+.packTop,
+.packBottom,
+.packRow,
+.packRow label,
+.packActions,
+.packBottom label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+.packTop h3,
+.packBottom label {
+  margin-right: auto;
+}
+.packRow {
+  padding: 12px 18px;
+  border: 1px solid var(--lw-line);
+  background: var(--lw-paper);
+  border-radius: 12px;
+}
+.packRow label {
+  flex: 1;
+  gap: 15px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.packRow label small {
+  display: block;
+  margin-top: 3px;
+}
+.packRow label em {
+  font-style: normal;
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+  font-size: var(--lw-size-12);
+  margin-left: 9px;
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+.packRow[data-enabled="false"] label {
+  color: var(--lw-secondary);
+}
+.packActions {
+  gap: 4px;
+}
+.packActions button,
+.packTop button,
+.manageChecks {
+  color: var(--lw-primary);
+  padding: 7px 10px;
+  font-size: var(--lw-size-14);
+  white-space: nowrap;
+}
+.packTop button,
+.manageChecks {
+  border: 1px solid var(--lw-line);
+  background: var(--lw-field);
+}
+.packEditor {
+  color: var(--lw-ink);
+  background: var(--lw-paper);
+  border: 1px solid var(--lw-line);
+  border-radius: 14px;
+  width: min(580px, 92vw);
+  max-height: 92vh;
+  padding: 20px 23px;
+}
+.packEditor[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.packEditor::backdrop {
+  background: #142f3459;
+}
+.packFields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  min-height: 0;
+}
+.packFields > label,
+.packFields > div,
+.packFields > small {
+  flex: none;
+}
+.packFields label {
+  display: block;
+  font-size: var(--lw-size-14);
+}
+.packFields input,
+.packFields textarea {
+  display: block;
+  margin-top: 5px;
+}
+.packFields textarea {
+  height: 126px;
+  resize: vertical;
+}
+.packColumns {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 12px;
+}
+.packRow input[type="checkbox"],
+.packBottom input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--lw-primary);
+  cursor: pointer;
+}
+.packBottom {
+  border-top: 1px solid var(--lw-line);
+  padding-top: 13px;
+}
+.proofDesk .proofTabs button {
+  padding-inline: 15px;
+}
+@media (max-width: 740px) {
+  .proofDesk .proofTabs button {
+    padding-inline: 7px;
+  }
+  .checkManager .packRow {
+    padding: 11px;
+    gap: 5px;
+  }
+  .packActions button {
+    padding-inline: 5px;
+  }
+  .packRow label {
+    gap: 8px;
+  }
+  .packTop {
+    gap: 5px;
+  }
+  .packEditor {
+    padding: 12px;
+  }
+  .proofDesk .proofLine.options:has(.manageChecks) {
+    gap: 4px;
+  }
+  .manageChecks {
+    padding-inline: 5px;
+  }
+  .proofDesk .proofLine.options .proofRun {
+    padding-inline: 9px;
+  }
+}

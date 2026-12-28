@@ -1,0 +1,223 @@
+.serialReactions .serialBetween h3 {
+  margin: 0;
+}
+.fanCompose,
+.fanPreview {
+  padding: 16px;
+  background: var(--lw-rail);
+  border-radius: 10px;
+  margin: 13px 0;
+}
+.serialPage .fanCompose select {
+  margin: 0;
+  min-width: 135px;
+  flex: 1;
+  max-width: 100%;
+}
+.serialPage .fanCompose label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+  color: var(--lw-ink);
+}
+.serialPage .fanCompose input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--lw-primary);
+}
+.serialPage .fanCompose .primary,
+.serialPage .fanActions .primary {
+  padding: 9px 13px;
+  font-size: var(--lw-size-13);
+}
+.fanEstimate {
+  background: var(--lw-warning);
+  border-radius: 7px;
+  font-size: var(--lw-size-13);
+  color: var(--lw-gold);
+  padding: 9px 12px;
+  margin-bottom: 10px;
+}
+.serialPage .fanPreview p {
+  font-size: var(--lw-size-13);
+  margin: 7px 0;
+}
+.fanPreview details {
+  margin: 9px 0;
+}
+.fanPreview pre {
+  font:
+    13px/1.7 "Microsoft YaHei UI",
+    sans-serif;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--lw-paper);
+  max-height: 200px;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--lw-line);
+  border-radius: 8px;
+}
+.fanActions,
+.fanByline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.fanActions {
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+.fanGuide {
+  padding-top: 10px;
+  border-top: 1px solid var(--lw-line);
+  margin-top: 12px;
+}
+.fanGuide svg {
+  width: 15px;
+  height: 15px;
+  vertical-align: -3px;
+}
+.fanGuide summary span {
+  margin-left: 12px;
+  color: var(--lw-secondary);
+}
+.fanGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+.fanGrid > div {
+  border: 1px solid var(--lw-line);
+  border-radius: 9px;
+  padding: 12px;
+  min-width: 0;
+}
+.fanGrid em {
+  margin-left: 7px;
+}
+.serialPage .fanGrid p,
+.serialPage .fanGrid small {
+  font-size: var(--lw-size-12);
+  margin: 5px 0 0;
+}
+.fanGrid small {
+  color: var(--lw-gold);
+  display: block;
+  background: var(--lw-warning);
+  border-radius: 6px;
+  padding: 5px 9px;
+}
+.fanPosts {
+  margin-top: 10px;
+}
+.fanPost {
+  padding: 12px 0;
+  display: flex;
+  gap: 12px;
+  border-top: 1px solid var(--lw-line);
+  font-size: var(--lw-size-14);
+}
+.fanChild {
+  margin-left: 42px;
+  padding-left: 12px;
+  border-left: 2px solid var(--lw-line);
+}
+.fanFace {
+  flex: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: var(--lw-size-16);
+  font-family: SimSun, serif;
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+}
+.fanTone1 {
+  color: var(--lw-gold);
+  background: var(--lw-warning);
+}
+.fanTone2 {
+  color: var(--lw-blue);
+  background: var(--lw-info);
+}
+.fanBody {
+  flex: 1;
+  min-width: 0;
+}
+.fanByline b {
+  color: var(--lw-primary);
+}
+.fanByline button {
+  margin-left: auto;
+  gap: 4px;
+  color: var(--lw-secondary);
+  padding: 4px 7px;
+  font-size: var(--lw-size-12);
+}
+.fanByline button svg {
+  width: 14px;
+  height: 14px;
+}
+.serialPage .fanBody p {
+  margin: 3px 0;
+  color: var(--lw-ink);
+  white-space: pre-wrap;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.writerComment {
+  background: var(--lw-rail);
+  padding: 8px 12px;
+  border-radius: 7px;
+  margin: 8px 0 2px;
+  font-size: var(--lw-size-13);
+}
+.serialPage .writerComment p {
+  font-size: var(--lw-size-13);
+}
+.fanReply textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--lw-edge);
+  background: var(--lw-field);
+  border-radius: 7px;
+  padding: 10px;
+  margin: 8px 0;
+}
+.serialPage .fanUsage {
+  display: block;
+  font-size: var(--lw-size-12);
+  color: var(--lw-secondary);
+}
+@container (max-width:850px) {
+  .fanGrid {
+    grid-template-columns: 1fr;
+  }
+  .fanCompose,
+  .fanPreview {
+    padding: 12px;
+  }
+  .fanChild {
+    margin-left: 18px;
+  }
+  .fanPost {
+    gap: 8px;
+  }
+  .fanByline {
+    gap: 5px;
+  }
+  .serialPage .fanCompose .primary {
+    padding: 9px;
+  }
+  .fanCompose .primary svg:last-child {
+    display: none;
+  }
+}

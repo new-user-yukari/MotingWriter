@@ -1,0 +1,158 @@
+.toolWindow[data-id="memory"] .body {
+  padding: 0;
+  overflow: hidden;
+}
+.memoryDesk {
+  display: grid;
+  grid-template-columns: clamp(225px, 26%, 320px) 1fr;
+  height: 100%;
+}
+.memoryNav {
+  background: var(--lw-rail);
+  border-right: 1px solid var(--line);
+  padding: 18px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+}
+.memoryNav > div,
+.memoryEditor {
+  overflow: auto;
+}
+.memoryNav button,
+.memoryHeading,
+.candidate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.memoryNav button {
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  font-size: var(--lw-size-14);
+}
+.memoryNav span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memoryNav small {
+  flex: none;
+  font-size: var(--lw-size-12);
+}
+.memoryNav [data-kind="chapter"] {
+  padding-left: 22px;
+}
+.memoryNav [data-kind="volume"],
+.memoryNav [data-kind="book"] {
+  font-weight: 600;
+}
+.memoryNav [aria-pressed="true"],
+.candidate,
+.generateMemory,
+.memoryBatch {
+  color: var(--green);
+  background: var(--lw-soft);
+}
+.memoryNav [data-state*="过期"],
+.memoryEditor .expired {
+  color: var(--lw-gold);
+}
+.memoryNav [data-state="已确认"] {
+  color: var(--green);
+}
+.memoryEditor {
+  padding: 22px clamp(20px, 3vw, 46px) 40px;
+  background: var(--lw-paper);
+}
+.memoryEditor h2 {
+  font-size: 22px;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+.memoryEditor h3 {
+  margin: 20px 0 5px;
+}
+.memoryEditor label {
+  display: block;
+  margin-top: 11px;
+  font-size: var(--lw-size-14);
+}
+.memoryEditor textarea {
+  display: block;
+  margin-top: 6px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.memoryFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+.memoryEditor p,
+.candidate,
+.memoryEditor details {
+  font-size: var(--lw-size-13);
+  color: var(--lw-secondary);
+  white-space: pre-wrap;
+}
+.candidate {
+  padding: 0 12px;
+  border-radius: 9px;
+  margin-bottom: 8px;
+}
+.memoryActions {
+  margin-left: auto;
+}
+.memoryActions,
+.generateMemory,
+.toolWindow[data-id="memory"] footer button {
+  flex: none;
+}
+.toolWindow[data-id="memory"] footer small {
+  margin-right: auto;
+}
+@media (max-width: 820px) {
+  .memoryFields {
+    grid-template-columns: 1fr;
+  }
+  .toolWindow[data-id="memory"] footer {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+.memoryPicker {
+  margin: 14px 0;
+  padding: 9px 10px;
+  background: var(--lw-rail);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: var(--lw-size-13);
+}
+.memoryPicker summary {
+  cursor: pointer;
+  color: var(--green);
+}
+.talk .memoryPicker label,
+.creationGrid .memoryPicker label,
+.readerSheet .memoryPicker label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+.memoryPicker input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--green);
+}
+.talk .memoryPicker input[type="number"],
+.assistant .memoryPicker input[type="number"],
+.readerSheet .memoryPicker input[type="number"] {
+  width: 68px;
+  margin: 0;
+  padding: 3px 5px;
+}

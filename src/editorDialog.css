@@ -1,0 +1,231 @@
+.editorDesk {
+  width: min(712px, 92vw);
+  max-height: 87vh;
+  background: var(--lw-paper);
+  color: var(--lw-ink);
+  padding: 0;
+  border: 1px solid var(--lw-line);
+  border-radius: 16px;
+  box-shadow: 0 22px 60px #14342a30;
+}
+.editorDesk[open] {
+  display: flex;
+  flex-direction: column;
+}
+.editorDesk::backdrop {
+  background: #18352c45;
+}
+.edHeading,
+.edPages,
+.edCaption,
+.edActions,
+.edFooter,
+.tidyOptions,
+.tidyOptions label,
+.edOptions label,
+.keyGrid > div {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.edHeading {
+  padding: 14px 22px 7px;
+  font-size: var(--lw-size-18);
+}
+.edHeading button {
+  margin-left: auto;
+}
+.edPages,
+.edFooter {
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.edPages button {
+  padding: 7px 14px;
+}
+.edPages [aria-pressed="true"],
+.keyGrid [aria-pressed="true"] {
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+  font-weight: 600;
+}
+.edContent {
+  padding: 19px 22px;
+  overflow: auto;
+  min-height: 0;
+}
+.edContent small,
+.edFooter small {
+  color: var(--lw-secondary);
+  display: block;
+  line-height: 1.75;
+}
+.edOptions,
+.tidyOptions,
+.keyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.editorDesk input[type="checkbox"] {
+  accent-color: var(--green);
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 3px 0;
+}
+.editorDesk label {
+  font-size: var(--lw-size-14);
+  cursor: pointer;
+  margin: 0;
+}
+.edOptions label {
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--lw-field);
+}
+.edOptions label:has(input:checked) {
+  background: var(--lw-rail);
+  border-color: var(--lw-border);
+}
+.edOptions small {
+  margin-top: 3px;
+}
+.edCaption {
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.edOptions + .edCaption {
+  margin-top: 20px;
+}
+.edCaption b {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.edActions {
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.edActions button {
+  display: grid;
+  grid-template-columns: 18px auto;
+  gap: 4px;
+  flex: 1;
+  min-width: 128px;
+  justify-content: center;
+  background: var(--lw-rail);
+  border: 1px solid var(--lw-line);
+  font-size: var(--lw-size-13);
+}
+.edActions kbd {
+  grid-column: 1/-1;
+  font: 12px/1.6 system-ui;
+  color: var(--lw-secondary);
+}
+.edFooter {
+  border-bottom: none;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-block: 14px;
+}
+.edFooter button {
+  background: var(--green);
+  color: var(--lw-onPrimary);
+  padding-inline: 16px;
+  flex: none;
+}
+.edFooter .edWarning {
+  color: var(--lw-danger);
+}
+.keyGrid {
+  gap: 0 24px;
+  margin-bottom: 14px;
+}
+.keyGrid > div {
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--lw-size-13);
+}
+.keyGrid button {
+  padding: 6px 8px;
+  border: 1px solid var(--lw-border);
+  min-width: 116px;
+  justify-content: center;
+  font-size: var(--lw-size-13);
+}
+.editorDesk select {
+  font: inherit;
+  padding: 7px 10px;
+  color: inherit;
+  border-radius: 7px;
+  border: 1px solid var(--lw-border);
+  background: var(--lw-field);
+}
+.tidyOptions {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--lw-rail);
+}
+.tidyExample {
+  margin-top: 12px;
+}
+.tidyExample div {
+  padding: 6px 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 100px;
+  overflow: auto;
+}
+.tidyExample div:first-of-type {
+  background: var(--lw-error);
+  color: var(--lw-danger);
+}
+.tidyExample div:last-child {
+  background: var(--lw-rail);
+  color: var(--lw-primary);
+}
+.noTidy {
+  text-align: center;
+  color: var(--lw-secondary);
+  padding: 28px;
+}
+.ProseMirror-focused p.writingParagraph {
+  background: var(--lw-rail);
+  border-radius: 5px;
+  box-shadow: 0 0 0 5px var(--lw-line);
+}
+.ProseMirror .writerMatch {
+  background: var(--lw-warning);
+  color: var(--lw-gold);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 var(--lw-gold);
+}
+.ProseMirror.typewriterOn[contenteditable="true"] {
+  padding-top: var(--typing-inset, 0);
+  padding-bottom: var(--typing-inset, 48vh);
+}
+@media (max-width: 640px) {
+  .edOptions,
+  .keyGrid,
+  .tidyOptions {
+    grid-template-columns: 1fr;
+  }
+  .edHeading,
+  .edContent,
+  .edPages,
+  .edFooter {
+    padding-inline: 14px;
+  }
+  .edPages {
+    gap: 3px;
+  }
+  .edPages button {
+    padding-inline: 10px;
+  }
+}

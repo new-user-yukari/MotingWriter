@@ -1,0 +1,221 @@
+.layoutPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  color: var(--lw-ink);
+  container-type: inline-size;
+}
+.layoutProfiles,
+.layoutGroup {
+  background: var(--lw-paper);
+  border: 1px solid var(--lw-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.layoutProfiles {
+  padding: 14px 18px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.layoutBar,
+.layoutHead,
+.layoutRow,
+.layoutMoves,
+.layoutNav,
+.layoutExtras,
+.layoutPanel label,
+.layoutGrip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.layoutProfiles strong,
+.layoutHead strong {
+  font-size: var(--lw-size-15);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.layoutPanel .layoutBar :is(input, select),
+.shelf .safetyBody .layoutPanel .layoutBar :is(input, select) {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--lw-border);
+  color: var(--lw-ink);
+  background: var(--lw-field);
+  font: inherit;
+}
+.layoutPanel :is(button, input, select):focus-visible {
+  outline: 2px solid var(--lw-edge);
+  outline-offset: 1px;
+}
+.layoutPanel .layoutBar button,
+.layoutPanel .layoutNav button,
+.layoutPanel .layoutGroup button {
+  background: none;
+  border: 1px solid transparent;
+  padding: 7px 10px;
+  gap: 6px;
+  color: var(--lw-secondary);
+  font-size: var(--lw-size-13);
+  white-space: nowrap;
+  justify-content: center;
+}
+.layoutPanel .layoutBar button:not(.layoutReset) {
+  color: var(--lw-primary);
+  border-color: var(--lw-border);
+  background: var(--lw-field);
+}
+.layoutPanel .layoutBar .layoutConfirm,
+.layoutPanel .layoutNav button[aria-pressed="true"] {
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+  border-color: var(--lw-edge);
+  font-weight: 600;
+}
+.layoutPanel button:not(:disabled):hover {
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+}
+.layoutPanel .layoutNav {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.layoutPanel small,
+.shelf .safetyBody .layoutPanel small,
+.edContent .layoutPanel small {
+  font-size: var(--lw-size-12);
+  color: var(--lw-secondary);
+  line-height: 1.6;
+}
+.layoutNav small {
+  margin-left: auto;
+}
+.layoutHead {
+  padding: 7px 12px 7px 16px;
+  min-height: 48px;
+}
+.layoutPanel .layoutHead .layoutExpand {
+  color: var(--lw-ink);
+  font-weight: 600;
+  font-size: var(--lw-size-14);
+  padding-inline: 4px 10px;
+}
+.layoutExpand small {
+  margin-left: 5px;
+}
+.layoutExpand[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.layoutPanel .layoutHead .layoutBulk {
+  margin-left: auto;
+  color: var(--lw-primary);
+}
+.layoutRow {
+  padding: 4px 12px;
+  position: relative;
+  border-top: 1px solid var(--lw-line);
+  min-height: 39px;
+}
+.layoutRow:hover,
+.layoutRow:focus-within {
+  background: var(--lw-canvas);
+}
+.layoutRow[data-hidden="true"] label {
+  color: var(--lw-secondary);
+}
+.layoutGrip {
+  cursor: grab;
+  color: var(--lw-secondary);
+  padding: 6px 3px;
+  user-select: none;
+}
+.layoutGrip:active {
+  cursor: grabbing;
+}
+.layoutRow[data-drop-at="before"] {
+  box-shadow: inset 0 2px var(--lw-primary);
+}
+.layoutRow[data-drop-at="after"] {
+  box-shadow: inset 0 -2px var(--lw-primary);
+}
+.layoutPanel .layoutRow label,
+.layoutPanel .layoutExtras label {
+  font-size: var(--lw-size-14);
+  color: inherit;
+  cursor: pointer;
+  margin: 0;
+  gap: 10px;
+}
+.layoutRow label {
+  flex: 1;
+  padding: 3px 0;
+}
+.layoutRow label svg {
+  color: var(--lw-primary);
+  margin-left: 4px;
+}
+.layoutRow[data-hidden="true"] label svg {
+  color: var(--lw-secondary);
+}
+.layoutPanel input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--lw-primary);
+  margin: 0;
+  cursor: pointer;
+}
+.layoutPanel .layoutMoves {
+  gap: 3px;
+}
+.layoutPanel .layoutMoves button {
+  padding: 5px;
+}
+.layoutPanel .layoutMoves svg {
+  height: 16px;
+  width: 16px;
+}
+.layoutPanel .layoutMoves button:disabled {
+  opacity: 0.24;
+}
+.layoutExtras {
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding: 5px 4px;
+}
+.edPages:has([data-editor-page="自定义布局"]) {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+@container (max-width:670px) {
+  .layoutNav small {
+    width: 100%;
+    margin: 2px 0 0;
+  }
+  .layoutProfiles {
+    padding: 12px;
+  }
+  .layoutBar {
+    gap: 6px;
+  }
+  .layoutPanel .layoutBar button {
+    padding-inline: 7px;
+  }
+}
+@container (max-width:525px) {
+  .layoutBar {
+    flex-wrap: wrap;
+  }
+  .layoutBar strong {
+    flex-basis: 100%;
+  }
+  .layoutHead,
+  .layoutRow {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+}

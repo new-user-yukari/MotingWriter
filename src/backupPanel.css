@@ -1,0 +1,126 @@
+.backupPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.shelf .backupPanel button.restoreFolder {
+  justify-self: start;
+  border: 0;
+  background: none;
+  padding: 5px 2px;
+  font-size: var(--lw-size-13);
+}
+.backupDialog {
+  width: min(720px, 94vw);
+  max-height: 90vh;
+  color: var(--lw-ink);
+  background: var(--lw-paper);
+  border: 1px solid var(--lw-border);
+  border-radius: 15px;
+  padding: 0;
+  box-shadow: 0 20px 75px #162c2c33;
+}
+.backupDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.backupDialog::backdrop {
+  background: #1d303657;
+}
+.backupHead,
+.backupRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.backupHead,
+.backupBottom {
+  padding: 15px 22px;
+  flex: none;
+}
+.backupHead {
+  font-size: var(--lw-size-18);
+  border-bottom: 1px solid var(--lw-line);
+}
+.backupBody {
+  padding: 14px 22px 20px;
+  min-height: 0;
+  overflow: auto;
+}
+.backupChoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.archiveInfo {
+  background: var(--lw-rail);
+  border-radius: 10px;
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
+  margin-bottom: 10px;
+}
+.archiveInfo small,
+.backupChoices small {
+  display: block;
+  margin-top: 3px;
+}
+.backupBody .backupRow {
+  margin-bottom: 10px;
+}
+.shelf .safetyBody .backupChoices label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 13px;
+  cursor: pointer;
+  border: 1px solid var(--lw-line);
+  border-radius: 9px;
+  line-height: 1.5;
+  min-width: 0;
+}
+.shelf .safetyBody .backupChoices label:has(:checked) {
+  border-color: var(--lw-edge);
+  background: var(--lw-canvas);
+}
+.shelf .safetyBody .backupChoices input {
+  width: 16px;
+  height: 16px;
+  margin: 3px 0 0;
+  flex: none;
+  accent-color: var(--lw-primary);
+}
+.shelf .safetyBody .backupChoices small {
+  font-size: var(--lw-size-12);
+}
+.shelf .safetyBody .backupDialog .backupHead button,
+.shelf .safetyBody .backupBody .backupRow button {
+  border: 0;
+  background: transparent;
+  padding: 5px;
+}
+.backupBottom {
+  border-top: 1px solid var(--lw-line);
+  display: grid;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.backupBottom .backupRow {
+  justify-content: flex-end;
+}
+.backupBottom .healthAlert {
+  max-height: 80px;
+  overflow: auto;
+}
+.backupPanel .healthAlert {
+  overflow-wrap: anywhere;
+}
+@media (max-height: 710px) {
+  .backupHead,
+  .backupBottom {
+    padding-block: 10px;
+  }
+  .shelf .safetyBody .backupChoices label {
+    padding: 9px 12px;
+  }
+}

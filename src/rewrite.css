@@ -1,0 +1,119 @@
+.rewriteDialog {
+  width: min(1000px, 94vw);
+  padding: 20px 25px;
+  border: 0;
+  border-radius: 14px;
+  max-height: 92vh;
+  overflow: auto;
+  color: var(--lw-ink);
+  background: var(--lw-paper);
+}
+.rewriteDialog::backdrop {
+  background: #213b3055;
+}
+.rewriteDialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.rewriteHeader,
+.rewriteBar,
+.rewriteBottom,
+.rewriteOptions,
+.rewriteTabs,
+.rewriteOptions label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rewriteHeader h3,
+.rewriteOptions label {
+  margin: 0;
+}
+.rewriteHeader button,
+.rewriteTabs button:first-of-type {
+  margin-left: auto;
+}
+.rewritePair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+.rewritePair > div > b,
+.rewriteTabs {
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+.rewriteText,
+.rewriteDialog .rewritePair textarea {
+  margin: 5px 0 0;
+  display: block;
+  background: var(--lw-field);
+  width: 100%;
+  height: clamp(155px, 34vh, 380px);
+  border: 1px solid var(--lw-line);
+  border-radius: 9px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  padding: 12px 16px;
+  font:
+    16px/1.9 "Microsoft YaHei UI",
+    sans-serif;
+}
+.rewriteDialog .rewriteText {
+  background: var(--lw-rail);
+}
+.rewriteBar input {
+  flex: 1;
+  min-width: 120px;
+}
+.rewriteDialog .rewriteBar select,
+.rewriteBar input {
+  padding: 10px 12px;
+  background: var(--lw-field);
+  border: 1px solid var(--lw-line);
+  border-radius: 8px;
+  font: inherit;
+  margin: 0;
+}
+.rewriteOptions,
+.rewriteDialog summary {
+  font-size: var(--lw-size-13);
+  color: var(--lw-secondary);
+  cursor: pointer;
+}
+.rewriteOptions input {
+  margin: 0;
+  width: 16px;
+  accent-color: var(--green);
+}
+.rewriteDialog pre {
+  font: 14px/1.65 monospace;
+  max-height: 125px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rewriteBottom {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.rewriteBottom small {
+  margin-right: auto;
+}
+.rewriteDialog .primary {
+  width: auto;
+  margin: 0;
+  padding: 9px 15px;
+}
+.rewriteDialog [role="alert"] {
+  color: var(--lw-gold);
+  margin: 0;
+}
+.rewriteDialog .generateRewrite {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}

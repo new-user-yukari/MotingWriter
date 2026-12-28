@@ -1,0 +1,131 @@
+.draftBody,
+.draftPage,
+.draftSingle,
+.draftSingle > div {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.draftBody {
+  height: 100%;
+  gap: 16px;
+  min-height: 240px;
+}
+.parallel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+  gap: 18px;
+}
+.draftHeading,
+.draftControls,
+.draftGoal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.draftHeading {
+  color: var(--green);
+  font-weight: 600;
+  margin: 0 0 10px;
+  min-height: 25px;
+}
+.draftHeading small {
+  font-weight: 400;
+  margin-left: auto;
+}
+.draftHeading select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--lw-border);
+  background: var(--lw-canvas);
+  padding: 5px 8px;
+  border-radius: 7px;
+  max-width: 100%;
+}
+.draftGoal {
+  margin-left: auto;
+  justify-content: end;
+  font-variant-numeric: tabular-nums;
+}
+.draftGoal strong,
+.within {
+  background: var(--lw-soft);
+  padding: 5px 10px;
+  border-radius: 7px;
+  color: var(--green);
+}
+.sourcePage,
+.draftList {
+  overflow: auto;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.sourcePage,
+.draftPage textarea {
+  font-size: var(--lw-size-17);
+  line-height: 2;
+  padding: 18px 21px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.draftSingle textarea {
+  flex: 1;
+  min-height: 0;
+}
+.draftList textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+.sourcePage {
+  background: var(--lw-rail);
+}
+.sourceText {
+  white-space: pre-wrap;
+  margin-bottom: 15px;
+}
+.sourceText small,
+.draftPage div > small:not(.draftHeading small) {
+  display: block;
+  color: var(--lw-gold);
+  margin: 3px 0 7px;
+}
+.sourcePage details {
+  margin-bottom: 12px;
+  font-size: var(--lw-size-14);
+  color: var(--faint);
+}
+.sourcePage summary {
+  cursor: pointer;
+}
+.draftControls input {
+  flex: 1;
+  min-width: 130px;
+}
+.draftControls button {
+  padding: 8px 12px;
+  background: var(--lw-soft);
+  color: var(--green);
+}
+.draftControls button:hover {
+  background: var(--lw-hover);
+}
+[data-id="draft"] footer {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+[data-id="draft"] footer small {
+  margin-right: auto;
+}
+[data-id="draft"] .warning {
+  overflow-wrap: anywhere;
+}
+.draftPreset {
+  white-space: nowrap;
+  max-width: 22vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

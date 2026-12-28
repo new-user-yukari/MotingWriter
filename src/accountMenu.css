@@ -1,0 +1,120 @@
+.accountMenu {
+  position: relative;
+}
+.accountToggle {
+  color: var(--lw-primary);
+  background: var(--lw-rail);
+  border-radius: 20px;
+  gap: 6px;
+}
+.accountToggle span {
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.accountChoices,
+.acctNotice {
+  position: absolute;
+  z-index: 6;
+  right: 0;
+  top: calc(100% + 9px);
+  padding: 10px;
+  width: 199px;
+  background: var(--lw-paper);
+  border-radius: 12px;
+  box-shadow: 0 9px 38px #172e2324;
+  border: 1px solid var(--line);
+}
+.accountChoices button {
+  width: 100%;
+}
+.accountChoices small,
+.accountChoices b {
+  display: block;
+  margin: 3px 10px;
+  overflow-wrap: anywhere;
+}
+.accountChoices b {
+  margin-bottom: 10px;
+}
+.accountChoices hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 6px 2px;
+}
+.acctNotice {
+  font-size: var(--lw-size-13);
+  color: var(--green);
+  width: 242px;
+}
+.shelf .accountDialog {
+  border: 0;
+  padding: 0;
+  border-radius: 15px;
+  color: var(--lw-ink);
+  max-height: 93vh;
+}
+.shelf .accountDialog form {
+  max-width: 90vw;
+  padding: 24px 27px;
+}
+.accountDialog fieldset {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.accountDialog small,
+.accountChoices small {
+  font-size: var(--lw-size-13);
+  color: var(--lw-secondary);
+}
+.accountDialog::backdrop {
+  background: #1c352c51;
+}
+.acctHeader,
+.acctName,
+.acctActions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.acctHeader {
+  justify-content: space-between;
+  font-size: 19px;
+}
+.acctName {
+  background: var(--lw-rail);
+  border-radius: 8px;
+  color: var(--lw-primary);
+  padding: 11px 14px;
+  overflow-wrap: anywhere;
+}
+.acctActions {
+  justify-content: flex-end;
+}
+.shelf .accountDialog .acctField {
+  display: grid;
+  align-items: initial;
+  gap: 6px;
+  font-size: var(--lw-size-14);
+  margin: 0;
+}
+@media (max-width: 1100px) {
+  .shelf .brand {
+    padding-inline: 2%;
+    gap: 6px;
+  }
+  .brand .libraryActions {
+    gap: 2px;
+  }
+  .accountToggle span {
+    max-width: 62px;
+  }
+  .brand button {
+    padding-inline: 7px;
+  }
+}
