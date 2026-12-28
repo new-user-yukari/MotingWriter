@@ -1,36 +1,67 @@
-# <img src="docs/moting-icon.png" width="42" alt=""> 墨汀 · MoTing Writer
+<h1 align="center">
+  <img src="docs/readme/moting.png" width="100%" alt="墨汀 · MoTing Writer">
+</h1>
 
-**简体中文** · [English](README.en.md)　｜　Windows · v0.24.4
+<p align="center">
+  <strong>用对话创作长篇小说。</strong><br>
+  和 AI 聊剧情、试写章节、推敲对白。哪些句子写进书里，由你决定。
+</p>
 
-**墨汀是一款面向长篇小说的 AI 写作工作台。** 你定下情节和关键对白，AI 可以参考前文、人物认知和文风样本起草正文。不同版本可以并排比较，写进书里的内容由你决定。
+<p align="center">⚠️ 本项目完全靠 <strong>xQc 级 Vibe Coding</strong> 写成——你已经被警告过了。</p>
 
-## AI 写作
+<p align="center">
+  <code>Windows</code> <code>v0.24.4</code> <code>书稿本地保存</code> <code>自选 AI 模型</code>
+</p>
 
-| 功能 | 能帮你做什么 |
-| --- | --- |
-| **从细纲或粗稿起笔** | 从细纲起稿、续写或扩写，也可以让 AI 围绕粗稿里的动作和对白写出完整章节 |
-| **长篇检索** | AI 沿线索多轮查找前文，回答附带原文引用。改动一条设定时，可以追查受影响的章节 |
-| **人物认知** | 按章节记录谁在何时得知了什么，帮助 AI 避免让角色提前说出秘密。粗稿和大纲中的安排优先 |
-| **文风与改稿** | 用自己的段落作为文风样本。针对整章或选段生成修改建议，逐处接受、拒绝或手改 |
-| **模拟读者** | 限定 AI 读到哪一章，查看不同读者的段评、人物印象和剧情猜测，判断伏笔是否太明显 |
-| **设定整理** | 把对话中敲定的内容整理成人物、世界观、大纲和伏笔的更新建议，逐项审核后写入 |
+<p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md" lang="en">English</a>　|　<a href="docs/guide.md">手册</a> · <a href="docs/workflow.md#1-把疑问带进对话">示例</a> · <a href="docs/build.md#从源码运行">源码运行</a>
+</p>
 
-| 全书检索与原文引用 | AI 候选稿对比（教学样稿） |
-| --- | --- |
-| [![AI 根据多处原文回答剧情问题](docs/work-query.png)](docs/work-query.png) | [![同一场戏的两版草稿并排显示](docs/tutorial-compare.png)](docs/tutorial-compare.png) |
+## 同一份细纲，两种写法
 
-可接入兼容 Chat Completions 的本地或远程服务，为对话、创作和摘要分别指定模型，自定义提示词预设和生成参数。发送前可核对引用资料和预计 Token 占用，回复后可查看接口返回的实际用量与缓存命中率。
+渡船还拴在岸边，岸灯却在往后退。你想让读者先注意到风，还是那截湿漉漉的缆绳？
 
-## 长篇创作工具
+<p align="center">
+  <a href="docs/tutorial-compare.png">
+    <picture>
+      <source media="(max-width: 640px)" srcset="docs/readme/compare-stacked.png">
+      <img src="docs/readme/compare.png" alt="《雾港纪事》教学样稿，同一场戏的两版开场，第二版可直接编辑">
+    </picture>
+  </a>
+</p>
 
-- **写作台**　多章节标签、粗稿与正文双栏对照、全文检索、批注和写作日历。
-- **剧情管理**　人物档案、关系图、多剧情线、时间轴、伏笔回收和手动整理的故事记忆。
-- **修订与恢复**　分轮修订、跨章重复与称呼检查、版本对比和局部恢复。
+<p align="center"><em>《雾港纪事》第二章 · 教学预写样稿</em></p>
+
+把对话里敲定的情节写进细纲，或写几句关键对白当粗稿。AI 可以参考前文和你的文风样本起草章节。并排对照不同版本，挑一版接着改，确认后再写入正文。
+
+## “送玉佩的老船夫，后来又出现过吗？”
+
+墨汀能沿着线索多轮检索全书。点开回答中的编号就能核对引文，也可以从参考资料跳回原章。
+
+<p align="center">
+  <a href="docs/work-query.png"><img src="docs/readme/citations.png" alt="示例回答引用了周伯的人物档案、第二章赠玉和第三章重逢的原文"></a>
+</p>
+
+**作者知道的秘密，角色未必知道。** [人物认知账本](docs/guide.md#动态人物档案)按章节记录谁亲眼见过、谁听过传闻、谁还蒙在鼓里。写新章时，你在粗稿和大纲里的安排优先。
+
+## 伏笔埋得太明显了吗？
+
+让 AI 读者只读到第二章，看看他们在哪一句起了疑心。对同一段文字，推理迷盯上了没干的墨，追更的读者却在意落款的日期。
+
+<p align="center">
+  <a href="docs/reader-comments.png"><img src="docs/readme/readers.png" alt="模拟段评示例，两位读者分别质疑墨迹和落款日期"></a>
+</p>
+
+选中一条段评继续追问，或转成正文批注。用[协同改稿](docs/guide.md#协同改稿)对照原句和改文，逐处接受、拒绝或手改。
+
+## 写作台与模型
+
+- **长篇管理**　双栏对照粗稿与正文，用时间轴、剧情线和伏笔记录跟踪进展。支持跨章检查、版本对比和局部恢复。
+- **[接入模型](docs/guide.md#配置模型与查看-token-用量)**　支持兼容 Chat Completions 的本地或远程服务。对话、创作和手动摘要可以分别选模型，也能自定义提示词和生成参数。
+- **用量与隐私**　发送前可核对引用资料和预计 Token 数。接口提供数据时，回复下方会显示实际用量和缓存命中率。使用远程模型时，所选内容会发给服务商。
 
 ## 导出与备份
 
-支持 TXT 导入和自动分章，可导出 TXT、Markdown、HTML、DOCX 和 EPUB。`.mtw` 保存单部完整作品，`.mtbak` 用于整库备份与分项恢复。
+书稿保存在本机，离线也能写作、检索、修订和导出。导入 TXT 可自动分章，导出支持 TXT、Markdown、HTML、DOCX 和 EPUB。用 `.mtw` 带走一部完整作品，用 `.mtbak` 备份整座书架或分项恢复。
 
-书稿保存在本机，写作、检索、修订和导出均可离线完成。调用远程模型时，所选内容会发送给服务商。
-
-[使用手册](docs/guide.md) · [AI 写作示例](docs/workflow.md#1-把疑问带进对话) · [接入模型](docs/guide.md#配置模型与查看-token-用量) · [从源码运行](docs/build.md#从源码运行) · [版本记录](docs/changelog.md)
+[版本记录](docs/changelog.md) · [构建与测试](docs/build.md) · [休息一下，去墨汀湖钓鱼](docs/workflow.md#去墨汀湖钓一竿)
