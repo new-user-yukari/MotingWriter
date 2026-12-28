@@ -26,7 +26,7 @@
 **粗稿只写了个大概？** 留下情节和关键对白，用[粗稿生成](docs/workflow.md#也可以从粗稿开始)让 AI 补上风声、停顿和人物反应。先看草稿，满意再写进正文。
 
 <p align="center">
-  <a href="docs/tutorial-compare.png">
+  <a href="docs/screenshots/tutorial/tutorial-compare.png">
     <picture>
       <source media="(max-width: 640px)" srcset="docs/readme/compare-stacked.png">
       <img src="docs/readme/compare.png" alt="《雾港纪事》教学样稿，同一场戏的两版开场，第二版可直接编辑">
@@ -43,7 +43,7 @@
 墨汀能沿着线索多轮检索全书。点开回答中的编号就能核对引文，也可以从参考资料跳回原章。
 
 <p align="center">
-  <a href="docs/work-query.png"><img src="docs/readme/citations.png" alt="示例回答引用了周伯的人物档案、第二章赠玉和第三章重逢的原文"></a>
+  <a href="docs/screenshots/ai/work-query.png"><img src="docs/readme/citations.png" alt="示例回答引用了周伯的人物档案、第二章赠玉和第三章重逢的原文"></a>
 </p>
 
 **作者知道的秘密，角色未必知道。** [人物认知账本](docs/guide.md#动态人物档案)按章节记录谁亲眼见过、谁听过传闻、谁还蒙在鼓里。写新章时，你在粗稿和大纲里的安排优先。
@@ -53,7 +53,7 @@
 让 AI 读者只读到第二章，看看他们在哪一句起了疑心。对同一段文字，推理迷盯上了没干的墨，追更的读者却在意落款的日期。
 
 <p align="center">
-  <a href="docs/reader-comments.png"><img src="docs/readme/readers.png" alt="模拟段评示例，两位读者分别质疑墨迹和落款日期"></a>
+  <a href="docs/screenshots/ai/reader-comments.png"><img src="docs/readme/readers.png" alt="模拟段评示例，两位读者分别质疑墨迹和落款日期"></a>
 </p>
 
 选中一条段评继续追问，或转成正文批注。用[协同改稿](docs/guide.md#协同改稿)对照原句和改文，逐处接受、拒绝或手改。

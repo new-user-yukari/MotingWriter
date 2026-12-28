@@ -20,3 +20,11 @@ model.json
 *.lwbak
 *.pem
 *.key
+
+# Local test suites, benchmarks and generated screenshots
+/tests/
+*.test.ts
+*.test.tsx
+/smoke*.cjs
+/bench*.cjs
+/src/marketBalance.ts

@@ -11,14 +11,24 @@ npm ci
 npm start
 ```
 
-项目使用 Electron、React、TypeScript、Tiptap 和 esbuild。`src/` 包含主进程与界面代码，`docs/` 包含手册和教程插图。构建时会引用这些插图，请保留该目录。
+项目使用 Electron、React、TypeScript、Tiptap 和 esbuild。构建入口在 `scripts/build.mjs`。内置教程会引用 `docs/screenshots/` 的图片，构建时请保留该目录。
+
+| 目录 | 内容 |
+| --- | --- |
+| `src/desktop/`、`src/assets/` | Electron 主进程、预加载脚本、工具窗口和应用图标 |
+| `src/library/`、`src/storage/` | 本地账号、书架、书稿读写与备份 |
+| `src/editor/`、`src/story/`、`src/tools/` | 写作台、人物、剧情、故事记忆与工具箱 |
+| `src/ai/` | 对话、创作、模型接入与提示词 |
+| `src/proof/`、`src/revision/`、`src/edition/` | 文字检查、修订、通读与导出 |
+| `src/appearance/`、`src/tutorial/` | 外观、布局、教程与练习 |
+| `src/author/`、`src/leisure/` | 作者成长、成就、钓鱼、书房与牌馆 |
+| `src/market/`、`src/bitcoin/`、`src/publishing/` | 小镇市场、数字资产、连载与出版社 |
 
 | 命令 | 用途 |
 | --- | --- |
 | `npm run check` | 检查 TypeScript 类型 |
-| `npm run test:unit` | 运行单元测试 |
-| `npm test -- --tutorial` | 运行单元测试、构建并检查教程流程 |
-| `npm test` | 运行单元测试、构建和完整桌面回归 |
+| `npm run build` | 编译到 `build/` |
+| `npm test` | 依次运行类型检查和构建 |
 | `npm run pack` | 生成 `release/MotingWriter/`，分发时请保留整个目录 |
 
 当前 `package.json` 将许可证标为 `UNLICENSED`。
@@ -32,14 +42,24 @@ npm ci
 npm start
 ```
 
-MoTing uses Electron, React, TypeScript, Tiptap, and esbuild. `src/` contains the main process and UI code. Keep the `docs/` folder in the checkout because the build imports tutorial images from it.
+MoTing uses Electron, React, TypeScript, Tiptap, and esbuild. `scripts/build.mjs` builds the app. Keep `docs/screenshots/` in the checkout because the built-in tutorials import images from it.
+
+| Directory | Contents |
+| --- | --- |
+| `src/desktop/`, `src/assets/` | Electron main process, preload scripts, tool windows and app icons |
+| `src/library/`, `src/storage/` | Local accounts, bookshelf, manuscript storage and backups |
+| `src/editor/`, `src/story/`, `src/tools/` | Editor, characters, plot, story memory and writing tools |
+| `src/ai/` | Chat, drafting, models and prompts |
+| `src/proof/`, `src/revision/`, `src/edition/` | Proofing, revision, reading and export |
+| `src/appearance/`, `src/tutorial/` | Themes, layouts, tutorials and practice sessions |
+| `src/author/`, `src/leisure/` | Author progress, achievements, fishing, study and card games |
+| `src/market/`, `src/bitcoin/`, `src/publishing/` | Town market, digital assets, serialization and publishing |
 
 | Command | Purpose |
 | --- | --- |
 | `npm run check` | Check TypeScript types |
-| `npm run test:unit` | Run the unit tests |
-| `npm test -- --tutorial` | Run unit tests, build the app, and check the tutorial flows |
-| `npm test` | Run unit tests, build the app, and run the full desktop regression suite |
+| `npm run build` | Compile the app into `build/` |
+| `npm test` | Run the type check and build |
 | `npm run pack` | Create the Windows portable app in `release/MotingWriter/`. Distribute the whole folder |
 
 The license field in `package.json` is currently set to `UNLICENSED`.

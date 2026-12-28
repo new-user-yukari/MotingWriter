@@ -26,7 +26,7 @@
 **Is your rough draft a little thin?** Sketch the action and key dialogue, then let AI [flesh out the scene](docs/workflow.md#也可以从粗稿开始) with the sound of the wind, a pause, or a reaction. Review the draft before it goes into your manuscript.
 
 <p align="center">
-  <a href="docs/tutorial-compare.png">
+  <a href="docs/screenshots/tutorial/tutorial-compare.png">
     <picture>
       <source media="(max-width: 640px)" srcset="docs/readme/compare-stacked.png">
       <img src="docs/readme/compare.png" alt="Two openings for the same scene in the tutorial. The second draft is editable.">
@@ -43,7 +43,7 @@ You can also send a plot point from chat to your outline. Draft from it with ear
 MoTing can follow clues across the book in multiple searches. Open a numbered citation to check the passage, or follow a source link back to the chapter.
 
 <p align="center">
-  <a href="docs/work-query.png"><img src="docs/readme/citations.png" alt="A sample answer cites Uncle Zhou’s profile, the gift in chapter two, and his return in chapter three."></a>
+  <a href="docs/screenshots/ai/work-query.png"><img src="docs/readme/citations.png" alt="A sample answer cites Uncle Zhou’s profile, the gift in chapter two, and his return in chapter three."></a>
 </p>
 
 **Who knows the secret by chapter three?** [Character records](docs/guide.md#动态人物档案) track what each person witnessed, heard secondhand, or has yet to learn. Your rough draft and outline take priority when the AI writes a scene.
@@ -53,7 +53,7 @@ MoTing can follow clues across the book in multiple searches. Open a numbered ci
 Let AI readers see only the first two chapters. See which line makes them suspicious. In this example, a mystery fan notices the wet ink. Another reader wonders why the entry is dated ten years ago.
 
 <p align="center">
-  <a href="docs/reader-comments.png"><img src="docs/readme/readers.png" alt="Two simulated readers react to the same paragraph, one questioning the ink and the other the date."></a>
+  <a href="docs/screenshots/ai/reader-comments.png"><img src="docs/readme/readers.png" alt="Two simulated readers react to the same paragraph, one questioning the ink and the other the date."></a>
 </p>
 
 Ask a reader a follow-up question or save a comment as a manuscript note. In [revision view](docs/guide.md#协同改稿), compare each suggestion with the original and accept, reject, or edit it.
