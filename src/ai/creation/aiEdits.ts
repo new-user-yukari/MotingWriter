@@ -1,5 +1,5 @@
 import { Extension, type Editor } from "@tiptap/core";
-import type { Node } from "@tiptap/pm/model";
+import type { Node, Schema } from "@tiptap/pm/model";
 import { closeHistory } from "@tiptap/pm/history";
 import type { Plan, Quote } from "./ai";
 
@@ -50,6 +50,22 @@ function uniqueSpan(text: string, needle: string) {
   const pos = (at: number) => at + text.slice(0, at).split("\n").length;
   return { from: pos(start), to: pos(start + needle.length) };
 }
+export function draftParagraphs(schema: Schema, text: string) {
+  return text
+    .split(/\r?\n/)
+    .map((line) =>
+      schema.nodes.paragraph.create(null, line ? schema.text(line) : undefined),
+    );
+}
+export function composeTransaction(ed: Editor, text: string, append: boolean) {
+  const { tr, schema } = ed.state;
+  if (!text.trim() || (!append && tr.doc.textContent.length))
+    throw Error("起稿需要空稿，请重新核对。");
+  const paragraphs = draftParagraphs(schema, text);
+  if (append) tr.insert(tr.doc.content.size, paragraphs);
+  else tr.replaceWith(0, tr.doc.content.size, paragraphs);
+  return closeHistory(tr);
+}
 export function draftTransaction(
   ed: Editor,
   plan: Plan,
@@ -57,16 +73,13 @@ export function draftTransaction(
   text: string,
 ) {
   const { schema, tr } = ed.state;
-  const lines = text.split(/\r?\n/);
-  const paragraphs = lines.map((line) =>
-    schema.nodes.paragraph.create(null, line ? schema.text(line) : undefined),
-  );
+  const paragraphs = draftParagraphs(schema, text);
   if (plan.append) {
     tr.insert(tr.doc.content.size, paragraphs);
     return closeHistory(tr);
   }
 
-  const updated = lines.join("\n");
+  const updated = text.replace(/\r\n/g, "\n");
   const pending = detached(tr.doc).slice();
   tr.replaceWith(0, tr.doc.content.size, paragraphs);
   for (const { uid, memo, text, kind, done } of quotes) {

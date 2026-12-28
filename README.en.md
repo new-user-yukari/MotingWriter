@@ -10,7 +10,7 @@
 <p align="center">⚠️ Built entirely through <strong>xQc-level vibe coding</strong> — you’ve been warned.</p>
 
 <p align="center">
-  <code>Windows</code> <code>v0.25.0</code> <code>Local files</code> <code>Your model</code>
+  <code>Windows</code> <code>v0.25.1</code> <code>Local files</code> <code>Your model</code>
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 ## Start with whatever you have
 
-**Stuck on the first line?** [Talk it through with AI](docs/workflow.md#只有一个念头). Start with “I want to write about a ferry that was never supposed to leave.” Ask for one question at a time until you can picture the opening.
+**Stuck on the first line?** [Talk it through with AI](docs/workflow.md#只有一个念头). Start with “I want to write about a ferry that was never supposed to leave.” Use the same conversation to [draft the opening, continue a scene, or start a new chapter](docs/workflow.md#从一句灵感写到下一章).
 
 **Know the scene but need the right words?** Ask AI to [revise a scene in chat](docs/workflow.md#在对话里改一场戏). Turn “Lin Chu was scared” into a small gesture, refine one suggestion, and apply the edits you choose to your manuscript or rough draft.
 

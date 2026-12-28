@@ -10,7 +10,7 @@
 <p align="center">⚠️ 本项目完全靠 <strong>xQc 级 Vibe Coding</strong> 写成——你已经被警告过了。</p>
 
 <p align="center">
-  <code>Windows</code> <code>v0.25.0</code> <code>书稿本地保存</code> <code>自选 AI 模型</code>
+  <code>Windows</code> <code>v0.25.1</code> <code>书稿本地保存</code> <code>自选 AI 模型</code>
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 ## 自由写作，从哪儿开始？
 
-**想写小说，却不知道第一句写什么？** 和 AI [自由对话](docs/workflow.md#只有一个念头)。“我想写一艘不该开走的船。一次问我一个问题，帮我想好开场。”
+**想写小说，却不知道第一句写什么？** 先和 AI [聊出开场](docs/workflow.md#只有一个念头)，再用同一段对话[起稿、续写或新建章节](docs/workflow.md#从一句灵感写到下一章)。候选稿可以自己改，也可以让 AI 接着改。
 
 **脑子里有画面，落到纸上总差点意思？** 用[对话写作](docs/workflow.md#在对话里改一场戏)把“林初有点怕”改成一个小动作。哪句不对就接着聊，选好后直接写入正文或粗稿。
 

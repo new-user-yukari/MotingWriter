@@ -86,6 +86,9 @@ import {
 import { Tools, type Goal } from "../tools/tools";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { flushSync } from "react-dom";
+import { planChapters } from "./chapterOps";
+import { composeTransaction, draftParagraphs } from "../ai/creation/aiEdits";
+import { compositionIssue, type Composition } from "../ai/chat/composition";
 import { ChapterPlanDialog, type ChapterRequest } from "./ChapterPlanDialog";
 import { Directory, FormatControls, prepare, nextTitle } from "./directory";
 import { useMemo, useState, useLayoutEffect, useRef } from "react";
@@ -258,6 +261,59 @@ function Writer({
   const [quickMenu, menuCommands] = useState(false);
   const [rewrite, revise] = useState<RewriteTarget>();
   const [editing, startEdit] = useState<EditSession>();
+  function applyComposition(
+    target: Parameters<typeof editTransaction>[0],
+    draft: Composition,
+  ) {
+    if (
+      target.ed !== editor.current ||
+      target.ed.isDestroyed ||
+      target.rough !== rough ||
+      target.chapter !== book.chapters[book.index].id ||
+      !target.ed.state.doc.eq(target.doc)
+    )
+      throw Error("编辑器已切换，请重新核对。");
+    const issue = compositionIssue(book, target, draft.task, draft);
+    if (issue) throw Error(issue);
+    if (draft.task === "新章") {
+      if (!flushDrafts.current()) throw Error("请先保存创作草稿。");
+      pauseWriting();
+      const schema = target.ed.schema;
+      const plan = planChapters(
+        book,
+        [target.chapter],
+        { type: "insert", before: false, title: draft.name },
+        schema,
+      );
+      const { next } = plan;
+      const added = next.chapters[next.index];
+      const doc = schema.topNodeType.createChecked(
+        null,
+        draftParagraphs(schema, draft.text),
+      );
+      const ms = { text: draft.text, body: doc.toJSON() };
+      if (rough) added.rough = ms;
+      else Object.assign(added, ms);
+      next.writing = structuredClone(book.writing ?? { days: {} });
+      addChange(
+        next.writing,
+        rough,
+        { added: count(draft.text), removed: 0 },
+        true,
+      );
+      next.lastWrittenAt = Date.now();
+      revisions.organize(plan);
+      sessionTabs.open(added.id!, "structure", rough);
+      persistTabs();
+      compare(null);
+      return;
+    }
+    guardChapter(book.chapters[book.index]);
+    const tr = composeTransaction(target.ed, draft.text, draft.task === "续写");
+    if (!revisions.checkpoint("ai")) throw Error("备份失败，未写入候选稿。");
+    target.ed.view.dispatch(tr.setMeta("aiAccepted", true));
+    if (!save()) throw Error("保存失败，修改仍在编辑器中，请及时导出备份。");
+  }
   function applyManuscriptEdits(
     target: Parameters<typeof editTransaction>[0],
     rows: Parameters<typeof editTransaction>[1],
@@ -2515,6 +2571,7 @@ function Writer({
         {editors.current && (
           <Assistant
             draftHost={draftHost}
+            applyComposition={applyComposition}
             applyManuscriptEdits={applyManuscriptEdits}
             onEditRequest={(prompt) =>
               launchEdit({ ...builtins[0], prompt }, false)

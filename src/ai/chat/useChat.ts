@@ -1,3 +1,13 @@
+import {
+  compositionIssue,
+  composeAnchor,
+  compositionRequest,
+  compositionReply,
+  editComposition,
+  type ComposeAnchor,
+  type Composition,
+  type WritingTask,
+} from "./composition";
 import { practiced } from "../../tutorial/tutorial";
 import { demoReply, splitFacts } from "../../tutorial/tutorialDemo";
 import {
@@ -99,6 +109,7 @@ import {
 const api = window.desk;
 export type Props = {
   flushChat: React.RefObject<(requireReadable?: boolean) => boolean>;
+  applyComposition: (target: EditTarget, draft: Composition) => void;
   applyManuscriptEdits: (target: EditTarget, rows: Suggestion[]) => boolean;
   onEditRequest: (text: string) => void;
   revision: number;
@@ -132,6 +143,7 @@ type Options = Props & {
 export function useChat({
   flushChat,
   applyManuscriptEdits,
+  applyComposition,
   switchMode,
   onEditRequest,
   reset,
@@ -201,6 +213,17 @@ export function useChat({
   const manuscript = thread.reading
     ? undefined
     : lib.writing?.find((p) => p.thread === thread.id);
+  const composition = thread.reading
+    ? undefined
+    : lib.compositions?.find((c) => c.thread === thread.id);
+  const [choice, chooseTask] = useState<WritingTask>();
+  function withComposition(item?: Composition) {
+    const compositions = (lib.compositions ?? []).filter(
+      (p) => p.thread !== thread.id,
+    );
+    if (item) compositions.push(item);
+    return { ...lib, compositions };
+  }
   function withWriting(item?: WritingPlan) {
     const plans = (lib.writing ?? []).filter((p) => p.thread !== thread.id);
     if (item) plans.push(item);
@@ -215,7 +238,7 @@ export function useChat({
   }
   useLayoutEffect(() => {
     chooseWork(
-      !thread.reading && !models.demo && manuscript
+      !thread.reading && !models.demo && (manuscript || composition)
         ? { ...defaultWork, mode: "对话写作" }
         : defaultWork,
     );
@@ -253,13 +276,20 @@ export function useChat({
     roughEd,
     revision,
   ]);
-  const problem = writing
-    ? chapter.sealed
-      ? protectedMessage
-      : !target
-        ? "请等待当前章打开。"
-        : writingIssue(target, manuscript)
-    : "";
+  const blank = !!target && target.doc.textContent.length === 0;
+  const task: WritingTask =
+    composition?.task ??
+    (manuscript ? "改稿" : (choice ?? (blank ? "起稿" : "改稿")));
+  useLayoutEffect(
+    () => chooseTask(undefined),
+    [chapter.id, rough, thread.id, reset, writing],
+  );
+  function issueFor(edit?: EditTarget) {
+    if (!edit) return "请等待当前章打开。";
+    if (task !== "改稿") return compositionIssue(book, edit, task, composition);
+    return chapter.sealed ? protectedMessage : writingIssue(edit, manuscript);
+  }
+  const problem = writing ? issueFor(target) : "";
   const fullPreview = useMemo(() => {
     if (
       !manuscript ||
@@ -394,11 +424,7 @@ export function useChat({
     edit = target,
   ): RequestPlan {
     if (writing) {
-      const issue = chapter.sealed
-        ? protectedMessage
-        : !edit
-          ? "请等待当前章打开。"
-          : writingIssue(edit, manuscript);
+      const issue = issueFor(edit);
       if (issue || !edit)
         return {
           messages: [],
@@ -407,7 +433,10 @@ export function useChat({
           blocked: true,
           warning: issue,
         };
-      const req = writingRequest(edit, manuscript);
+      const req =
+        task === "改稿"
+          ? writingRequest(edit, manuscript)
+          : compositionRequest(edit, task, composition);
       const basePlan = planChat(
         book,
         quotes(),
@@ -482,6 +511,8 @@ export function useChat({
     work,
     target,
     manuscript,
+    composition,
+    task,
     prior,
   ]);
 
@@ -580,10 +611,11 @@ export function useChat({
       applied: Sampling = overrides,
       usedModel = model;
     let writingSource: EditTarget | undefined;
+    let anchor: ComposeAnchor | undefined;
     function finish(
       v: Variant,
       proposal?: Omit<PendingWork, "message">,
-      edits?: WritingPlan,
+      edits?: WritingPlan | Composition,
     ) {
       v.usage = usage;
       v.sampling = applied;
@@ -602,7 +634,8 @@ export function useChat({
       if (next.summary && replace >= 0 && replace < next.summary.through)
         delete next.summary;
       if (edits) {
-        const state = withWriting(edits);
+        const state =
+          "rows" in edits ? withWriting(edits) : withComposition(edits);
         write({
           ...state,
           threads: state.threads.map((t) => (t.id === next.id ? next : t)),
@@ -660,7 +693,11 @@ export function useChat({
         }
         text = text.trim();
         if (!text) return;
-        if (writing) writingSource = writingTarget();
+        if (writing) {
+          writingSource = writingTarget();
+          if (task !== "改稿")
+            anchor = composeAnchor(book, writingSource, task);
+        }
         plan = buildPlan(
           base,
           text,
@@ -694,7 +731,15 @@ export function useChat({
       setStream("");
       let content: string;
       if (plan && writingSource) {
-        setBusy(manuscript ? "正在调整改稿方案" : "正在核对原文并拟稿");
+        setBusy(
+          anchor
+            ? composition
+              ? "正在调整候选稿"
+              : `正在${anchor.task === "新章" ? "起草新章" : anchor.task}`
+            : manuscript
+              ? "正在调整改稿方案"
+              : "正在核对原文并拟稿",
+        );
         const result = await api.chatReply(job.id, messages, overrides);
         if (current.current !== job) return;
         if (job.stop) {
@@ -706,6 +751,24 @@ export function useChat({
         usedModel = result.model;
         if (result.error) throw Error(result.error);
         try {
+          if (anchor) {
+            const resultDraft = compositionReply(
+              result.text ?? "",
+              thread.id,
+              anchor,
+              composition,
+            );
+            finish(
+              {
+                text: resultDraft.text,
+                sources: plan.sources,
+                warning: plan.warning,
+              },
+              undefined,
+              resultDraft.draft,
+            );
+            return;
+          }
           const reply = writingReply(
             result.text ?? "",
             thread.id,
@@ -723,7 +786,9 @@ export function useChat({
           );
         } catch (e) {
           finish({
-            text: "未生成可用的修改建议。",
+            text: anchor
+              ? "没有收到有效的候选稿，原稿和已有候选稿不变。"
+              : "未生成可用的修改建议。",
             warning: String(e),
             incomplete: true,
           });
@@ -871,6 +936,62 @@ export function useChat({
       return;
     }
     if (current.current || blocked) return;
+    if (a.op === "writingTask") {
+      if (
+        !writing ||
+        failed ||
+        models.demo ||
+        composition ||
+        manuscript ||
+        a.chapter !== chapter.id ||
+        a.rough !== rough ||
+        !["改稿", "起稿", "续写", "新章"].includes(a.task)
+      )
+        return;
+      chooseTask(a.task);
+      report("");
+      tell("");
+      return;
+    }
+    if (
+      a.op === "compositionEdit" ||
+      a.op === "compositionDiscard" ||
+      a.op === "compositionApply"
+    ) {
+      if (
+        !writing ||
+        failed ||
+        models.demo ||
+        !composition ||
+        a.id !== composition.id
+      )
+        return report("候选稿已变化，请重新核对。");
+      report("");
+      tell("");
+      try {
+        if (a.op === "compositionDiscard") {
+          if (write(withComposition())) tell("已放弃候选稿，原稿未变。");
+          chooseTask(undefined);
+          return;
+        }
+        const live = writingTarget();
+        const issue = issueFor(live);
+        if (issue) throw Error(issue);
+        if (a.op === "compositionEdit") {
+          write(withComposition(editComposition(composition, a.text, a.name)));
+          return;
+        }
+        applyComposition(live, composition);
+        chooseTask(undefined);
+        if (write(withComposition()))
+          tell(
+            `已${composition.task === "新章" ? "创建并打开" : "写入"}「${composition.name}」${composition.rough ? "粗稿" : "正文"}。`,
+          );
+      } catch (err) {
+        report(err instanceof Error ? err.message : String(err));
+      }
+      return;
+    }
     if (a.op === "writingTarget" || a.op === "writingSend") {
       if (
         !writing ||
@@ -878,7 +999,9 @@ export function useChat({
         models.demo ||
         a.chapter !== chapter.id ||
         (a.op === "writingSend" &&
-          (a.rough !== rough || a.plan !== manuscript?.id))
+          (a.rough !== rough ||
+            a.task !== task ||
+            a.plan !== (composition?.id ?? manuscript?.id)))
       )
         return report("章节、方案或稿件已切换，请重新核对。");
       report("");
@@ -1174,11 +1297,12 @@ export function useChat({
     if (
       a.op === "remove" &&
       (lib.pending?.some((p) => p.thread === a.id) ||
+        lib.compositions?.some((p) => p.thread === a.id) ||
         lib.writing?.some((p) => p.thread === a.id))
     )
       return report("请先审核或放弃该对话的修改方案。");
     if (
-      (pending || manuscript) &&
+      (pending || manuscript || composition) &&
       ["edit", "delete", "version", "retry"].includes(a.op)
     )
       return report("请先处理本轮修改方案。");
@@ -1532,6 +1656,9 @@ export function useChat({
   const view: ChatView = {
     demo: !!models.demo,
     writing: manuscript,
+    composition,
+    writingTask: task,
+    blank,
     writingIssue: problem,
     writingPreview: fullPreview?.text,
     writingPreviewError: fullPreview?.error,
@@ -1556,6 +1683,7 @@ export function useChat({
       pending:
         !thread.reading &&
         (lib.pending?.some((p) => p.thread === id) ||
+          lib.compositions?.some((p) => p.thread === id) ||
           lib.writing?.some((p) => p.thread === id)),
     })),
     catalog,
@@ -1625,6 +1753,9 @@ export function useChat({
     view.error,
     work,
     manuscript,
+    composition,
+    task,
+    blank,
     problem,
     fullPreview,
     pending,

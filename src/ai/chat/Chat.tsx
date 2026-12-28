@@ -1,3 +1,4 @@
+import { CompositionPreview } from "./CompositionPreview";
 import { WritingReview } from "./WritingReview";
 import {
   WorkBar,
@@ -828,6 +829,13 @@ export function Chat({ view, dispatch, wide = false }: Props) {
     }
   }, [wide, panel]);
   const writing = view.work?.mode === "对话写作";
+  const composing = writing && view.writingTask !== "改稿";
+  const purpose =
+    view.writingTask === "新章"
+      ? `在「${view.chapter}」之后新建一章`
+      : view.writingTask === "续写"
+        ? "从当前稿件的章末续写"
+        : "从空白章节起稿";
   const special = !!view.work && view.work.mode !== "普通对话";
   useLayoutEffect(() => {
     if (
@@ -872,7 +880,8 @@ export function Chat({ view, dispatch, wide = false }: Props) {
           text,
           chapter: view.chapterId,
           rough: view.rough,
-          plan: view.writing?.id,
+          task: view.writingTask ?? "改稿",
+          plan: view.composition?.id ?? view.writing?.id,
         });
       } else dispatch({ op: "send", text });
     }
@@ -890,7 +899,15 @@ export function Chat({ view, dispatch, wide = false }: Props) {
   useLayoutEffect(() => {
     const el = log.current;
     if (el && follow.current) el.scrollTop = el.scrollHeight;
-  }, [view.stream, view.busy, t.posts.length, t.id, writing, view.writing?.id]);
+  }, [
+    view.stream,
+    view.busy,
+    t.posts.length,
+    t.id,
+    writing,
+    view.writing?.id,
+    view.composition?.id,
+  ]);
   useLayoutEffect(() => {
     if (!view.point) return;
     const node = Array.from(
@@ -1078,14 +1095,20 @@ export function Chat({ view, dispatch, wide = false }: Props) {
               </div>
               <strong>
                 {writing
-                  ? "这一章，你想改哪里？"
+                  ? composing
+                    ? purpose
+                    : "这一章，你想改哪里？"
                   : t.reading
                     ? "读到这里，你怎么看？"
                     : "想聊聊哪段故事？"}
               </strong>
               <small>
                 {writing ? (
-                  "只修改当前稿件。先看原文和改文，确认后才写入。"
+                  composing ? (
+                    `先说说你想写的情节，确认后才写入${view.rough ? "粗稿" : "正文"}。`
+                  ) : (
+                    "只修改当前稿件。先看原文和改文，确认后才写入。"
+                  )
                 ) : t.reading ? (
                   `只读到「${readTitle}」。可用 @ 引用已读正文。`
                 ) : (
@@ -1095,23 +1118,28 @@ export function Chat({ view, dispatch, wide = false }: Props) {
                   </>
                 )}
               </small>
-              {(writing
+              {(composing
                 ? [
-                    "把重复的解释删掉，保留人物动作",
-                    "把对白改得自然一点，别改变原意",
-                    "在结尾补一处环境描写",
+                    "按刚才讨论的情节写一场戏，保留关键对白",
+                    "用人物的动作开场，把悬念留到最后一句",
                   ]
-                : t.reading
+                : writing
                   ? [
-                      "哪一段最吸引你？",
-                      "你现在最怀疑谁？为什么？",
-                      "停在这里，你想接着读吗？",
+                      "把重复的解释删掉，保留人物动作",
+                      "把对白改得自然一点，别改变原意",
+                      "在结尾补一处环境描写",
                     ]
-                  : [
-                      "检查本章和已有设定是否矛盾",
-                      "分析人物的动机和转折",
-                      "梳理伏笔，给出后续剧情建议",
-                    ]
+                  : t.reading
+                    ? [
+                        "哪一段最吸引你？",
+                        "你现在最怀疑谁？为什么？",
+                        "停在这里，你想接着读吗？",
+                      ]
+                    : [
+                        "检查本章和已有设定是否矛盾",
+                        "分析人物的动机和转折",
+                        "梳理伏笔，给出后续剧情建议",
+                      ]
               ).map((s) => (
                 <button
                   key={s}
@@ -1128,6 +1156,13 @@ export function Chat({ view, dispatch, wide = false }: Props) {
           {t.posts.map((m) => (
             <Turn key={m.id} p={m} view={view} dispatch={dispatch} />
           ))}
+          {writing && view.composition && (
+            <CompositionPreview
+              key={view.composition.id}
+              view={view}
+              dispatch={dispatch}
+            />
+          )}
           {writing && view.writing && (
             <WritingReview
               key={view.writing.id}
@@ -1221,19 +1256,23 @@ export function Chat({ view, dispatch, wide = false }: Props) {
               className="talkInput"
               aria-label="对话消息"
               placeholder={
-                writing
-                  ? view.writing
-                    ? view.writing.focus === null
-                      ? "继续调整，例如第 2 处更含蓄些，其余保留…"
-                      : `只调整建议 ${view.writing.focus + 1}，输入新的要求…`
-                    : `描述要如何修改本章${view.rough ? "粗稿" : "正文"}，审核后写入…`
-                  : view.work?.mode === "作品管理"
-                    ? view.pending
-                      ? "按编号继续调整，如第 3 条不要，补充第 5 条…"
-                      : "整理刚才确定的设定，列出修改方案…"
-                    : special
-                      ? "查找人物、事件，或分析改设定的影响…"
-                      : "输入问题，@ 引用资料…"
+                composing
+                  ? view.composition
+                    ? "继续调整候选稿，例如保留对白，把结尾写得更含蓄…"
+                    : `${purpose}，告诉 AI 想写的情节…`
+                  : writing
+                    ? view.writing
+                      ? view.writing.focus === null
+                        ? "继续调整，例如第 2 处更含蓄些，其余保留…"
+                        : `只调整建议 ${view.writing.focus + 1}，输入新的要求…`
+                      : `描述要如何修改本章${view.rough ? "粗稿" : "正文"}，审核后写入…`
+                    : view.work?.mode === "作品管理"
+                      ? view.pending
+                        ? "按编号继续调整，如第 3 条不要，补充第 5 条…"
+                        : "整理刚才确定的设定，列出修改方案…"
+                      : special
+                        ? "查找人物、事件，或分析改设定的影响…"
+                        : "输入问题，@ 引用资料…"
               }
               disabled={disabled}
               value={text}
@@ -1330,17 +1369,21 @@ export function Chat({ view, dispatch, wide = false }: Props) {
                   onClick={send}
                 >
                   <ArrowUp />
-                  {writing
-                    ? view.writing
-                      ? "调整建议"
-                      : "生成建议"
-                    : special
-                      ? view.work?.mode === "作品管理"
-                        ? view.pending
-                          ? "调整方案"
-                          : "生成方案"
-                        : "查询"
-                      : "发送"}
+                  {composing
+                    ? view.composition
+                      ? "调整候选稿"
+                      : "生成候选稿"
+                    : writing
+                      ? view.writing
+                        ? "调整建议"
+                        : "生成建议"
+                      : special
+                        ? view.work?.mode === "作品管理"
+                          ? view.pending
+                            ? "调整方案"
+                            : "生成方案"
+                          : "查询"
+                        : "发送"}
                 </button>
               )}
             </div>
@@ -1399,7 +1442,9 @@ export function Chat({ view, dispatch, wide = false }: Props) {
             <>
               <small>
                 {writing
-                  ? "本轮包含当前稿件的完整段落、待审建议以及下列对话和资料。确认后只写入已接受的建议。"
+                  ? composing
+                    ? "本轮包含当前稿件、待审候选稿和下列对话资料。确认后才写入。"
+                    : "本轮包含当前稿件的完整段落、待审建议以及下列对话和资料。确认后只写入已接受的建议。"
                   : special
                     ? "以下是首次请求。后续仅在所选检索范围内追加匹配摘录，每次受上下文预算限制。"
                     : "按当前问题和资料设置组装，发送前会重新读取书稿。仅包含下面列出的对话和资料。"}

@@ -25,6 +25,7 @@ export type WritingAction =
       chapter: string;
       rough: boolean;
       text: string;
+      task: import("./composition").WritingTask;
       plan?: string;
     }
   | {
@@ -87,7 +88,7 @@ export function validWritingPlans(lib: Library) {
 }
 
 const stamps = new WeakMap<EditTarget["doc"], string>();
-function documentStamp(doc: EditTarget["doc"]) {
+export function documentStamp(doc: EditTarget["doc"]) {
   let stamp = stamps.get(doc);
   if (!stamp) {
     stamp = fingerprint(JSON.stringify(doc.toJSON()));
@@ -104,7 +105,7 @@ export function writingIssue(target: EditTarget, plan?: WritingPlan) {
   }
   return target.lines.length
     ? ""
-    : "本章还没有可改写的文字。请先写几句，或到「创作」从细纲起稿。";
+    : "本章还没有可改写的文字。请切到「起稿」或先写几句。";
 }
 
 export function writingRequest(target: EditTarget, plan?: WritingPlan) {
@@ -145,12 +146,12 @@ export function writingPreview(
   const messages = base.messages.map((m, i) => {
     if (i === 0) return { ...m, content: m.content + "\n\n" + req.rules };
     if (i === base.messages.length - 1)
-      return { ...m, content: `【本轮改稿对象】\n${req.body}\n\n${m.content}` };
+      return { ...m, content: `【本轮写作对象】\n${req.body}\n\n${m.content}` };
     return m;
   });
   const used = messages.reduce((n, m) => n + m.content.length, 0);
   meter?.add("对话写作规则", req.rules);
-  meter?.add("改稿原文与待审方案", req.body);
+  meter?.add("写作原文与待审内容", req.body);
   return {
     ...base,
     messages,

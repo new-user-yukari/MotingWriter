@@ -54,6 +54,24 @@ export function WorkBar({
               <option>正文</option>
               <option>粗稿</option>
             </select>
+            <select
+              aria-label="写作任务"
+              disabled={!!view.busy || !!view.writing || !!view.composition}
+              value={view.writingTask}
+              onChange={(e) =>
+                dispatch({
+                  op: "writingTask",
+                  task: e.target.value as import("./composition").WritingTask,
+                  chapter: view.chapterId,
+                  rough: view.rough,
+                })
+              }
+            >
+              <option disabled={!view.blank}>起稿</option>
+              <option disabled={view.blank}>改稿</option>
+              <option disabled={view.blank}>续写</option>
+              <option>新章</option>
+            </select>
             <small className="writingChapter" title={view.chapter}>
               {view.chapter}
             </small>
@@ -73,7 +91,7 @@ export function WorkBar({
             )}
           </>
         )}
-        {!writing && view.writing && (
+        {!writing && (view.writing || view.composition) && (
           <button
             disabled={!!view.busy}
             onClick={() =>
@@ -83,7 +101,9 @@ export function WorkBar({
               })
             }
           >
-            待审改稿 {view.writing.rows.length}
+            {view.composition
+              ? "查看候选稿"
+              : `待审改稿 ${view.writing?.rows.length}`}
           </button>
         )}
         {special && (

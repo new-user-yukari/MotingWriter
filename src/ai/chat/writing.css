@@ -55,3 +55,35 @@
   min-width: 0;
   flex: 1;
 }
+.talk .compositionCard .writingDocument {
+  margin: 9px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--lw-canvas);
+  max-height: min(36vh, 24em);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.talk .compositionEditor .talkBody {
+  display: grid;
+  gap: 10px;
+}
+.talk .compositionEditor textarea {
+  font: inherit;
+  line-height: 1.9;
+  color: var(--lw-ink);
+  background: var(--lw-field);
+  padding: 12px;
+  border: 1px solid var(--lw-line);
+  border-radius: 8px;
+  resize: vertical;
+  height: 42vh;
+  width: 100%;
+  box-sizing: border-box;
+}
+.talk .compositionEditor .writingLine {
+  justify-content: flex-end;
+}
+.talk .writingLine .compositionApply {
+  margin-left: auto;
+}

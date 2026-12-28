@@ -1,4 +1,10 @@
 import {
+  validCompositions,
+  type Composition,
+  type ComposeAction,
+  type WritingTask,
+} from "./composition";
+import {
   validWritingPlans,
   type WritingPlan,
   type WritingAction,
@@ -73,6 +79,7 @@ export type Thread = Options & {
   summary?: { text: string; through: number };
 };
 export type Library = {
+  compositions?: Composition[];
   writing?: WritingPlan[];
   pending?: import("./workAgent").PendingWork[];
   workScope?: WorkScope[];
@@ -82,6 +89,7 @@ export type Library = {
   comments?: ReaderComment[];
 };
 export type Action =
+  | ComposeAction
   | WritingAction
   | { op: "workEdit"; source: ChatSource; text: string }
   | { op: "workDraft"; id: string; draft: import("./workAgent").WorkDraft }
@@ -126,6 +134,9 @@ export type Action =
     };
 export type ChatEvent = { type: "chat"; thread: string; action: Action };
 export type ChatView = {
+  composition?: Composition;
+  writingTask?: WritingTask;
+  blank?: boolean;
   writing?: WritingPlan;
   writingIssue?: string;
   writingPreview?: string;
@@ -305,7 +316,12 @@ export function loadLibrary(raw: unknown): Library | null {
             return null;
       }
     }
-    if (!ids.has(lib.active) || !validWorkState(lib) || !validWritingPlans(lib))
+    if (
+      !ids.has(lib.active) ||
+      !validWorkState(lib) ||
+      !validWritingPlans(lib) ||
+      !validCompositions(lib)
+    )
       return null;
     // Older threads stored separate body and rough checkboxes. Merge their
     // selections without changing the source snapshots on earlier replies.
