@@ -1,6 +1,23 @@
 import { practiced } from "../../tutorial/tutorial";
 import { demoReply, splitFacts } from "../../tutorial/tutorialDemo";
-import { protectExisting } from "../../editor/chapterProgress";
+import {
+  editTarget,
+  editTransaction,
+  type EditTarget,
+  type Suggestion,
+} from "../creation/coedit";
+import {
+  acceptedIndexes,
+  writingIssue,
+  writingPreview,
+  writingRequest,
+  writingReply,
+  type WritingPlan,
+} from "./writing";
+import {
+  protectedMessage,
+  protectExisting,
+} from "../../editor/chapterProgress";
 import {
   runWork,
   workPreview,
@@ -40,7 +57,11 @@ import {
   type ReviewRequest,
   type ReaderComment,
 } from "../../edition/reading";
-import { combinedSampling, validSampling, type Sampling } from "../models/sampling";
+import {
+  combinedSampling,
+  validSampling,
+  type Sampling,
+} from "../models/sampling";
 import type { Usage } from "../models/usage";
 import type { Book } from "../../library/shelf";
 import type { Editor } from "@tiptap/core";
@@ -78,6 +99,7 @@ import {
 const api = window.desk;
 export type Props = {
   flushChat: React.RefObject<(requireReadable?: boolean) => boolean>;
+  applyManuscriptEdits: (target: EditTarget, rows: Suggestion[]) => boolean;
   onEditRequest: (text: string) => void;
   revision: number;
   book: Book;
@@ -109,6 +131,8 @@ type Options = Props & {
 };
 export function useChat({
   flushChat,
+  applyManuscriptEdits,
+  switchMode,
   onEditRequest,
   reset,
   openOutline,
@@ -173,6 +197,15 @@ export function useChat({
     () => (pending ? staleRows(book, pending) : []),
     [book, revision, pending?.id],
   );
+  const writing = !thread.reading && work.mode === "对话写作";
+  const manuscript = thread.reading
+    ? undefined
+    : lib.writing?.find((p) => p.thread === thread.id);
+  function withWriting(item?: WritingPlan) {
+    const plans = (lib.writing ?? []).filter((p) => p.thread !== thread.id);
+    if (item) plans.push(item);
+    return { ...lib, writing: plans };
+  }
   const special = !thread.reading && work.mode !== "普通对话";
   const prior = work.mode === "作品管理" ? pending : undefined;
   function withPending(item?: PendingWork) {
@@ -180,8 +213,68 @@ export function useChat({
     if (item) plans.push(item);
     return { ...lib, pending: plans };
   }
-  useLayoutEffect(() => chooseWork(defaultWork), [reset]);
+  useLayoutEffect(() => {
+    chooseWork(
+      !thread.reading && !models.demo && manuscript
+        ? { ...defaultWork, mode: "对话写作" }
+        : defaultWork,
+    );
+  }, [reset, thread.id]);
   const chapter = book.chapters[book.index];
+  const active = show && open;
+  function writingTarget() {
+    const editor = rough ? roughEd : ed;
+    if (editor.isDestroyed || !chapter.id) throw Error("请等待当前章打开。");
+    return editTarget(
+      editor,
+      chapter.id,
+      chapter.title,
+      rough,
+      rough ? roughList : list,
+      false,
+    );
+  }
+  const target = useMemo(() => {
+    if (
+      !writing ||
+      !active ||
+      !chapter.id ||
+      (rough ? roughEd : ed).isDestroyed
+    )
+      return;
+    return writingTarget();
+  }, [
+    writing,
+    active,
+    chapter.id,
+    chapter.title,
+    rough,
+    ed,
+    roughEd,
+    revision,
+  ]);
+  const problem = writing
+    ? chapter.sealed
+      ? protectedMessage
+      : !target
+        ? "请等待当前章打开。"
+        : writingIssue(target, manuscript)
+    : "";
+  const fullPreview = useMemo(() => {
+    if (
+      !manuscript ||
+      !target ||
+      problem ||
+      !manuscript.rows.some((r) => r.choice === "接受")
+    )
+      return;
+    try {
+      const doc = editTransaction(target, manuscript.rows).doc;
+      return { text: doc.textBetween(0, doc.content.size, "\n", "\n") };
+    } catch (err) {
+      return { error: err instanceof Error ? err.message : String(err) };
+    }
+  }, [manuscript, target, problem]);
   const { preset, presets } = prompts;
   const overrides = combinedSampling(
     thread.reading ? undefined : preset.sampling,
@@ -189,7 +282,6 @@ export function useChat({
   );
   const voices = usePersonas(book, model);
   const { persona } = voices;
-  const active = show && open;
   const scoped = useMemo(
     () => (thread.reading ? readerBook(book, thread.reading) : book),
     [book, revision, thread.reading],
@@ -299,7 +391,43 @@ export function useChat({
     question: string,
     keywords: string,
     meter?: InputMeter,
-  ) {
+    edit = target,
+  ): RequestPlan {
+    if (writing) {
+      const issue = chapter.sealed
+        ? protectedMessage
+        : !edit
+          ? "请等待当前章打开。"
+          : writingIssue(edit, manuscript);
+      if (issue || !edit)
+        return {
+          messages: [],
+          sources: [],
+          used: 0,
+          blocked: true,
+          warning: issue,
+        };
+      const req = writingRequest(edit, manuscript);
+      const basePlan = planChat(
+        book,
+        quotes(),
+        {
+          ...base,
+          fixed: base.fixed.filter((k) => k !== "本章内容"),
+          limit: Math.max(
+            0,
+            base.limit - req.rules.length - req.body.length - 16,
+          ),
+        },
+        preset,
+        question,
+        "",
+        rough,
+        persona,
+        meter,
+      );
+      return writingPreview(basePlan, req, base.limit, meter);
+    }
     if (!special)
       return planChat(
         book,
@@ -352,6 +480,8 @@ export function useChat({
     rough,
     persona,
     work,
+    target,
+    manuscript,
     prior,
   ]);
 
@@ -449,7 +579,12 @@ export function useChat({
     let usage: Usage = {},
       applied: Sampling = overrides,
       usedModel = model;
-    function finish(v: Variant, proposal?: Omit<PendingWork, "message">) {
+    let writingSource: EditTarget | undefined;
+    function finish(
+      v: Variant,
+      proposal?: Omit<PendingWork, "message">,
+      edits?: WritingPlan,
+    ) {
       v.usage = usage;
       v.sampling = applied;
       v.model = usedModel;
@@ -466,7 +601,13 @@ export function useChat({
       const next = { ...updated, posts };
       if (next.summary && replace >= 0 && replace < next.summary.through)
         delete next.summary;
-      if (proposal) {
+      if (edits) {
+        const state = withWriting(edits);
+        write({
+          ...state,
+          threads: state.threads.map((t) => (t.id === next.id ? next : t)),
+        });
+      } else if (proposal) {
         const message = posts[replace >= 0 ? replace : posts.length - 1].id;
         const state = withPending({ ...proposal, message });
         write({
@@ -519,7 +660,14 @@ export function useChat({
         }
         text = text.trim();
         if (!text) return;
-        plan = buildPlan(base, text, kind === "send" ? terms : "");
+        if (writing) writingSource = writingTarget();
+        plan = buildPlan(
+          base,
+          text,
+          kind === "send" ? terms : "",
+          undefined,
+          writingSource,
+        );
         if (plan.blocked) throw Error(plan.warning);
         messages = plan.messages;
         if (kind === "send") {
@@ -545,6 +693,43 @@ export function useChat({
       );
       setStream("");
       let content: string;
+      if (plan && writingSource) {
+        setBusy(manuscript ? "正在调整改稿方案" : "正在核对原文并拟稿");
+        const result = await api.chatReply(job.id, messages, overrides);
+        if (current.current !== job) return;
+        if (job.stop) {
+          tell("已停止，原稿和已有建议不变。");
+          return;
+        }
+        usage = result.usage;
+        applied = result.sampling;
+        usedModel = result.model;
+        if (result.error) throw Error(result.error);
+        try {
+          const reply = writingReply(
+            result.text ?? "",
+            thread.id,
+            writingSource,
+            manuscript,
+          );
+          finish(
+            {
+              text: reply.text,
+              warning: [plan.warning, reply.warning].filter(Boolean).join(" "),
+              sources: plan.sources,
+            },
+            undefined,
+            reply.plan,
+          );
+        } catch (e) {
+          finish({
+            text: "未生成可用的修改建议。",
+            warning: String(e),
+            incomplete: true,
+          });
+        }
+        return;
+      }
       if (plan && job.work) {
         const result = await runWork(
           book,
@@ -686,6 +871,96 @@ export function useChat({
       return;
     }
     if (current.current || blocked) return;
+    if (a.op === "writingTarget" || a.op === "writingSend") {
+      if (
+        !writing ||
+        failed ||
+        models.demo ||
+        a.chapter !== chapter.id ||
+        (a.op === "writingSend" &&
+          (a.rough !== rough || a.plan !== manuscript?.id))
+      )
+        return report("章节、方案或稿件已切换，请重新核对。");
+      report("");
+      tell("");
+      if (a.op === "writingTarget") {
+        if (typeof a.rough === "boolean") switchMode(a.rough);
+      } else void run("send", a.text);
+      return;
+    }
+    if (
+      a.op === "writingChoice" ||
+      a.op === "writingAll" ||
+      a.op === "writingApply" ||
+      a.op === "writingDiscard" ||
+      a.op === "writingFocus"
+    ) {
+      if (
+        !writing ||
+        failed ||
+        models.demo ||
+        !manuscript ||
+        a.id !== manuscript.id
+      )
+        return report("改稿方案已切换，请重新核对。");
+      report("");
+      tell("");
+      if (a.op === "writingDiscard") {
+        if (write(withWriting())) tell("已放弃改稿方案，原稿未变。");
+        return;
+      }
+      try {
+        const live = writingTarget();
+        const issue = chapter.sealed
+          ? protectedMessage
+          : writingIssue(live, manuscript);
+        if (issue) throw Error(issue);
+        const rows = manuscript.rows.slice();
+        if (a.op === "writingApply") {
+          const selected = acceptedIndexes(rows);
+          const n = selected.length;
+          if (
+            !Array.isArray(a.selected) ||
+            n !== a.selected.length ||
+            selected.some((idx, i) => idx !== a.selected[i])
+          )
+            throw Error("所选建议已改变，请重新核对后写入。");
+          if (!n) throw Error("请先接受要写入的修改。");
+          if (!applyManuscriptEdits(live, rows))
+            throw Error("修改仍在编辑器中，书稿保存失败，请先保存。");
+          if (write(withWriting()))
+            tell(
+              `已将 ${n} 处修改写入「${chapter.title}」${rough ? "粗稿" : "正文"}，可在写作台撤销。`,
+            );
+          return;
+        }
+        if (a.op === "writingFocus") {
+          if (
+            a.index !== null &&
+            (!Number.isInteger(a.index) || !rows[a.index])
+          )
+            return;
+          write(withWriting({ ...manuscript, focus: a.index }));
+          return;
+        }
+        if (a.op === "writingChoice") {
+          if (
+            !Number.isInteger(a.index) ||
+            !rows[a.index] ||
+            !["接受", "拒绝", "待定"].includes(a.choice)
+          )
+            return;
+          rows[a.index] = { ...rows[a.index], choice: a.choice };
+        } else
+          for (let i = 0; i < rows.length; i++)
+            if (rows[i].choice === "待定")
+              rows[i] = { ...rows[i], choice: "接受" };
+        write(withWriting({ ...manuscript, rows }));
+      } catch (err) {
+        report(err instanceof Error ? err.message : String(err));
+      }
+      return;
+    }
     if (a.op === "workDraft") {
       if (pending && pending.id === a.id && validDraft(a.draft, pending)) {
         write(withPending({ ...pending, draft: a.draft }));
@@ -736,9 +1011,14 @@ export function useChat({
     if (a.op === "workOptions") {
       if (
         !thread.reading &&
-        ["普通对话", "作品查询", "作品管理"].includes(a.settings.mode) &&
+        ["普通对话", "作品查询", "作品管理", "对话写作"].includes(
+          a.settings.mode,
+        ) &&
+        !(models.demo && a.settings.mode === "对话写作") &&
         [1, 2, 3].includes(a.settings.rounds)
       ) {
+        report("");
+        tell("");
         chooseWork({ mode: a.settings.mode, rounds: a.settings.rounds });
         setTerms("");
       }
@@ -835,6 +1115,8 @@ export function useChat({
       prompts.update({ action: "select", id: a.id });
       return;
     }
+    if (writing && (a.op === "send" || a.op === "research" || a.op === "retry"))
+      return report("请在对话写作中重新发送改稿要求。");
     if (a.op === "send" || a.op === "research") {
       void run(a.op, a.text);
       return;
@@ -889,9 +1171,16 @@ export function useChat({
         });
       return;
     }
-    if (a.op === "remove" && lib.pending?.some((p) => p.thread === a.id))
+    if (
+      a.op === "remove" &&
+      (lib.pending?.some((p) => p.thread === a.id) ||
+        lib.writing?.some((p) => p.thread === a.id))
+    )
       return report("请先审核或放弃该对话的修改方案。");
-    if (pending && ["edit", "delete", "version", "retry"].includes(a.op))
+    if (
+      (pending || manuscript) &&
+      ["edit", "delete", "version", "retry"].includes(a.op)
+    )
       return report("请先处理本轮修改方案。");
     if (a.op === "remove") {
       const threads = lib.threads.filter((t) => t.id !== a.id);
@@ -1242,6 +1531,10 @@ export function useChat({
   useLayoutEffect(() => api.onTool(receive), []);
   const view: ChatView = {
     demo: !!models.demo,
+    writing: manuscript,
+    writingIssue: problem,
+    writingPreview: fullPreview?.text,
+    writingPreviewError: fullPreview?.error,
     work: thread.reading ? undefined : work,
     pending: pending && {
       rows: pending.rows,
@@ -1260,7 +1553,10 @@ export function useChat({
       id,
       title,
       branchOf,
-      pending: !thread.reading && lib.pending?.some((p) => p.thread === id),
+      pending:
+        !thread.reading &&
+        (lib.pending?.some((p) => p.thread === id) ||
+          lib.writing?.some((p) => p.thread === id)),
     })),
     catalog,
     chapters,
@@ -1328,6 +1624,9 @@ export function useChat({
     stream,
     view.error,
     work,
+    manuscript,
+    problem,
+    fullPreview,
     pending,
     stale,
     book.workLog,

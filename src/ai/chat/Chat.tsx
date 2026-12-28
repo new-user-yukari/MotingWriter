@@ -1,3 +1,4 @@
+import { WritingReview } from "./WritingReview";
 import {
   WorkBar,
   WorkReview,
@@ -393,12 +394,20 @@ function References({
         ) : (
           <div className="talkChecks">
             {chatFixed.map((k) => {
-              const covered = k === "上一章结尾" && t.previous > 0;
+              const covered =
+                (k === "上一章结尾" && t.previous > 0) ||
+                (view.work?.mode === "对话写作" && k === "本章内容");
               return (
                 <label
                   key={k}
                   data-fixed={k}
-                  title={covered ? "已包含在前文章节中" : undefined}
+                  title={
+                    covered
+                      ? k === "本章内容"
+                        ? "对话写作需要读取当前稿件全文"
+                        : "已包含在前文章节中"
+                      : undefined
+                  }
                 >
                   <input
                     type="checkbox"
@@ -473,7 +482,7 @@ function References({
           reader={!!t.reading}
           update={(memory) => dispatch({ op: "options", patch: { memory } })}
         />
-        {view.work && view.work.mode !== "普通对话" ? (
+        {view.work && ["作品查询", "作品管理"].includes(view.work.mode) ? (
           <small>
             当前检索范围　{view.work.scope?.join("、") || "不检索"}
             。未授权的固定资料和指定引用将跳过。
@@ -748,16 +757,17 @@ function Turn({
             >
               <PenLine />
             </button>
-            {(assistant || p.id === view.thread.posts.at(-1)?.id) && (
-              <button
-                title={assistant ? "重新生成" : "重试"}
-                disabled={!!view.busy}
-                onClick={() => dispatch({ op: "retry", id: p.id })}
-              >
-                <RefreshCw />
-                {!assistant && "重试"}
-              </button>
-            )}
+            {view.work?.mode !== "对话写作" &&
+              (assistant || p.id === view.thread.posts.at(-1)?.id) && (
+                <button
+                  title={assistant ? "重新生成" : "重试"}
+                  disabled={!!view.busy}
+                  onClick={() => dispatch({ op: "retry", id: p.id })}
+                >
+                  <RefreshCw />
+                  {!assistant && "重试"}
+                </button>
+              )}
             <button
               title="从此处分支"
               aria-label="从此处分支"
@@ -799,6 +809,7 @@ export function Chat({ view, dispatch, wide = false }: Props) {
     p = view.preview;
   const [panel, show] = useState<
     | "检索范围"
+    | "通读已选"
     | "审核修改方案"
     | "管理记录"
     | "历史对话"
@@ -816,14 +827,17 @@ export function Chat({ view, dispatch, wide = false }: Props) {
       show("");
     }
   }, [wide, panel]);
+  const writing = view.work?.mode === "对话写作";
   const special = !!view.work && view.work.mode !== "普通对话";
   useLayoutEffect(() => {
     if (
+      (panel === "通读已选" &&
+        (!writing || view.writingPreview === undefined)) ||
       (panel === "审核修改方案" && !view.pending) ||
       (panel === "管理记录" && t.reading)
     )
       show("");
-  }, [view.pending, panel, t.reading]);
+  }, [view.pending, panel, t.reading, writing, view.writingPreview]);
   const [text, set] = useState(view.draft);
   const [mention, at] = useState<number | null>(null);
   const input = useRef<HTMLTextAreaElement>(null),
@@ -851,7 +865,16 @@ export function Chat({ view, dispatch, wide = false }: Props) {
     if (text.trim() && !view.busy) {
       at(null);
       follow.current = true;
-      dispatch({ op: "send", text });
+      if (writing) {
+        if (view.writingIssue || p?.blocked || view.blocked) return;
+        dispatch({
+          op: "writingSend",
+          text,
+          chapter: view.chapterId,
+          rough: view.rough,
+          plan: view.writing?.id,
+        });
+      } else dispatch({ op: "send", text });
     }
   }
   useLayoutEffect(() => {
@@ -867,7 +890,7 @@ export function Chat({ view, dispatch, wide = false }: Props) {
   useLayoutEffect(() => {
     const el = log.current;
     if (el && follow.current) el.scrollTop = el.scrollHeight;
-  }, [view.stream, view.busy, t.posts.length, t.id]);
+  }, [view.stream, view.busy, t.posts.length, t.id, writing, view.writing?.id]);
   useLayoutEffect(() => {
     if (!view.point) return;
     const node = Array.from(
@@ -1054,10 +1077,16 @@ export function Chat({ view, dispatch, wide = false }: Props) {
                 <Sparkles />
               </div>
               <strong>
-                {t.reading ? "读到这里，你怎么看？" : "想聊聊哪段故事？"}
+                {writing
+                  ? "这一章，你想改哪里？"
+                  : t.reading
+                    ? "读到这里，你怎么看？"
+                    : "想聊聊哪段故事？"}
               </strong>
               <small>
-                {t.reading ? (
+                {writing ? (
+                  "只修改当前稿件。先看原文和改文，确认后才写入。"
+                ) : t.reading ? (
                   `只读到「${readTitle}」。可用 @ 引用已读正文。`
                 ) : (
                   <>
@@ -1066,17 +1095,23 @@ export function Chat({ view, dispatch, wide = false }: Props) {
                   </>
                 )}
               </small>
-              {(t.reading
+              {(writing
                 ? [
-                    "哪一段最吸引你？",
-                    "你现在最怀疑谁？为什么？",
-                    "停在这里，你想接着读吗？",
+                    "把重复的解释删掉，保留人物动作",
+                    "把对白改得自然一点，别改变原意",
+                    "在结尾补一处环境描写",
                   ]
-                : [
-                    "检查本章和已有设定是否矛盾",
-                    "分析人物的动机和转折",
-                    "梳理伏笔，给出后续剧情建议",
-                  ]
+                : t.reading
+                  ? [
+                      "哪一段最吸引你？",
+                      "你现在最怀疑谁？为什么？",
+                      "停在这里，你想接着读吗？",
+                    ]
+                  : [
+                      "检查本章和已有设定是否矛盾",
+                      "分析人物的动机和转折",
+                      "梳理伏笔，给出后续剧情建议",
+                    ]
               ).map((s) => (
                 <button
                   key={s}
@@ -1093,6 +1128,15 @@ export function Chat({ view, dispatch, wide = false }: Props) {
           {t.posts.map((m) => (
             <Turn key={m.id} p={m} view={view} dispatch={dispatch} />
           ))}
+          {writing && view.writing && (
+            <WritingReview
+              key={view.writing.id}
+              view={view}
+              dispatch={dispatch}
+              preview={() => show("通读已选")}
+              focusInput={() => input.current?.focus()}
+            />
+          )}
           {view.busy && (
             <div className="talkPost assistant">
               <div className="talkAuthor">
@@ -1116,7 +1160,11 @@ export function Chat({ view, dispatch, wide = false }: Props) {
           ) : (
             view.notice && <small>{view.notice}</small>
           )}
-          {p?.warning && <small className="talkWarn">{p.warning}</small>}
+          {(view.writingIssue || p?.warning) && (
+            <small className="talkWarn">
+              {view.writingIssue || p?.warning}
+            </small>
+          )}
           <div className="talkRow talkUsage">
             <button
               className="talkRefsToggle"
@@ -1173,13 +1221,19 @@ export function Chat({ view, dispatch, wide = false }: Props) {
               className="talkInput"
               aria-label="对话消息"
               placeholder={
-                view.work?.mode === "作品管理"
-                  ? view.pending
-                    ? "按编号继续调整，如第 3 条不要，补充第 5 条…"
-                    : "整理刚才确定的设定，列出修改方案…"
-                  : special
-                    ? "查找人物、事件，或分析改设定的影响…"
-                    : "输入问题，@ 引用资料…"
+                writing
+                  ? view.writing
+                    ? view.writing.focus === null
+                      ? "继续调整，例如第 2 处更含蓄些，其余保留…"
+                      : `只调整建议 ${view.writing.focus + 1}，输入新的要求…`
+                    : `描述要如何修改本章${view.rough ? "粗稿" : "正文"}，审核后写入…`
+                  : view.work?.mode === "作品管理"
+                    ? view.pending
+                      ? "按编号继续调整，如第 3 条不要，补充第 5 条…"
+                      : "整理刚才确定的设定，列出修改方案…"
+                    : special
+                      ? "查找人物、事件，或分析改设定的影响…"
+                      : "输入问题，@ 引用资料…"
               }
               disabled={disabled}
               value={text}
@@ -1267,17 +1321,26 @@ export function Chat({ view, dispatch, wide = false }: Props) {
                 <button
                   className="talkGreen talkSend"
                   title="Enter 发送，Shift + Enter 换行"
-                  disabled={!text.trim() || !!p?.blocked || view.blocked}
+                  disabled={
+                    !text.trim() ||
+                    !!p?.blocked ||
+                    view.blocked ||
+                    !!view.writingIssue
+                  }
                   onClick={send}
                 >
                   <ArrowUp />
-                  {special
-                    ? view.work?.mode === "作品管理"
-                      ? view.pending
-                        ? "调整方案"
-                        : "生成方案"
-                      : "查询"
-                    : "发送"}
+                  {writing
+                    ? view.writing
+                      ? "调整建议"
+                      : "生成建议"
+                    : special
+                      ? view.work?.mode === "作品管理"
+                        ? view.pending
+                          ? "调整方案"
+                          : "生成方案"
+                        : "查询"
+                      : "发送"}
                 </button>
               )}
             </div>
@@ -1296,7 +1359,11 @@ export function Chat({ view, dispatch, wide = false }: Props) {
       {wide && panel !== "参考资料" && refs}
       {panel && (
         <Modal title={panel} close={close}>
-          {panel === "检索范围" ? (
+          {panel === "通读已选" ? (
+            <div className="writingDocument">
+              {view.writingPreview || "（空章）"}
+            </div>
+          ) : panel === "检索范围" ? (
             <ScopePicker view={view} dispatch={dispatch} close={close} />
           ) : panel === "审核修改方案" ? (
             view.pending && (
@@ -1331,9 +1398,11 @@ export function Chat({ view, dispatch, wide = false }: Props) {
           ) : (
             <>
               <small>
-                {special
-                  ? "以下是首次请求。后续仅在所选检索范围内追加匹配摘录，每次受上下文预算限制。"
-                  : "按当前问题和资料设置组装，发送前会重新读取书稿。仅包含下面列出的对话和资料。"}
+                {writing
+                  ? "本轮包含当前稿件的完整段落、待审建议以及下列对话和资料。确认后只写入已接受的建议。"
+                  : special
+                    ? "以下是首次请求。后续仅在所选检索范围内追加匹配摘录，每次受上下文预算限制。"
+                    : "按当前问题和资料设置组装，发送前会重新读取书稿。仅包含下面列出的对话和资料。"}
               </small>
               <small className="samplePreview">
                 生成参数　{parameterText(view.effectiveSampling)}

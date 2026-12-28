@@ -10,7 +10,7 @@
 <p align="center">⚠️ 本项目完全靠 <strong>xQc 级 Vibe Coding</strong> 写成——你已经被警告过了。</p>
 
 <p align="center">
-  <code>Windows</code> <code>v0.24.4</code> <code>书稿本地保存</code> <code>自选 AI 模型</code>
+  <code>Windows</code> <code>v0.25.0</code> <code>书稿本地保存</code> <code>自选 AI 模型</code>
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 
 **想写小说，却不知道第一句写什么？** 和 AI [自由对话](docs/workflow.md#只有一个念头)。“我想写一艘不该开走的船。一次问我一个问题，帮我想好开场。”
 
-**脑子里有画面，落到纸上总差点意思？** 选中“林初有点怕”，用 [AI 局部改写](docs/workflow.md#有画面却写不准)换成一个她瞒着船夫的小动作。
+**脑子里有画面，落到纸上总差点意思？** 用[对话写作](docs/workflow.md#在对话里改一场戏)把“林初有点怕”改成一个小动作。哪句不对就接着聊，选好后直接写入正文或粗稿。
 
 **粗稿只写了个大概？** 留下情节和关键对白，用[粗稿生成](docs/workflow.md#也可以从粗稿开始)让 AI 补上风声、停顿和人物反应。先看草稿，满意再写进正文。
 

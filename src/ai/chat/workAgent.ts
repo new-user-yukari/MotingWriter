@@ -11,7 +11,7 @@ import type { Message, RequestPlan, Thread } from "./chatModel";
 import { lookup, type Resource } from "./lookup";
 import { propose, workStamp, type WorkPlan, workKinds } from "./workData";
 import type { ReplyResult, Usage } from "../models/usage";
-export type WorkMode = "普通对话" | "作品查询" | "作品管理";
+export type WorkMode = "普通对话" | "作品查询" | "作品管理" | "对话写作";
 export type WorkOptions = {
   mode: WorkMode;
   rounds: number;
@@ -37,7 +37,7 @@ export function workPrompt(
 ) {
   if (
     thread.reading ||
-    settings.mode === "普通对话" ||
+    (settings.mode !== "作品查询" && settings.mode !== "作品管理") ||
     ![1, 2, 3].includes(settings.rounds)
   )
     throw Error("仅作者对话可以检索作品。");
@@ -155,7 +155,7 @@ export async function runWork(
 ) {
   if (
     thread.reading ||
-    settings.mode === "普通对话" ||
+    (settings.mode !== "作品查询" && settings.mode !== "作品管理") ||
     ![1, 2, 3].includes(settings.rounds) ||
     (prior && prior.thread !== thread.id) ||
     base.blocked

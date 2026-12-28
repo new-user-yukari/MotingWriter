@@ -1,4 +1,9 @@
 import {
+  validWritingPlans,
+  type WritingPlan,
+  type WritingAction,
+} from "./writing";
+import {
   validWorkState,
   validTrace,
   type WorkTrace,
@@ -13,7 +18,11 @@ import {
   type ReaderComment,
   type ReviewRequest,
 } from "../../edition/reading";
-import { memoryParts, validOptions, type MemoryOptions } from "../../story/memory";
+import {
+  memoryParts,
+  validOptions,
+  type MemoryOptions,
+} from "../../story/memory";
 import { validUsage, type Usage } from "../models/usage";
 import { validSampling, type Sampling } from "../models/sampling";
 import { summaryHint, type SummarySpec } from "../../story/studio";
@@ -64,6 +73,7 @@ export type Thread = Options & {
   summary?: { text: string; through: number };
 };
 export type Library = {
+  writing?: WritingPlan[];
   pending?: import("./workAgent").PendingWork[];
   workScope?: WorkScope[];
   version: 1;
@@ -72,6 +82,7 @@ export type Library = {
   comments?: ReaderComment[];
 };
 export type Action =
+  | WritingAction
   | { op: "workEdit"; source: ChatSource; text: string }
   | { op: "workDraft"; id: string; draft: import("./workAgent").WorkDraft }
   | { op: "workScope"; scope: WorkScope[] }
@@ -115,6 +126,10 @@ export type Action =
     };
 export type ChatEvent = { type: "chat"; thread: string; action: Action };
 export type ChatView = {
+  writing?: WritingPlan;
+  writingIssue?: string;
+  writingPreview?: string;
+  writingPreviewError?: string;
   demo?: boolean;
   work?: import("./workAgent").WorkOptions;
   pending?: { stale: number[]; calls: number } & Pick<
@@ -290,7 +305,8 @@ export function loadLibrary(raw: unknown): Library | null {
             return null;
       }
     }
-    if (!ids.has(lib.active) || !validWorkState(lib)) return null;
+    if (!ids.has(lib.active) || !validWorkState(lib) || !validWritingPlans(lib))
+      return null;
     // Older threads stored separate body and rough checkboxes. Merge their
     // selections without changing the source snapshots on earlier replies.
     return {

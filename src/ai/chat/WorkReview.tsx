@@ -16,7 +16,8 @@ export function WorkBar({
 }: Props & { history: () => void; review: () => void; scope: () => void }) {
   const options = view.work;
   if (!options) return null;
-  const special = options.mode !== "普通对话";
+  const writing = options.mode === "对话写作";
+  const special = options.mode === "作品管理" || options.mode === "作品查询";
   return (
     <>
       <div className="workBar">
@@ -34,7 +35,57 @@ export function WorkBar({
           <option>普通对话</option>
           <option>作品查询</option>
           <option>作品管理</option>
+          {!view.demo && <option>对话写作</option>}
         </select>
+        {writing && (
+          <>
+            <select
+              aria-label="改稿对象"
+              value={view.rough ? "粗稿" : "正文"}
+              disabled={!!view.busy}
+              onChange={(e) =>
+                dispatch({
+                  op: "writingTarget",
+                  chapter: view.chapterId,
+                  rough: e.target.value === "粗稿",
+                })
+              }
+            >
+              <option>正文</option>
+              <option>粗稿</option>
+            </select>
+            <small className="writingChapter" title={view.chapter}>
+              {view.chapter}
+            </small>
+            {view.writing && view.writing.focus !== null && (
+              <button
+                disabled={!!view.busy}
+                onClick={() =>
+                  dispatch({
+                    op: "writingFocus",
+                    id: view.writing!.id,
+                    index: null,
+                  })
+                }
+              >
+                只改第 {view.writing.focus + 1} 处 ×
+              </button>
+            )}
+          </>
+        )}
+        {!writing && view.writing && (
+          <button
+            disabled={!!view.busy}
+            onClick={() =>
+              dispatch({
+                op: "workOptions",
+                settings: { ...options, mode: "对话写作" },
+              })
+            }
+          >
+            待审改稿 {view.writing.rows.length}
+          </button>
+        )}
         {special && (
           <select
             aria-label="检索轮数"
@@ -60,21 +111,22 @@ export function WorkBar({
             {scopeNames.length}
           </button>
         )}
-        {view.pending ? (
-          <button
-            className="talkGreen workReview"
-            disabled={!!view.busy}
-            onClick={review}
-          >
-            审核 {view.pending.rows.length} 项
-          </button>
-        ) : (
-          (options.mode === "作品管理" || !!view.workLog?.length) && (
-            <button className="workHistory" onClick={history}>
-              管理记录
+        {!writing &&
+          (view.pending ? (
+            <button
+              className="talkGreen workReview"
+              disabled={!!view.busy}
+              onClick={review}
+            >
+              审核 {view.pending.rows.length} 项
             </button>
-          )
-        )}
+          ) : (
+            (options.mode === "作品管理" || !!view.workLog?.length) && (
+              <button className="workHistory" onClick={history}>
+                管理记录
+              </button>
+            )
+          ))}
       </div>
       {special && (
         <small className="workTip">

@@ -42,7 +42,11 @@ import { validSource, type CompareSource } from "./compare";
 import { Columns2 } from "lucide-react";
 import { EditDialog, type EditSession } from "../ai/creation/EditDialog";
 import { editTarget, editTransaction } from "../ai/creation/coedit";
-import { builtins, checkCommands, type QuickEdit } from "../ai/creation/quickEdits";
+import {
+  builtins,
+  checkCommands,
+  type QuickEdit,
+} from "../ai/creation/quickEdits";
 import { useEffectEvent } from "react";
 import { FilePenLine } from "lucide-react";
 import { useCast } from "../story/useCast";
@@ -254,6 +258,25 @@ function Writer({
   const [quickMenu, menuCommands] = useState(false);
   const [rewrite, revise] = useState<RewriteTarget>();
   const [editing, startEdit] = useState<EditSession>();
+  function applyManuscriptEdits(
+    target: Parameters<typeof editTransaction>[0],
+    rows: Parameters<typeof editTransaction>[1],
+  ) {
+    if (
+      target.ed !== editor.current ||
+      target.chapter !== book.chapters[book.index].id ||
+      target.rough !== rough ||
+      target.title !== chapter.title
+    )
+      throw Error("目标章节或稿件已变化。");
+    guardChapter(book.chapters[book.index]);
+    const tr = editTransaction(target, rows);
+    if (!revisions.checkpoint("ai")) throw Error("备份失败，未写入修改。");
+    target.ed.view.dispatch(tr.setMeta("aiAccepted", true));
+    const saved = save();
+    if (!saved) alert("书稿保存失败，修改仍在编辑器中，请及时导出备份。");
+    return saved;
+  }
   function launchEdit(command: QuickEdit = builtins[0], useSelection = true) {
     const current = editor.current;
     if (book.chapters[book.index].sealed) {
@@ -1501,21 +1524,8 @@ function Writer({
             redraw();
           }}
           write={(target, rows) => {
-            if (
-              target.ed !== editor.current ||
-              target.chapter !== book.chapters[book.index].id ||
-              target.rough !== rough ||
-              target.title !== chapter.title
-            )
-              throw Error("目标章节或稿件已变化。");
-            guardChapter(book.chapters[book.index]);
-            const tr = editTransaction(target, rows);
-            if (!revisions.checkpoint("ai"))
-              throw Error("备份失败，未写入修改。");
-            target.ed.view.dispatch(tr.setMeta("aiAccepted", true));
+            applyManuscriptEdits(target, rows);
             startEdit(undefined);
-            if (!save())
-              alert("书稿保存失败，修改仍在编辑器中，请及时导出备份。");
             target.ed.commands.focus();
           }}
         />
@@ -2505,6 +2515,7 @@ function Writer({
         {editors.current && (
           <Assistant
             draftHost={draftHost}
+            applyManuscriptEdits={applyManuscriptEdits}
             onEditRequest={(prompt) =>
               launchEdit({ ...builtins[0], prompt }, false)
             }

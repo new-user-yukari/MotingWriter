@@ -1,0 +1,57 @@
+.talk .writingReview {
+  margin: 8px 0 14px;
+  padding: 12px;
+  background: var(--lw-field);
+  border: 1px solid var(--lw-border);
+  border-radius: 12px;
+}
+.talk .writingLine {
+  display: flex;
+  align-items: center;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+  font-size: var(--lw-size-13);
+}
+.talk .writingLine strong {
+  color: var(--lw-primary);
+}
+.talk .writingLine button {
+  font-size: var(--lw-size-12);
+  padding: 4px 8px;
+}
+.talk .writingChange {
+  margin-top: 8px;
+  padding: 9px 0 2px;
+  border-top: 1px solid var(--lw-line);
+}
+.talk .writingChange .workPatch {
+  margin: 5px 0;
+}
+.talk .writingChange[data-choice="拒绝"] .workPatch {
+  opacity: 0.6;
+}
+.talk .writingLine button[aria-pressed="true"] {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  font-weight: 600;
+}
+.talk .writingLine .writingFocus,
+.talk .writingLine .writingApply {
+  margin-left: auto;
+}
+.talk .writingActions {
+  border-top: 1px solid var(--lw-line);
+  padding-top: 9px;
+  margin-top: 9px;
+}
+.talk .writingDocument {
+  white-space: pre-wrap;
+  line-height: 1.95;
+}
+.talk .workBar .writingChapter {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
