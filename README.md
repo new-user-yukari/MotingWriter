@@ -14,12 +14,16 @@
 </p>
 
 <p align="center">
-  <strong>简体中文</strong> · <a href="README.en.md" lang="en">English</a>　|　<a href="docs/guide.md">手册</a> · <a href="docs/workflow.md#1-把疑问带进对话">示例</a> · <a href="docs/build.md#从源码运行">源码运行</a>
+  <strong>简体中文</strong> · <a href="README.en.md" lang="en">English</a>　|　<a href="docs/guide.md">手册</a> · <a href="docs/workflow.md">示例</a> · <a href="docs/build.md#从源码运行">源码运行</a>
 </p>
 
-## 同一份细纲，两种写法
+## 自由写作，从哪儿开始？
 
-渡船还拴在岸边，岸灯却在往后退。你想让读者先注意到风，还是那截湿漉漉的缆绳？
+**想写小说，却不知道第一句写什么？** 和 AI [自由对话](docs/workflow.md#只有一个念头)。“我想写一艘不该开走的船。一次问我一个问题，帮我想好开场。”
+
+**脑子里有画面，落到纸上总差点意思？** 选中“林初有点怕”，用 [AI 局部改写](docs/workflow.md#有画面却写不准)换成一个她瞒着船夫的小动作。
+
+**粗稿只写了个大概？** 留下情节和关键对白，用[粗稿生成](docs/workflow.md#也可以从粗稿开始)让 AI 补上风声、停顿和人物反应。先看草稿，满意再写进正文。
 
 <p align="center">
   <a href="docs/tutorial-compare.png">
@@ -30,9 +34,9 @@
   </a>
 </p>
 
-<p align="center"><em>《雾港纪事》第二章 · 教学预写样稿</em></p>
+<p align="center"><em>同一份细纲，两种写法 · 《雾港纪事》第二章教学样稿</em></p>
 
-把对话里敲定的情节写进细纲，或写几句关键对白当粗稿。AI 可以参考前文和你的文风样本起草章节。并排对照不同版本，挑一版接着改，确认后再写入正文。
+也可以把聊定的情节追加到细纲，让 AI 参考前文和你的文风样本起稿。并排读两版，挑一版接着改。
 
 ## “送玉佩的老船夫，后来又出现过吗？”
 
@@ -63,5 +67,7 @@
 ## 导出与备份
 
 书稿保存在本机，离线也能写作、检索、修订和导出。导入 TXT 可自动分章，导出支持 TXT、Markdown、HTML、DOCX 和 EPUB。用 `.mtw` 带走一部完整作品，用 `.mtbak` 备份整座书架或分项恢复。
+
+[写作](docs/workflow.md#写作) · [AI 助手](docs/workflow.md#ai-助手) · [墨水与成就](docs/workflow.md#墨水与成就) · [投资](docs/workflow.md#投资) · [比特币](docs/workflow.md#比特币) · [连载与出版](docs/workflow.md#连载与出版)
 
 [版本记录](docs/changelog.md) · [构建与测试](docs/build.md) · [休息一下，去墨汀湖钓鱼](docs/workflow.md#去墨汀湖钓一竿)

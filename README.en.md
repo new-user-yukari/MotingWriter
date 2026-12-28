@@ -14,12 +14,16 @@
 </p>
 
 <p align="center">
-  <a href="README.md" lang="zh-Hans">简体中文</a> · <strong>English</strong>　|　<a href="docs/guide.md">Guide</a> · <a href="docs/workflow.md#1-把疑问带进对话">Example</a> · <a href="docs/build.md#run-from-source">Build</a>
+  <a href="README.md" lang="zh-Hans">简体中文</a> · <strong>English</strong>　|　<a href="docs/guide.md">Guide</a> · <a href="docs/workflow.md">Examples</a> · <a href="docs/build.md#run-from-source">Build</a>
 </p>
 
-## One outline, two openings
+## Start with whatever you have
 
-The ferry is still tied to the dock, yet the lights on shore are slipping away. Should readers notice the wind first, or the wet rope?
+**Stuck on the first line?** [Talk it through with AI](docs/workflow.md#只有一个念头). Start with “I want to write about a ferry that was never supposed to leave.” Ask for one question at a time until you can picture the opening.
+
+**Know the scene but need the right words?** Select “Lin Chu was scared” and ask AI to [rewrite just that line](docs/workflow.md#有画面却写不准). Try asking for a small gesture she can hide from the boatman.
+
+**Is your rough draft a little thin?** Sketch the action and key dialogue, then let AI [flesh out the scene](docs/workflow.md#也可以从粗稿开始) with the sound of the wind, a pause, or a reaction. Review the draft before it goes into your manuscript.
 
 <p align="center">
   <a href="docs/tutorial-compare.png">
@@ -30,9 +34,9 @@ The ferry is still tied to the dock, yet the lights on shore are slipping away. 
   </a>
 </p>
 
-<p align="center"><em>Chapter 2 of <strong>Fog Harbor Chronicles</strong> · Prewritten tutorial drafts</em></p>
+<p align="center"><em>One outline, two openings · Prewritten drafts from the <strong>Fog Harbor Chronicles</strong> tutorial</em></p>
 
-Send a plot point from chat to your outline, or sketch a scene in a few lines of dialogue. The AI can draw on earlier chapters and samples of your prose. Compare drafts side by side, edit your favorite, and approve it before it goes into the manuscript.
+You can also send a plot point from chat to your outline. Draft from it with earlier chapters and samples of your prose as references, then compare versions side by side and edit your favorite.
 
 ## “Does the boatman who gave Lin Chu the pendant ever return?”
 
@@ -65,5 +69,7 @@ Ask a reader a follow-up question or save a comment as a manuscript note. In [re
 Manuscripts stay on your computer. Write, search, revise, and export offline. Import TXT with automatic chapter detection, or export TXT, Markdown, HTML, DOCX, and EPUB. A `.mtw` file holds one complete novel. A `.mtbak` backup lets you migrate the library or restore selected items.
 
 MoTing Writer’s interface and user guides are in Simplified Chinese. [Build and test instructions](docs/build.md#run-from-source) are available in English.
+
+[Writing](docs/workflow.md#写作) · [AI assistant](docs/workflow.md#ai-助手) · [Ink and achievements](docs/workflow.md#墨水与成就) · [Investing](docs/workflow.md#投资) · [Bitcoin](docs/workflow.md#比特币) · [Serialization and publishing](docs/workflow.md#连载与出版)
 
 [Changelog](docs/changelog.md) · [Take a break and go fishing at MoTing Lake](docs/workflow.md#去墨汀湖钓一竿)
