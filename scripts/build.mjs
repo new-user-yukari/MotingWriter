@@ -1,5 +1,35 @@
 import { build } from "esbuild";
 import fs from "node:fs";
+import path from "node:path";
+
+const pack = process.argv.includes("--pack");
+const dependencies = new Set();
+
+// Collect only libraries whose code made it into an application bundle.
+async function bundle(options) {
+  const { metafile } = await build({ ...options, metafile: pack });
+  if (!metafile) return;
+  for (const output of Object.values(metafile.outputs)) {
+    for (const [input, { bytesInOutput }] of Object.entries(output.inputs)) {
+      if (!bytesInOutput) continue;
+      const match = input.match(/^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//);
+      if (match) dependencies.add(match[1]);
+    }
+  }
+}
+
+function dependencyNotices(dir) {
+  const pkg = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8"));
+  const files = fs.readdirSync(dir).filter((name) =>
+    /^(LICENSE|LICENCE|NOTICE|COPYING)(\.|$)/i.test(name),
+  );
+  if (!files.length) throw Error(`找不到 ${pkg.name} 的许可文件，请核对依赖。`);
+  return [
+    `${pkg.name} ${pkg.version}`,
+    ...files.map((name) => fs.readFileSync(path.join(dir, name), "utf8").trim()),
+  ].join("\n\n");
+}
+
 for (const name of [
   "main",
   "preload",
@@ -8,14 +38,14 @@ for (const name of [
   "guidePreload",
   "inspectionWorker",
 ])
-  await build({
+  await bundle({
     entryPoints: [`src/desktop/${name}.ts`],
     bundle: true,
     platform: "node",
     external: ["electron"],
     outfile: `build/${name}.cjs`,
   });
-await build({
+await bundle({
   entryPoints: {
     ui: "src/editor/ui.tsx",
     login: "src/library/login.tsx",
@@ -55,7 +85,7 @@ fs.writeFileSync(
     .replace("ui.css", "tool.css")
     .replace("写作台", "写作工具"),
 );
-if (process.argv.includes("--pack")) {
+if (pack) {
   const root = "release/MotingWriter",
     dest = root + "/resources/app";
   const { NtExecutable, NtExecutableResource } = await import("pe-library");
@@ -100,4 +130,15 @@ if (process.argv.includes("--pack")) {
   fs.writeFileSync(root + "/MotingWriter.exe", Buffer.from(exe.generate()));
   fs.cpSync("build", dest + "/build", { recursive: true });
   fs.copyFileSync("package.json", dest + "/package.json");
+  // Electron owns the existing LICENSE in its distribution directory.
+  fs.copyFileSync("LICENSE", root + "/LICENSE-MoTing.txt");
+  const notices = [
+    `Third-party software included in MoTing Writer ${app.version}`,
+    "For Electron and Chromium, see LICENSE and LICENSES.chromium.html in the application directory.",
+    ...[...dependencies].sort().map(dependencyNotices),
+  ];
+  fs.writeFileSync(
+    root + "/THIRD-PARTY-NOTICES.txt",
+    notices.join("\n\n" + "-".repeat(72) + "\n\n") + "\n",
+  );
 }

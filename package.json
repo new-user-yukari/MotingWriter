@@ -14,8 +14,8 @@
     "pack": "node scripts/build.mjs --pack"
   },
   "keywords": [],
-  "author": "",
-  "license": "UNLICENSED",
+  "author": "new-user-yukari",
+  "license": "GPL-3.0-only",
   "type": "commonjs",
   "productName": "MotingWriter",
   "devDependencies": {

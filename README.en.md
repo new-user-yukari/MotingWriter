@@ -73,3 +73,9 @@ MoTing Writer’s interface and user guides are in Simplified Chinese. [Build an
 [Writing](docs/workflow.md#写作) · [AI assistant](docs/workflow.md#ai-助手) · [Ink and achievements](docs/workflow.md#墨水与成就) · [Investing](docs/workflow.md#投资) · [Bitcoin](docs/workflow.md#比特币) · [Serialization and publishing](docs/workflow.md#连载与出版)
 
 [Changelog](docs/changelog.md) · [Take a break and go fishing at MoTing Lake](docs/workflow.md#去墨汀湖钓一竿)
+
+## License
+
+Copyright © 2026 new-user-yukari
+
+MoTing Writer is licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). Third-party components retain their respective licenses.

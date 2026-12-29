@@ -71,3 +71,9 @@
 [写作](docs/workflow.md#写作) · [AI 助手](docs/workflow.md#ai-助手) · [墨水与成就](docs/workflow.md#墨水与成就) · [投资](docs/workflow.md#投资) · [比特币](docs/workflow.md#比特币) · [连载与出版](docs/workflow.md#连载与出版)
 
 [版本记录](docs/changelog.md) · [构建与测试](docs/build.md) · [休息一下，去墨汀湖钓鱼](docs/workflow.md#去墨汀湖钓一竿)
+
+## 许可证
+
+Copyright © 2026 new-user-yukari
+
+墨汀采用 [GNU 通用公共许可证第 3 版](LICENSE)（`GPL-3.0-only`）。第三方组件保留各自的许可证。

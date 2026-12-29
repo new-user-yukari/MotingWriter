@@ -31,7 +31,7 @@ npm start
 | `npm test` | 依次运行类型检查和构建 |
 | `npm run pack` | 生成 `release/MotingWriter/`，分发时请保留整个目录 |
 
-当前 `package.json` 将许可证标为 `UNLICENSED`。
+墨汀采用 [GPL-3.0-only](../LICENSE)。打包时，构建脚本将项目许可文本复制为 `LICENSE-MoTing.txt`，保留 Electron 的 `LICENSE` 和 Chromium 的 `LICENSES.chromium.html`，并将打包依赖的许可汇总到 `THIRD-PARTY-NOTICES.txt`。分发 Windows 包时，请在同一下载位置提供对应版本的源码和构建说明。
 
 ## Run from source
 
@@ -62,4 +62,4 @@ MoTing uses Electron, React, TypeScript, Tiptap, and esbuild. `scripts/build.mjs
 | `npm test` | Run the type check and build |
 | `npm run pack` | Create the Windows portable app in `release/MotingWriter/`. Distribute the whole folder |
 
-The license field in `package.json` is currently set to `UNLICENSED`.
+MoTing Writer uses [GPL-3.0-only](../LICENSE). The Windows build includes `LICENSE-MoTing.txt` for the app, `LICENSE` for Electron, `LICENSES.chromium.html` for Chromium, and `THIRD-PARTY-NOTICES.txt` for bundled dependencies. When distributing the Windows build, provide its corresponding source and build instructions alongside the download.

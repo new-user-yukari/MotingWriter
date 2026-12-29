@@ -593,6 +593,11 @@ export function BookSettings({
                   墨汀 · MoTing Writer　v{info?.version}
                 </strong>
                 <p>本地小说编辑器 · 书稿与账号保存在这台电脑上。</p>
+                <p>Copyright © 2026 new-user-yukari · GPL-3.0-only</p>
+                <p>
+                  本软件不提供担保。可依 GNU GPL 第 3 版的条款修改和再分发。
+                  许可全文见程序目录的 LICENSE-MoTing.txt 或源码中的 LICENSE。
+                </p>
               </div>
               <b>近期更新</b>
               <div>
