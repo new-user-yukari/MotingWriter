@@ -10,7 +10,7 @@
 <p align="center">⚠️ 本项目完全靠 <strong>xQc 级 Vibe Coding</strong> 写成——你已经被警告过了。</p>
 
 <p align="center">
-  <code>Windows</code> <code>v0.25.1</code> <code>书稿本地保存</code> <code>自选 AI 模型</code>
+  <code>Windows</code> <code>v0.25.2</code> <code>书稿本地保存</code> <code>自选 AI 模型</code>
 </p>
 
 <p align="center">
@@ -56,7 +56,7 @@
   <a href="docs/screenshots/ai/reader-comments.png"><img src="docs/readme/readers.png" alt="模拟段评示例，两位读者分别质疑墨迹和落款日期"></a>
 </p>
 
-选中一条段评继续追问，或转成正文批注。用[协同改稿](docs/guide.md#协同改稿)对照原句和改文，逐处接受、拒绝或手改。
+选中一条段评继续追问，或转成正文批注。用[协同改稿](docs/guide.md#协同改稿)逐句推敲。想统一前几章的人物称呼，可以[跨章改稿](docs/workflow.md#跨章统一人物称呼)，按章审核、一次写入。
 
 ## 写作台与模型
 

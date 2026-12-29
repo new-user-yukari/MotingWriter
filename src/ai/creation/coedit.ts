@@ -1,4 +1,5 @@
 import { Fragment, Slice, type Node } from "@tiptap/pm/model";
+import type { EditorState } from "@tiptap/pm/state";
 import { closeHistory } from "@tiptap/pm/history";
 import type { Editor } from "@tiptap/core";
 import { detached } from "./aiEdits";
@@ -34,8 +35,21 @@ export function editTarget(
   notes: RangeNote[],
   selection: boolean,
 ): EditTarget {
-  const doc = ed.state.doc,
-    range = ed.state.selection;
+  return {
+    ed,
+    ...editSnapshot(ed.state, chapter, title, rough, notes, selection),
+  };
+}
+export type EditSnapshot = Omit<EditTarget, "ed">;
+export function editSnapshot(
+  state: EditorState,
+  chapter: string,
+  title: string,
+  rough: boolean,
+  notes: RangeNote[],
+  selection = false,
+): EditSnapshot {
+  const { doc, selection: range } = state;
   const from = selection ? range.from : 0,
     to = selection ? range.to : doc.content.size;
   const lines: Passage[] = [];
@@ -48,7 +62,6 @@ export function editTarget(
     }
   });
   return {
-    ed,
     doc,
     chapter,
     title,
@@ -224,6 +237,15 @@ export function editTransaction(t: EditTarget, suggestions: Suggestion[]) {
   const { ed, doc } = t;
   if (ed.isDestroyed || !ed.state.doc.eq(doc))
     throw Error("原稿或批注已变化，请重新改稿。");
+  return snapshotTransaction(ed.state, t, suggestions);
+}
+export function snapshotTransaction(
+  state: EditorState,
+  t: EditSnapshot,
+  suggestions: Suggestion[],
+) {
+  const { doc } = t;
+  if (!state.doc.eq(doc)) throw Error("原稿或批注已变化，请重新改稿。");
   const rows = suggestions
     .filter((s) => s.choice === "接受" && s.after !== s.before)
     .sort((a, b) => b.from - a.from);
@@ -242,7 +264,7 @@ export function editTransaction(t: EditTarget, suggestions: Suggestion[]) {
       throw Error("修改位置失效或相互重叠，请重新核对。");
     return spans(s).reverse();
   });
-  const { tr, schema } = ed.state;
+  const { tr, schema } = state;
   const pending = detached(doc).slice();
   for (const n of t.notes) {
     if (!parts.some((p) => p.from < n.to && p.to > n.from)) continue;

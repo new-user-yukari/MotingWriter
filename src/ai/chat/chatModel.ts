@@ -1,4 +1,9 @@
 import {
+  validBatchPlan,
+  type BatchAction,
+  type BatchLog,
+} from "./batchWriting";
+import {
   validCompositions,
   type Composition,
   type ComposeAction,
@@ -89,6 +94,7 @@ export type Library = {
   comments?: ReaderComment[];
 };
 export type Action =
+  | BatchAction
   | ComposeAction
   | WritingAction
   | { op: "workEdit"; source: ChatSource; text: string }
@@ -136,6 +142,9 @@ export type ChatEvent = { type: "chat"; thread: string; action: Action };
 export type ChatView = {
   composition?: Composition;
   writingTask?: WritingTask;
+  batchIds?: string[];
+  batchContext?: { left: string; right: string }[];
+  batchLog?: BatchLog;
   blank?: boolean;
   writing?: WritingPlan;
   writingIssue?: string;
@@ -151,7 +160,13 @@ export type ChatView = {
   thread: Thread;
   others: { id: string; title: string; branchOf?: string; pending?: boolean }[];
   catalog: ChatSource[];
-  chapters: { id: string; title: string; size: number }[];
+  chapters: {
+    id: string;
+    title: string;
+    size: number;
+    roughSize?: number;
+    sealed?: boolean;
+  }[];
   comments: ReaderComment[];
   reviewing: boolean;
   readingInvalid: boolean;
@@ -320,6 +335,7 @@ export function loadLibrary(raw: unknown): Library | null {
       !ids.has(lib.active) ||
       !validWorkState(lib) ||
       !validWritingPlans(lib) ||
+      lib.writing?.some((plan) => !validBatchPlan(plan)) ||
       !validCompositions(lib)
     )
       return null;

@@ -78,6 +78,7 @@ export type Book = {
   // Only present on a batch deletion checkpoint.
   removedIds?: string[];
   workOrigin?: string;
+  batchEdit?: import("../ai/chat/batchWriting").BatchLog;
   workLog?: import("../ai/chat/workData").WorkLog[];
   quickEdits?: import("../ai/creation/quickEdits").QuickEdit[];
   cast?: import("../story/cast").Cast;

@@ -18,6 +18,7 @@ import { validDrafts } from "../ai/creation/drafts";
 import { personaState } from "../ai/prompts/personaStore";
 import { promptState } from "../ai/prompts/promptStore";
 import { checkCommands } from "../ai/creation/quickEdits";
+import { validBatchLog } from "../ai/chat/batchWriting";
 import { validWorkLog } from "../ai/chat/workData";
 import { validCast } from "../story/cast";
 import { validPlot } from "../story/plot";
@@ -183,6 +184,7 @@ export function validateItem({ name, bytes }: Item, format: PackageFormat) {
         !validRevisionDesk(raw.revisionDesk) ||
         !validWriting(raw.writing) ||
         !validWorkLog(raw.workLog) ||
+        !validBatchLog(raw.batchEdit) ||
         !validCast(raw.cast) ||
         !validPlot(raw.plot) ||
         !validStudio(raw.studio) ||

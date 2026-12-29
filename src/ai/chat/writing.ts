@@ -1,6 +1,7 @@
 import {
   parseSuggestions,
   type EditTarget,
+  type EditSnapshot,
   type Suggestion,
 } from "../creation/coedit";
 import { fingerprint } from "../../story/memory";
@@ -15,7 +16,8 @@ export type WritingPlan = {
   title: string;
   rough: boolean;
   stamp: string;
-  rows: Suggestion[];
+  batch?: import("./batchWriting").BatchChapter[];
+  rows: (Suggestion & { chapterId?: string })[];
   focus: number | null;
 };
 export type WritingAction =
@@ -27,6 +29,7 @@ export type WritingAction =
       text: string;
       task: import("./composition").WritingTask;
       plan?: string;
+      chapterIds?: string[];
     }
   | {
       op: "writingChoice";
@@ -96,7 +99,7 @@ export function documentStamp(doc: EditTarget["doc"]) {
   }
   return stamp;
 }
-export function writingIssue(target: EditTarget, plan?: WritingPlan) {
+export function writingIssue(target: EditSnapshot, plan?: WritingPlan) {
   if (plan) {
     if (target.chapter !== plan.chapter || target.rough !== plan.rough)
       return `请回到「${plan.title}」${plan.rough ? "粗稿" : "正文"}继续审核，或放弃原方案。`;
@@ -168,8 +171,9 @@ export function writingPreview(
 export function writingReply(
   raw: string,
   thread: string,
-  target: EditTarget,
+  target: EditSnapshot,
   prior?: WritingPlan,
+  batch?: import("./batchWriting").BatchSource[],
 ) {
   const issue = writingIssue(target, prior);
   if (issue || (prior && prior.thread !== thread))
@@ -200,6 +204,14 @@ export function writingReply(
       warnings.push("已跳过格式不正确的建议。");
       continue;
     }
+    if (
+      batch &&
+      item.id === undefined &&
+      !batch.some((b) => b.meta.number === item.chapter)
+    ) {
+      warnings.push("已跳过缺少章节序号或超出所选范围的建议。");
+      continue;
+    }
     if (item.id === undefined) {
       if (prior && prior.focus !== null)
         warnings.push("已跳过指定建议之外的改动。");
@@ -212,6 +224,11 @@ export function writingReply(
       !old ||
       touched.has(i) ||
       (prior?.focus === null ? old.choice !== "待定" : prior?.focus !== i) ||
+      (batch &&
+        item.chapter !== undefined &&
+        !batch.some(
+          (b) => b.meta.id === old.chapterId && b.meta.number === item.chapter,
+        )) ||
       (item.before !== undefined && item.before !== old.before) ||
       (item.paragraph !== undefined && item.paragraph !== old.number) ||
       !validText(item.after)
@@ -230,18 +247,35 @@ export function writingReply(
     };
     count++;
   }
-  const parsed = parseSuggestions(JSON.stringify(additions), target.lines);
-  warnings.push(...parsed.warnings);
-  for (const row of parsed.edits) {
-    if (
-      rows.length >= maxRows ||
-      rows.some((r) => r.from < row.to && r.to > row.from)
-    ) {
-      warnings.push(`第 ${row.number} 段与已有建议重叠或超出方案上限。`);
-      continue;
+  for (const source of batch ?? [undefined]) {
+    const items = source
+      ? additions.filter((item) => item.chapter === source.meta.number)
+      : additions;
+    const parsed = parseSuggestions(
+      JSON.stringify(items),
+      (source?.target ?? target).lines,
+    );
+    warnings.push(
+      ...parsed.warnings.map((w) =>
+        source ? `「${source.meta.title}」${w}` : w,
+      ),
+    );
+    for (const row of parsed.edits) {
+      if (
+        rows.length >= maxRows ||
+        rows.some(
+          (r) =>
+            r.chapterId === source?.meta.id &&
+            r.from < row.to &&
+            r.to > row.from,
+        )
+      ) {
+        warnings.push(`第 ${row.number} 段与已有建议重叠或超出方案上限。`);
+        continue;
+      }
+      rows.push(source ? { ...row, chapterId: source.meta.id } : row);
+      count++;
     }
-    rows.push(row);
-    count++;
   }
   const plan: WritingPlan | undefined = count
     ? {
@@ -252,6 +286,7 @@ export function writingReply(
         rough: target.rough,
         stamp: documentStamp(target.doc),
         rows,
+        ...(batch && { batch: batch.map((s) => s.meta) }),
         focus: null,
       }
     : undefined;

@@ -5,7 +5,7 @@ import type { EditTarget } from "../creation/coedit";
 import { documentStamp } from "./writing";
 
 export type ComposeTask = "起稿" | "续写" | "新章";
-export type WritingTask = "改稿" | ComposeTask;
+export type WritingTask = "改稿" | "跨章改稿" | ComposeTask;
 export type ComposeAnchor = {
   task: ComposeTask;
   chapter: string;

@@ -471,7 +471,25 @@ export function useRevisions(
       clearInterval(timer);
     };
   }, []);
-  function organize({ next, deleted }: import("../editor/chapterOps").ChapterPlan) {
+  function commitBatch(next: Book, undo: boolean) {
+    protectExisting(book, next);
+    if (!checkpoint(undo ? "restore" : "ai"))
+      throw Error("备份失败，未修改任何章节。");
+    if (!undo) {
+      const backup = api.versions(book.id)?.[0];
+      if (!backup || backup.reason !== "ai" || !next.batchEdit)
+        throw Error("无法核对改稿前的备份，已取消写入。");
+      next.batchEdit.backup = backup.key;
+    }
+    if (!api.save(book.id, JSON.stringify(next)))
+      throw Error("保存失败，原稿保持不变。");
+    commit(next, false);
+    markDirty();
+  }
+  function organize({
+    next,
+    deleted,
+  }: import("../editor/chapterOps").ChapterPlan) {
     protectExisting(book, next);
     if (!checkpoint(deleted ? "delete" : "organize", deleted))
       throw Error("备份失败，未整理章节。");
@@ -489,6 +507,7 @@ export function useRevisions(
     markDirty();
   }
   return {
+    commitBatch,
     openFind,
     captureReview,
     compareReview,

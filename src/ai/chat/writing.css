@@ -87,3 +87,57 @@
 .talk .writingLine .compositionApply {
   margin-left: auto;
 }
+.talk .batchScope {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.talk .batchScope > * {
+  flex-shrink: 0;
+}
+.talk .batchScope .batchChapters {
+  overflow: auto;
+  flex: 1;
+  min-height: 135px;
+}
+.talk .batchScope label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  border-radius: 8px;
+}
+.talk .batchScope label[data-checked="true"] {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+}
+.talk .batchScope label small {
+  display: block;
+}
+.talk .batchScope input[type="checkbox"] {
+  width: 15px;
+  flex: none;
+  accent-color: var(--green);
+}
+.talk .batchScope select {
+  flex: 1;
+}
+.talk .batchScope .writingLine {
+  justify-content: space-between;
+}
+.talk .batchFilter {
+  margin-top: 8px;
+}
+.talk .batchFilter select {
+  flex: 1;
+  min-width: 125px;
+}
+.talk .talkModal .batchScope {
+  height: min(64vh, 620px);
+  width: auto;
+  border-left: 0;
+  padding: 0;
+}
+.talk .workBar .batchUndo {
+  color: var(--lw-gold);
+}

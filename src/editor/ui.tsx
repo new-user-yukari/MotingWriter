@@ -2571,6 +2571,16 @@ function Writer({
         {editors.current && (
           <Assistant
             draftHost={draftHost}
+            commitBatch={(prepare, undo) => {
+              if (!flushDrafts.current()) throw Error("请先保存创作草稿。");
+              if (document.querySelector("dialog[open],.shade"))
+                throw Error("请先关闭写作台中正在编辑的窗口。");
+              pauseWriting();
+              const next = prepare();
+              revisions.commitBatch(next, undo);
+              compare(null);
+              return next;
+            }}
             applyComposition={applyComposition}
             applyManuscriptEdits={applyManuscriptEdits}
             onEditRequest={(prompt) =>

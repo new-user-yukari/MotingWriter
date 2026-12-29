@@ -1,4 +1,13 @@
 import {
+  batchLimit,
+  batchSources,
+  batchRequest,
+  prepareBatchEdit,
+  undoBatchEdit,
+  validBatchLog,
+  type BatchSource,
+} from "./batchWriting";
+import {
   compositionIssue,
   composeAnchor,
   compositionRequest,
@@ -109,6 +118,7 @@ import {
 const api = window.desk;
 export type Props = {
   flushChat: React.RefObject<(requireReadable?: boolean) => boolean>;
+  commitBatch: (prepare: () => Book, undo: boolean) => Book;
   applyComposition: (target: EditTarget, draft: Composition) => void;
   applyManuscriptEdits: (target: EditTarget, rows: Suggestion[]) => boolean;
   onEditRequest: (text: string) => void;
@@ -143,6 +153,7 @@ type Options = Props & {
 export function useChat({
   flushChat,
   applyManuscriptEdits,
+  commitBatch,
   applyComposition,
   switchMode,
   onEditRequest,
@@ -217,6 +228,12 @@ export function useChat({
     ? undefined
     : lib.compositions?.find((c) => c.thread === thread.id);
   const [choice, chooseTask] = useState<WritingTask>();
+  const [selectionIds, setSelectionIds] = useState<string[]>([]);
+  const batchIds = useMemo(
+    () => manuscript?.batch?.map((c) => c.id) ?? selectionIds,
+    [manuscript?.batch, selectionIds],
+  );
+  useLayoutEffect(() => setSelectionIds([]), [thread.id, rough, reset]);
   function withComposition(item?: Composition) {
     const compositions = (lib.compositions ?? []).filter(
       (p) => p.thread !== thread.id,
@@ -279,13 +296,39 @@ export function useChat({
   const blank = !!target && target.doc.textContent.length === 0;
   const task: WritingTask =
     composition?.task ??
-    (manuscript ? "改稿" : (choice ?? (blank ? "起稿" : "改稿")));
+    (manuscript
+      ? manuscript.batch
+        ? "跨章改稿"
+        : "改稿"
+      : (choice ?? (blank ? "起稿" : "改稿")));
+  const batch = writing && task === "跨章改稿";
+  const batchState = useMemo(() => {
+    if (!batch || !target) return;
+    try {
+      return {
+        sources: batchSources(
+          book,
+          target.doc.type.schema,
+          batchIds,
+          rough,
+          manuscript,
+        ),
+      };
+    } catch (error) {
+      return { error: error instanceof Error ? error.message : String(error) };
+    }
+  }, [batch, target, book, batchIds, rough, manuscript, revision]);
+  useLayoutEffect(() => chooseTask(undefined), [thread.id, reset, writing]);
   useLayoutEffect(
-    () => chooseTask(undefined),
-    [chapter.id, rough, thread.id, reset, writing],
+    () => chooseTask((old) => (old === "跨章改稿" ? old : undefined)),
+    [chapter.id, rough],
   );
   function issueFor(edit?: EditTarget) {
     if (!edit) return "请等待当前章打开。";
+    if (task === "跨章改稿")
+      return (
+        batchState?.error ?? (batchState?.sources ? "" : "请选择要改写的章节。")
+      );
     if (task !== "改稿") return compositionIssue(book, edit, task, composition);
     return chapter.sealed ? protectedMessage : writingIssue(edit, manuscript);
   }
@@ -299,12 +342,26 @@ export function useChat({
     )
       return;
     try {
+      if (manuscript.batch) {
+        const next = prepareBatchEdit(book, target.doc.type.schema, manuscript);
+        return {
+          text: next.chapters
+            .flatMap((c, i) =>
+              c === book.chapters[i]
+                ? []
+                : [
+                    `「${c.title}」${manuscript.rough ? "粗稿" : "正文"}\n${(manuscript.rough ? c.rough : c)?.text ?? ""}`,
+                  ],
+            )
+            .join("\n\n"),
+        };
+      }
       const doc = editTransaction(target, manuscript.rows).doc;
       return { text: doc.textBetween(0, doc.content.size, "\n", "\n") };
     } catch (err) {
       return { error: err instanceof Error ? err.message : String(err) };
     }
-  }, [manuscript, target, problem]);
+  }, [manuscript, target, problem, book]);
   const { preset, presets } = prompts;
   const overrides = combinedSampling(
     thread.reading ? undefined : preset.sampling,
@@ -329,7 +386,9 @@ export function useChat({
       title: [volumes.get(c.volume ?? ""), c.title || `第${i + 1}章`]
         .filter(Boolean)
         .join(" · "),
-      size: c.text?.length ?? 0,
+      size: c.text?.trim().length ?? 0,
+      roughSize: c.rough?.text?.trim().length ?? 0,
+      sealed: !!c.sealed,
     }));
   }, [book, revision, active]);
   const readId = thread.reading?.at(-1) ?? chapter.id!;
@@ -422,6 +481,7 @@ export function useChat({
     keywords: string,
     meter?: InputMeter,
     edit = target,
+    sources = batchState?.sources,
   ): RequestPlan {
     if (writing) {
       const issue = issueFor(edit);
@@ -434,15 +494,25 @@ export function useChat({
           warning: issue,
         };
       const req =
-        task === "改稿"
-          ? writingRequest(edit, manuscript)
-          : compositionRequest(edit, task, composition);
+        task === "跨章改稿"
+          ? batchRequest(sources!, manuscript)
+          : task === "改稿"
+            ? writingRequest(edit, manuscript)
+            : compositionRequest(edit, task, composition);
       const basePlan = planChat(
         book,
         quotes(),
         {
           ...base,
-          fixed: base.fixed.filter((k) => k !== "本章内容"),
+          ...(task === "跨章改稿"
+            ? {
+                fixed: [],
+                picked: [],
+                auto: false,
+                previous: 0,
+                memory: undefined,
+              }
+            : { fixed: base.fixed.filter((k) => k !== "本章内容") }),
           limit: Math.max(
             0,
             base.limit - req.rules.length - req.body.length - 16,
@@ -455,7 +525,10 @@ export function useChat({
         persona,
         meter,
       );
-      return writingPreview(basePlan, req, base.limit, meter);
+      const result = writingPreview(basePlan, req, base.limit, meter);
+      if (task === "跨章改稿" && result.blocked)
+        result.warning = "所选章节与对话超出预算，请减少章节或调高上下文预算。";
+      return result;
     }
     if (!special)
       return planChat(
@@ -510,6 +583,7 @@ export function useChat({
     persona,
     work,
     target,
+    batchState,
     manuscript,
     composition,
     task,
@@ -611,6 +685,7 @@ export function useChat({
       applied: Sampling = overrides,
       usedModel = model;
     let writingSource: EditTarget | undefined;
+    let batchInput: BatchSource[] | undefined;
     let anchor: ComposeAnchor | undefined;
     function finish(
       v: Variant,
@@ -695,7 +770,15 @@ export function useChat({
         if (!text) return;
         if (writing) {
           writingSource = writingTarget();
-          if (task !== "改稿")
+          if (task === "跨章改稿")
+            batchInput = batchSources(
+              book,
+              writingSource.doc.type.schema,
+              batchIds,
+              rough,
+              manuscript,
+            );
+          else if (task !== "改稿")
             anchor = composeAnchor(book, writingSource, task);
         }
         plan = buildPlan(
@@ -704,6 +787,7 @@ export function useChat({
           kind === "send" ? terms : "",
           undefined,
           writingSource,
+          batchInput,
         );
         if (plan.blocked) throw Error(plan.warning);
         messages = plan.messages;
@@ -772,8 +856,9 @@ export function useChat({
           const reply = writingReply(
             result.text ?? "",
             thread.id,
-            writingSource,
+            batchInput?.[0].target ?? writingSource,
             manuscript,
+            batchInput,
           );
           finish(
             {
@@ -936,6 +1021,47 @@ export function useChat({
       return;
     }
     if (current.current || blocked) return;
+    if (a.op === "batchUndo") {
+      if (
+        !writing ||
+        failed ||
+        models.demo ||
+        !book.batchEdit ||
+        !validBatchLog(book.batchEdit) ||
+        a.id !== book.batchEdit.id ||
+        manuscript ||
+        composition
+      )
+        return report("请先核对待审稿件和撤销记录。");
+      report("");
+      tell("");
+      try {
+        const backup = api.version(book.id, book.batchEdit.backup);
+        if (!backup) throw Error("改稿前的备份不可用，无法撤销这一批。");
+        commitBatch(() => undoBatchEdit(book, backup, a.id), true);
+        tell("已撤销上一批跨章修改，其他稿件保留。");
+      } catch (error) {
+        report(error instanceof Error ? error.message : String(error));
+      }
+      return;
+    }
+    if (a.op === "batchScope") {
+      if (
+        !batch ||
+        manuscript ||
+        composition ||
+        failed ||
+        models.demo ||
+        rough !== a.rough ||
+        !Array.isArray(a.ids) ||
+        a.ids.length > batchLimit
+      )
+        return;
+      report("");
+      tell("");
+      setSelectionIds(a.ids);
+      return;
+    }
     if (a.op === "writingTask") {
       if (
         !writing ||
@@ -945,7 +1071,7 @@ export function useChat({
         manuscript ||
         a.chapter !== chapter.id ||
         a.rough !== rough ||
-        !["改稿", "起稿", "续写", "新章"].includes(a.task)
+        !["改稿", "起稿", "续写", "新章", "跨章改稿"].includes(a.task)
       )
         return;
       chooseTask(a.task);
@@ -1001,6 +1127,8 @@ export function useChat({
         (a.op === "writingSend" &&
           (a.rough !== rough ||
             a.task !== task ||
+            (batch &&
+              JSON.stringify(a.chapterIds) !== JSON.stringify(batchIds)) ||
             a.plan !== (composition?.id ?? manuscript?.id)))
       )
         return report("章节、方案或稿件已切换，请重新核对。");
@@ -1012,6 +1140,7 @@ export function useChat({
       return;
     }
     if (
+      a.op === "batchChoice" ||
       a.op === "writingChoice" ||
       a.op === "writingAll" ||
       a.op === "writingApply" ||
@@ -1034,9 +1163,7 @@ export function useChat({
       }
       try {
         const live = writingTarget();
-        const issue = chapter.sealed
-          ? protectedMessage
-          : writingIssue(live, manuscript);
+        const issue = issueFor(live);
         if (issue) throw Error(issue);
         const rows = manuscript.rows.slice();
         if (a.op === "writingApply") {
@@ -1049,6 +1176,17 @@ export function useChat({
           )
             throw Error("所选建议已改变，请重新核对后写入。");
           if (!n) throw Error("请先接受要写入的修改。");
+          if (manuscript.batch) {
+            const next = commitBatch(
+              () => prepareBatchEdit(book, live.doc.type.schema, manuscript),
+              false,
+            );
+            if (write(withWriting()))
+              tell(
+                `已写入 ${next.batchEdit!.items.length} 章、${n} 处修改，可撤销本批。`,
+              );
+            return;
+          }
           if (!applyManuscriptEdits(live, rows))
             throw Error("修改仍在编辑器中，书稿保存失败，请先保存。");
           if (write(withWriting()))
@@ -1064,6 +1202,24 @@ export function useChat({
           )
             return;
           write(withWriting({ ...manuscript, focus: a.index }));
+          return;
+        }
+        if (a.op === "batchChoice") {
+          if (
+            !manuscript.batch?.some((c) => c.id === a.chapter) ||
+            !["接受", "拒绝", "待定"].includes(a.choice)
+          )
+            return;
+          write(
+            withWriting({
+              ...manuscript,
+              rows: rows.map((row) =>
+                row.chapterId === a.chapter
+                  ? { ...row, choice: a.choice }
+                  : row,
+              ),
+            }),
+          );
           return;
         }
         if (a.op === "writingChoice") {
@@ -1656,6 +1812,28 @@ export function useChat({
   const view: ChatView = {
     demo: !!models.demo,
     writing: manuscript,
+    batchIds: batch ? batchIds : undefined,
+    batchContext:
+      batchState?.sources && manuscript?.batch
+        ? manuscript.rows.map((row) => {
+            const line = batchState.sources
+              .find((s) => s.meta.id === row.chapterId)
+              ?.target.lines.find((p) => p.number === row.number);
+            if (!line) return { left: "", right: "" };
+            const left = line.text.slice(0, row.from - line.start),
+              right = line.text.slice(row.to - line.start);
+            return {
+              left:
+                (left.length > 32 ? "…" : "") +
+                Array.from(left.slice(-66)).slice(-32).join(""),
+              right:
+                Array.from(right.slice(0, 66)).slice(0, 32).join("") +
+                (right.length > 32 ? "…" : ""),
+            };
+          })
+        : undefined,
+    batchLog:
+      writing && validBatchLog(book.batchEdit) ? book.batchEdit : undefined,
     composition,
     writingTask: task,
     blank,
@@ -1761,6 +1939,8 @@ export function useChat({
     pending,
     stale,
     book.workLog,
+    book.batchEdit,
+    batchIds,
     notice,
     draft,
     serial,

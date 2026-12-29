@@ -10,7 +10,7 @@
 <p align="center">⚠️ Built entirely through <strong>xQc-level vibe coding</strong> — you’ve been warned.</p>
 
 <p align="center">
-  <code>Windows</code> <code>v0.25.1</code> <code>Local files</code> <code>Your model</code>
+  <code>Windows</code> <code>v0.25.2</code> <code>Local files</code> <code>Your model</code>
 </p>
 
 <p align="center">
@@ -56,7 +56,7 @@ Let AI readers see only the first two chapters. See which line makes them suspic
   <a href="docs/screenshots/ai/reader-comments.png"><img src="docs/readme/readers.png" alt="Two simulated readers react to the same paragraph, one questioning the ink and the other the date."></a>
 </p>
 
-Ask a reader a follow-up question or save a comment as a manuscript note. In [revision view](docs/guide.md#协同改稿), compare each suggestion with the original and accept, reject, or edit it.
+Ask a reader a follow-up question or save a comment as a manuscript note. Review individual edits in [revision view](docs/guide.md#协同改稿), or [revise several chapters together](docs/workflow.md#跨章统一人物称呼) to keep names consistent. Approve changes by chapter and undo the last batch if needed.
 
 ## Writing tools and models
 

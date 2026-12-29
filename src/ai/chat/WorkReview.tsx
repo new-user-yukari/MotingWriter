@@ -71,10 +71,33 @@ export function WorkBar({
               <option disabled={view.blank}>改稿</option>
               <option disabled={view.blank}>续写</option>
               <option>新章</option>
+              <option>跨章改稿</option>
             </select>
             <small className="writingChapter" title={view.chapter}>
-              {view.chapter}
+              {view.writingTask === "跨章改稿"
+                ? `已选 ${view.batchIds?.length ?? 0} 章`
+                : view.chapter}
             </small>
+            {view.batchLog &&
+              !view.batchLog.undone &&
+              !view.writing &&
+              !view.composition && (
+                <button
+                  className="batchUndo"
+                  disabled={!!view.busy}
+                  onClick={() => {
+                    const log = view.batchLog!;
+                    if (
+                      confirm(
+                        `撤销最近一批跨章改稿？将恢复以下 ${log.items.length} 章的${log.rough ? "粗稿" : "正文"}，其他稿件保留。\n${log.items.map((i) => i.title).join("、")}\n若有冲突，整批取消。`,
+                      )
+                    )
+                      dispatch({ op: "batchUndo", id: log.id });
+                  }}
+                >
+                  撤销上批
+                </button>
+              )}
             {view.writing && view.writing.focus !== null && (
               <button
                 disabled={!!view.busy}

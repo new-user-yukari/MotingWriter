@@ -1,3 +1,4 @@
+import { BatchScope } from "./BatchScope";
 import { CompositionPreview } from "./CompositionPreview";
 import { WritingReview } from "./WritingReview";
 import {
@@ -829,7 +830,11 @@ export function Chat({ view, dispatch, wide = false }: Props) {
     }
   }, [wide, panel]);
   const writing = view.work?.mode === "对话写作";
-  const composing = writing && view.writingTask !== "改稿";
+  const batch = writing && view.writingTask === "跨章改稿";
+  const composing = writing && !batch && view.writingTask !== "改稿";
+  useLayoutEffect(() => {
+    if (batch) setRefsOpen(true);
+  }, [batch]);
   const purpose =
     view.writingTask === "新章"
       ? `在「${view.chapter}」之后新建一章`
@@ -882,6 +887,7 @@ export function Chat({ view, dispatch, wide = false }: Props) {
           rough: view.rough,
           task: view.writingTask ?? "改稿",
           plan: view.composition?.id ?? view.writing?.id,
+          chapterIds: view.batchIds,
         });
       } else dispatch({ op: "send", text });
     }
@@ -929,7 +935,9 @@ export function Chat({ view, dispatch, wide = false }: Props) {
   }, [view.point?.token]);
   const close = () => show("");
   const history = <HistoryList view={view} dispatch={dispatch} close={close} />;
-  const refs = (
+  const refs = batch ? (
+    <BatchScope view={view} dispatch={dispatch} />
+  ) : (
     <References
       view={view}
       dispatch={(action) => {
@@ -1094,16 +1102,20 @@ export function Chat({ view, dispatch, wide = false }: Props) {
                 <Sparkles />
               </div>
               <strong>
-                {writing
-                  ? composing
-                    ? purpose
-                    : "这一章，你想改哪里？"
-                  : t.reading
-                    ? "读到这里，你怎么看？"
-                    : "想聊聊哪段故事？"}
+                {batch
+                  ? "哪些章节需要一起改？"
+                  : writing
+                    ? composing
+                      ? purpose
+                      : "这一章，你想改哪里？"
+                    : t.reading
+                      ? "读到这里，你怎么看？"
+                      : "想聊聊哪段故事？"}
               </strong>
               <small>
-                {writing ? (
+                {batch ? (
+                  "先选章节，再说要改什么。核对每章的建议后，一次写入已选内容。"
+                ) : writing ? (
                   composing ? (
                     `先说说你想写的情节，确认后才写入${view.rough ? "粗稿" : "正文"}。`
                   ) : (
@@ -1118,28 +1130,33 @@ export function Chat({ view, dispatch, wide = false }: Props) {
                   </>
                 )}
               </small>
-              {(composing
+              {(batch
                 ? [
-                    "按刚才讨论的情节写一场戏，保留关键对白",
-                    "用人物的动作开场，把悬念留到最后一句",
+                    "统一这几章里对同一个人物的称呼，保留对白中的昵称",
+                    "检查前后重复的描写，只精简后文重复的部分",
                   ]
-                : writing
+                : composing
                   ? [
-                      "把重复的解释删掉，保留人物动作",
-                      "把对白改得自然一点，别改变原意",
-                      "在结尾补一处环境描写",
+                      "按刚才讨论的情节写一场戏，保留关键对白",
+                      "用人物的动作开场，把悬念留到最后一句",
                     ]
-                  : t.reading
+                  : writing
                     ? [
-                        "哪一段最吸引你？",
-                        "你现在最怀疑谁？为什么？",
-                        "停在这里，你想接着读吗？",
+                        "把重复的解释删掉，保留人物动作",
+                        "把对白改得自然一点，别改变原意",
+                        "在结尾补一处环境描写",
                       ]
-                    : [
-                        "检查本章和已有设定是否矛盾",
-                        "分析人物的动机和转折",
-                        "梳理伏笔，给出后续剧情建议",
-                      ]
+                    : t.reading
+                      ? [
+                          "哪一段最吸引你？",
+                          "你现在最怀疑谁？为什么？",
+                          "停在这里，你想接着读吗？",
+                        ]
+                      : [
+                          "检查本章和已有设定是否矛盾",
+                          "分析人物的动机和转折",
+                          "梳理伏笔，给出后续剧情建议",
+                        ]
               ).map((s) => (
                 <button
                   key={s}
@@ -1204,13 +1221,21 @@ export function Chat({ view, dispatch, wide = false }: Props) {
             <button
               className="talkRefsToggle"
               title={
-                wide ? (refsOpen ? "收起参考资料" : "展开参考资料") : "参考资料"
+                batch
+                  ? "选择改稿章节"
+                  : wide
+                    ? refsOpen
+                      ? "收起参考资料"
+                      : "展开参考资料"
+                    : "参考资料"
               }
               aria-expanded={wide ? refsOpen : panel === "参考资料"}
               onClick={() => (wide ? setRefsOpen((v) => !v) : show("参考资料"))}
             >
               <Library />
-              资料 {p?.sources.length ?? "…"}
+              {batch
+                ? `选章 ${view.batchIds?.length ?? 0}`
+                : `资料 ${p?.sources.length ?? "…"}`}
               {wide && (refsOpen ? <ChevronRight /> : <ChevronLeft />)}
             </button>
             <button
@@ -1236,7 +1261,7 @@ export function Chat({ view, dispatch, wide = false }: Props) {
           />
           {view.terms && <small>AI 检索词 · {view.terms}</small>}
           <div className="talkComposer">
-            {mention !== null && (
+            {!batch && mention !== null && (
               <div className="talkPopup">
                 {picks.map((s) => (
                   <button
@@ -1256,23 +1281,25 @@ export function Chat({ view, dispatch, wide = false }: Props) {
               className="talkInput"
               aria-label="对话消息"
               placeholder={
-                composing
-                  ? view.composition
-                    ? "继续调整候选稿，例如保留对白，把结尾写得更含蓄…"
-                    : `${purpose}，告诉 AI 想写的情节…`
-                  : writing
-                    ? view.writing
-                      ? view.writing.focus === null
-                        ? "继续调整，例如第 2 处更含蓄些，其余保留…"
-                        : `只调整建议 ${view.writing.focus + 1}，输入新的要求…`
-                      : `描述要如何修改本章${view.rough ? "粗稿" : "正文"}，审核后写入…`
-                    : view.work?.mode === "作品管理"
-                      ? view.pending
-                        ? "按编号继续调整，如第 3 条不要，补充第 5 条…"
-                        : "整理刚才确定的设定，列出修改方案…"
-                      : special
-                        ? "查找人物、事件，或分析改设定的影响…"
-                        : "输入问题，@ 引用资料…"
+                batch && !view.writing
+                  ? "描述多章需要一起调整的地方…"
+                  : composing
+                    ? view.composition
+                      ? "继续调整候选稿，例如保留对白，把结尾写得更含蓄…"
+                      : `${purpose}，告诉 AI 想写的情节…`
+                    : writing
+                      ? view.writing
+                        ? view.writing.focus === null
+                          ? "继续调整，例如第 2 处更含蓄些，其余保留…"
+                          : `只调整建议 ${view.writing.focus + 1}，输入新的要求…`
+                        : `描述要如何修改本章${view.rough ? "粗稿" : "正文"}，审核后写入…`
+                      : view.work?.mode === "作品管理"
+                        ? view.pending
+                          ? "按编号继续调整，如第 3 条不要，补充第 5 条…"
+                          : "整理刚才确定的设定，列出修改方案…"
+                        : special
+                          ? "查找人物、事件，或分析改设定的影响…"
+                          : "输入问题，@ 引用资料…"
               }
               disabled={disabled}
               value={text}
@@ -1280,7 +1307,7 @@ export function Chat({ view, dispatch, wide = false }: Props) {
                 const value = e.target.value,
                   pos = e.target.selectionStart;
                 const hit = /@[^@\s]{0,36}$/.exec(value.slice(0, pos));
-                at(hit ? hit.index : null);
+                at(!batch && hit ? hit.index : null);
                 type(value);
               }}
               onKeyDown={(e) => {
@@ -1297,22 +1324,24 @@ export function Chat({ view, dispatch, wide = false }: Props) {
               }}
             />
             <div className="talkRow">
-              <button
-                title="引用作品资料"
-                disabled={disabled}
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => {
-                  input.current?.focus();
-                  const pos = input.current?.selectionStart ?? text.length;
-                  type(text.slice(0, pos) + "@" + text.slice(pos));
-                  at(pos);
-                  requestAnimationFrame(() =>
-                    input.current?.setSelectionRange(pos + 1, pos + 1),
-                  );
-                }}
-              >
-                <AtSign />
-              </button>
+              {!batch && (
+                <button
+                  title="引用作品资料"
+                  disabled={disabled}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    input.current?.focus();
+                    const pos = input.current?.selectionStart ?? text.length;
+                    type(text.slice(0, pos) + "@" + text.slice(pos));
+                    at(pos);
+                    requestAnimationFrame(() =>
+                      input.current?.setSelectionRange(pos + 1, pos + 1),
+                    );
+                  }}
+                >
+                  <AtSign />
+                </button>
+              )}
               {t.auto && !special && (
                 <button
                   title="额外向模型发送输入框中的问题，提取检索词并在本书补查"
@@ -1401,7 +1430,10 @@ export function Chat({ view, dispatch, wide = false }: Props) {
       </div>
       {wide && panel !== "参考资料" && refs}
       {panel && (
-        <Modal title={panel} close={close}>
+        <Modal
+          title={batch && panel === "参考资料" ? "选择章节" : panel}
+          close={close}
+        >
           {panel === "通读已选" ? (
             <div className="writingDocument">
               {view.writingPreview || "（空章）"}
@@ -1441,13 +1473,15 @@ export function Chat({ view, dispatch, wide = false }: Props) {
           ) : (
             <>
               <small>
-                {writing
-                  ? composing
-                    ? "本轮包含当前稿件、待审候选稿和下列对话资料。确认后才写入。"
-                    : "本轮包含当前稿件的完整段落、待审建议以及下列对话和资料。确认后只写入已接受的建议。"
-                  : special
-                    ? "以下是首次请求。后续仅在所选检索范围内追加匹配摘录，每次受上下文预算限制。"
-                    : "按当前问题和资料设置组装，发送前会重新读取书稿。仅包含下面列出的对话和资料。"}
+                {batch
+                  ? "本次包含下列对话、提示词和勾选的章节。所有章节合并请求，超出预算时请缩小范围。"
+                  : writing
+                    ? composing
+                      ? "本轮包含当前稿件、待审候选稿和下列对话资料。确认后才写入。"
+                      : "本轮包含当前稿件的完整段落、待审建议以及下列对话和资料。确认后只写入已接受的建议。"
+                    : special
+                      ? "以下是首次请求。后续仅在所选检索范围内追加匹配摘录，每次受上下文预算限制。"
+                      : "按当前问题和资料设置组装，发送前会重新读取书稿。仅包含下面列出的对话和资料。"}
               </small>
               <small className="samplePreview">
                 生成参数　{parameterText(view.effectiveSampling)}
