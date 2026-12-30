@@ -292,6 +292,7 @@ function Markup({ row }: { row: Suggestion }) {
 }
 export function EditDialog({
   session,
+  preset,
   configure,
   book,
   models,
@@ -301,6 +302,7 @@ export function EditDialog({
   saveCommands,
 }: {
   session: EditSession;
+  preset: import("../prompts/prompts").PromptPreset;
   configure: () => void;
   book: Book;
   models: ModelView;
@@ -331,7 +333,9 @@ export function EditDialog({
   const model = cmd.model
     ? models.profiles.find((p) => p.id === cmd.model)?.model
     : models.creationModel;
-  const payload = editRequest(book, target, cmd);
+  const request = (item?: Suggestion, extra = "") =>
+    editRequest(book, target, cmd, item, extra, preset);
+  const payload = request();
   const signature = JSON.stringify(payload);
   const changed = stale || (!!reviewed && signature !== reviewed);
   const accepted = rows.filter(
@@ -386,7 +390,7 @@ export function EditDialog({
     )
       return;
     const row = rows[i],
-      messages = row ? editRequest(book, target, cmd, row, follow) : payload;
+      messages = row ? request(row, follow) : payload;
     if (messages.reduce((n, m) => n + m.content.length, 0) > 980000)
       return report("请求过长，请缩小改稿范围或减少参考资料。");
     const id = crypto.randomUUID();
@@ -700,7 +704,7 @@ export function EditDialog({
                         <details>
                           <summary>核对本次单处请求</summary>
                           <pre>
-                            {editRequest(book, target, cmd, row, follow)
+                            {request(row, follow)
                               .map((m) => m.content)
                               .join("\n\n")}
                           </pre>

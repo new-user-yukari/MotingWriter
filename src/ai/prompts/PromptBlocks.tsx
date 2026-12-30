@@ -1,3 +1,4 @@
+import { isStyleGroup } from "./presetStyle";
 import { PrivacyButton } from "./PromptExport";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import {
@@ -46,6 +47,8 @@ function GroupDialog({
 }) {
   const [name, rename] = useState(group.name),
     [mode, choose] = useState(group.mode);
+  const [mark, setMark] = useState(group.style);
+  const style = isStyleGroup({ name, mode, style: mark });
   const editing = existing.some((g) => g.id === group.id);
   const duplicate = existing.some(
     (g) => g.id !== group.id && g.name.trim() === name.trim(),
@@ -97,6 +100,20 @@ function GroupDialog({
               ? "同组条目一起开关，适用任务跟随第一条。插入位置可分别设置。原开关不一致时，先全部关闭。"
               : "每条可独立开关，也可整组开启或关闭。"}
       </small>
+      {mode === "互斥" && (
+        <label className="styleMark">
+          <input
+            type="checkbox"
+            checked={style}
+            onChange={(e) => setMark(e.target.checked)}
+          />
+          作为工坊文风
+          <small>
+            有内容且适用于创作的条目会出现在「写作工坊 → 叙事设置 →
+            文风」，每本书可单独选择。
+          </small>
+        </label>
+      )}
       <div className="groupBottom">
         {editing && (
           <button className="dissolveGroup" onClick={remove}>
@@ -107,7 +124,14 @@ function GroupDialog({
         <button
           disabled={!name.trim() || duplicate}
           className="primary submitGroup"
-          onClick={() => save({ ...group, name: name.trim(), mode })}
+          onClick={() =>
+            save({
+              ...group,
+              name: name.trim(),
+              mode,
+              style: mode === "互斥" ? mark : undefined,
+            })
+          }
         >
           {editing ? "保存分组" : "创建分组"}
         </button>
@@ -446,7 +470,7 @@ export function PromptBlocks({
           >
             {open ? <ChevronDown /> : <ChevronRight />}
             <strong>{g.name}</strong>
-            <small>{g.mode}</small>
+            <small>{isStyleGroup(g) ? "工坊文风 · 互斥" : g.mode}</small>
           </button>
           <small title="已启用条目数与原始字符数">
             {on.length}/{members.length} · {count.toLocaleString()} 字符

@@ -3,7 +3,8 @@ import { referenceOptions } from "./ai";
 import { castReferences, castDirection } from "../../story/castRefs";
 import { memoryParts, emptyOptions } from "../../story/memory";
 import { aiNote } from "../../editor/notesData";
-import { studioRefs } from "../../story/studio";
+import { editingStudio } from "./editingStudio";
+import type { PromptPreset } from "../prompts/prompts";
 import type { EditTarget, Suggestion } from "./coedit";
 import type { QuickEdit } from "./quickEdits";
 import type { ChatMessages } from "../chat/chatBackend";
@@ -14,6 +15,7 @@ export function editRequest(
   cmd: QuickEdit,
   item?: Suggestion,
   follow = "",
+  preset?: PromptPreset,
 ): ChatMessages {
   const lines = item
     ? [{ number: item.number, text: item.before }]
@@ -84,7 +86,9 @@ export function editRequest(
       ]),
     }),
     ...(facts && { 近期记忆: facts }),
-    ...(cmd.refs.includes("写作工坊") && { 写作工坊: studioRefs(book) }),
+    ...(cmd.refs.includes("写作工坊") && {
+      写作工坊: editingStudio(book, preset, "协同改稿"),
+    }),
     ...(item && { 当前建议: item.after, 追加要求: follow }),
   };
   const system = [

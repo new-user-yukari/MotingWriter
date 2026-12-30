@@ -73,6 +73,7 @@ export const rules = [
   "允许多视角切换",
 ] as const;
 export type Direction = {
+  presetStyle?: import("../ai/prompts/presetStyle").StyleRef;
   choices: Partial<Record<keyof typeof tones, string>>;
   rules: string[];
   previous: boolean;
@@ -132,6 +133,7 @@ export type StudioEvent = { type: "studio" } & (
   | { op: "card"; value: Card }
   | { op: "moveIdea"; card: Card }
   | { op: "delete" | "reject" | "jump"; id: string }
+  | { op: "managePrompts" }
   | { op: "settings"; value: Direction }
   | { op: "summary"; kind: SummaryKind; value: SummarySpec }
   | {
@@ -144,6 +146,7 @@ export type StudioEvent = { type: "studio" } & (
   | { op: "review"; destination: "memory" | "plot"; card?: string }
 );
 export type StudioView = {
+  styles: import("../ai/prompts/presetStyle").StyleCatalog;
   candidate?: AuthorStyle;
   data: StudioData;
   entries: Pick<import("../tools/plugins").Collections, "people" | "world">;
@@ -190,6 +193,13 @@ export function validDirection(d: Direction) {
     d.rules.every((rule) => rules.some((v) => v === rule)) &&
     !!d.choices &&
     typeof d.choices === "object" &&
+    (d.presetStyle === undefined ||
+      (d.choices.文风 === undefined &&
+        !!d.presetStyle &&
+        typeof d.presetStyle.presetId === "string" &&
+        !!d.presetStyle.presetId.trim() &&
+        typeof d.presetStyle.blockId === "string" &&
+        !!d.presetStyle.blockId.trim())) &&
     Object.entries(d.choices).every(
       ([k, v]) =>
         Object.hasOwn(tones, k) &&

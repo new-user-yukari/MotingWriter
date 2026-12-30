@@ -7,6 +7,7 @@ export type PromptGroup = {
   name: string;
   mode: GroupMode;
   expanded?: boolean;
+  style?: boolean;
 };
 export type Arrangement = { groups: PromptGroup[]; blocks: PromptBlock[] };
 
@@ -24,6 +25,11 @@ export function groupIssue(p: Extensions) {
       !groupModes.includes(g.mode)
     )
       return "分组编号重复或类型无效。";
+    if (
+      g.style !== undefined &&
+      (typeof g.style !== "boolean" || (g.style && g.mode !== "互斥"))
+    )
+      return "只有互斥组可以作为工坊文风。";
     if (g.expanded !== undefined && typeof g.expanded !== "boolean")
       return "分组展开状态无效。";
     if (

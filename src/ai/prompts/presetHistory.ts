@@ -1,4 +1,5 @@
 import { promptTasks, type BasePrompt, type PromptPreset } from "./prompts";
+import { isStyleGroup } from "./presetStyle";
 import { parameterText } from "../models/sampling";
 
 export type RestoreTarget = { base: BasePrompt } | { block: string };
@@ -43,7 +44,7 @@ function fields(p: PromptPreset) {
     groupNames.set(g.id, g.name);
     result.set(`group:${g.id}`, {
       name: `分组 · ${g.name}`,
-      meta: `第 ${i + 1} 组 · ${g.mode} · ${g.expanded ? "展开" : "折叠"}`,
+      meta: `第 ${i + 1} 组 · ${g.mode}${isStyleGroup(g) ? " · 工坊文风" : ""} · ${g.expanded ? "展开" : "折叠"}`,
     });
   });
   p.blocks?.forEach((b, i) =>

@@ -10,7 +10,7 @@
 <p align="center">⚠️ 本项目完全靠 <strong>xQc 级 Vibe Coding</strong> 写成——你已经被警告过了。</p>
 
 <p align="center">
-  <code>Windows</code> <code>v0.25.3</code> <code>书稿本地保存</code> <code>自选 AI 模型</code>
+  <code>Windows</code> <code>v0.25.4</code> <code>书稿本地保存</code> <code>自选 AI 模型</code>
 </p>
 
 <p align="center">

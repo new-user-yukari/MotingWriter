@@ -5,20 +5,9 @@ import { Creation } from "../creation/Creation";
 import type { Task } from "../creation/ai";
 import "./assistant.css";
 
-export function Assistant(
-  props: Props & {
-    draftHost: HTMLDivElement | null;
-    flushDrafts: React.RefObject<() => boolean>;
-  },
-) {
+export function useAssistantPrompts(book: Props["book"], demo: boolean) {
   const [creating, create] = useState(false);
   const [style, setStyle] = useState<Task["style"]>("细纲生成");
-  const [reference, setReference] = useState<{
-    token: string;
-    text: string;
-    chapterId: string;
-  }>();
-  const { book } = props;
   useLayoutEffect(
     () =>
       window.desk.onTool((id, event) => {
@@ -27,11 +16,26 @@ export function Assistant(
       }),
     [],
   );
-  const prompts = usePrompts(
+  const prompts = usePrompts(book, creating ? style : "对话", demo);
+  return { prompts, creating, create, style, setStyle };
+}
+
+export function Assistant(
+  props: Props & {
+    library: ReturnType<typeof useAssistantPrompts>;
+    draftHost: HTMLDivElement | null;
+    flushDrafts: React.RefObject<() => boolean>;
+  },
+) {
+  const [reference, setReference] = useState<{
+    token: string;
+    text: string;
+    chapterId: string;
+  }>();
+  const {
     book,
-    creating ? style : "对话",
-    props.models.demo === "prompt",
-  );
+    library: { prompts, creating, create, style, setStyle },
+  } = props;
   const open = useChat({
     ...props,
     show: !creating,

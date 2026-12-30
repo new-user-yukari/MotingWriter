@@ -61,7 +61,7 @@ import { ModelDialog } from "../ai/models/ModelDialog";
 import { usePlot } from "../story/usePlot";
 import { useStudio } from "../story/useStudio";
 import { useMemory } from "../story/useMemory";
-import { Assistant } from "../ai/chat/Assistant";
+import { Assistant, useAssistantPrompts } from "../ai/chat/Assistant";
 import { ChapterOutline } from "./ChapterOutline";
 import { DetachedNotes, detached, resolveNote } from "../ai/creation/aiEdits";
 import type { RangeNote } from "../ai/creation/ai";
@@ -1418,8 +1418,10 @@ function Writer({
     revisions.checkpoint,
     locateSource,
   );
+  const assistantPrompts = useAssistantPrompts(book, demo === "prompt");
   const launchStudio = useStudio(
     book,
+    assistantPrompts.prompts.preset,
     revision,
     reset,
     config,
@@ -1553,6 +1555,7 @@ function Writer({
       {editing && (
         <EditDialog
           session={editing}
+          preset={assistantPrompts.prompts.preset}
           configure={() => void changeModel("creation")}
           book={book}
           models={config}
@@ -1752,6 +1755,7 @@ function Writer({
                         rough,
                         book,
                         list,
+                        assistantPrompts.prompts.preset,
                       ),
                     );
                 }}
@@ -2576,6 +2580,7 @@ function Writer({
         </div>
         {editors.current && (
           <Assistant
+            library={assistantPrompts}
             draftHost={draftHost}
             commitBatch={(prepare, undo) => {
               if (!flushDrafts.current()) throw Error("请先保存创作草稿。");

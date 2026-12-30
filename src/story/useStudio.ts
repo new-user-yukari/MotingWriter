@@ -1,3 +1,5 @@
+import { styleCatalog, selectedStyle } from "../ai/prompts/presetStyle";
+import type { PromptPreset } from "../ai/prompts/prompts";
 import { modelPicker } from "../ai/models/modelPicker";
 import type { ModelView } from "../ai/models/profiles";
 import {
@@ -36,6 +38,7 @@ import {
 const api = window.desk;
 export function useStudio(
   book: Book,
+  preset: PromptPreset,
   revision: number,
   reset: number,
   models: ModelView,
@@ -167,6 +170,10 @@ export function useStudio(
       return;
     }
     if (e.type !== "studio") return;
+    if (e.op === "managePrompts") {
+      api.openTool("prompts");
+      return;
+    }
     if (e.op === "review") {
       if (e.destination === "memory") api.openTool("memory");
       return;
@@ -218,8 +225,17 @@ export function useStudio(
         tell(next.profile ? "作者文风档案已保存。" : "已移除作者文风档案。");
         return;
       }
-      if (e.op === "settings") next.direction = e.value;
-      else if (e.op === "summary")
+      if (e.op === "settings") {
+        const ref = e.value.presetStyle;
+        if (
+          ref &&
+          !selectedStyle(styleCatalog(preset), ref) &&
+          (ref.presetId !== s.direction.presetStyle?.presetId ||
+            ref.blockId !== s.direction.presetStyle?.blockId)
+        )
+          throw Error("所选文风已不在当前预设中，请重新选择。");
+        next.direction = e.value;
+      } else if (e.op === "summary")
         next.summaries = { ...s.summaries, [e.kind]: e.value };
       else if (e.op === "moveIdea") {
         const card = s.cards.find((c) => c.id === e.card.id);
@@ -340,6 +356,7 @@ export function useStudio(
     const { people, world } = collectionsFor(book);
     const plotValid = validPlot(book.plot);
     const studio: StudioView = {
+      styles: styleCatalog(preset),
       candidate,
       entries: { people, world },
       linked: plotValid ? linkedCards(book) : [],
@@ -368,6 +385,6 @@ export function useStudio(
   });
   useLayoutEffect(() => {
     if (open) sync();
-  }, [open, request, revision, models, busy, notice, ack, candidate]);
+  }, [open, request, revision, models, preset, busy, notice, ack, candidate]);
   return launch;
 }

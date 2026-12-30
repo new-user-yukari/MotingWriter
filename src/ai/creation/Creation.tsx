@@ -4,6 +4,7 @@ import { InputMeter, type TokenReport } from "../models/tokenEstimate";
 import { createPortal } from "react-dom";
 import { DraftPane } from "../../editor/CompareDesk";
 import { containsNote } from "../../story/analysisReview";
+import { bookStyle, resolveStyle } from "../prompts/presetStyle";
 import { modelPicker } from "../models/modelPicker";
 import { useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { aiNote } from "../../editor/notesData";
@@ -73,6 +74,8 @@ export type CreationView = {
   presets: { id: string; name: string }[];
   preset: string;
   promptBlocked: boolean;
+  styleName?: string;
+  styleNotice?: string;
   promptError: string;
 };
 type FormChange = {
@@ -464,7 +467,19 @@ export function Creation({
       ? count(answer.text) +
         (answer.plan.append ? count(answer.plan.data.本章正文) : 0)
       : 0;
+    const resolved = resolveStyle(preset, bookStyle(book.studio?.direction));
+    const styleName =
+      resolved
+        .active(style)
+        .map((s) => s.name)
+        .join("、") || resolved.builtIn;
     const view: CreationView = {
+      styleName,
+      styleNotice: resolved.unavailable
+        ? "原文风不可用，已暂时跟随当前预设。"
+        : resolved.selected && !styleName
+          ? `所选文风只用于「${resolved.selected.scope}」，本次没有发送该条目。`
+          : undefined,
       demo: !!models.demo,
       chapterId: chapter.id!,
       chapterIndex: book.index,

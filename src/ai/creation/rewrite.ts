@@ -3,7 +3,8 @@ import { closeHistory } from "@tiptap/pm/history";
 import type { Editor } from "@tiptap/core";
 import type { RangeNote } from "./ai";
 import { detached } from "./aiEdits";
-import { studioRefs } from "../../story/studio";
+import { editingStudio } from "./editingStudio";
+import type { PromptPreset } from "../prompts/prompts";
 import type { Book } from "../../library/shelf";
 export const modes = [
   "自定义修改",
@@ -20,6 +21,7 @@ export function rewriteTarget(
   rough: boolean,
   book: Book,
   notes: RangeNote[],
+  preset?: PromptPreset,
 ) {
   const doc = ed.state.doc;
   from = Math.max(1, from);
@@ -44,7 +46,7 @@ export function rewriteTarget(
     notes: notes
       .filter((n) => from < n.to && to > n.from)
       .map((n) => ({ ...n, text: doc.textBetween(n.from, n.to, "\n", "\n") })),
-    studio: studioRefs(book),
+    studio: editingStudio(book,preset,"局部改写"),
   };
 }
 export type RewriteTarget = ReturnType<typeof rewriteTarget>;

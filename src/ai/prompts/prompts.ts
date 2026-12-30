@@ -1,3 +1,4 @@
+import { bookStyle, resolveStyle, type StyleChoice } from "./presetStyle";
 import { groupIssue, type PromptGroup } from "./promptGroups";
 export const defaultPreset = {
   id: "default",
@@ -140,17 +141,44 @@ export function extraIssue(p: Extensions) {
   }
   return groupIssue(p);
 }
-export type PromptContext = { book: string; chapter: string; volume: string };
+export type PromptContext = {
+  book: string;
+  chapter: string;
+  volume: string;
+  style?: StyleChoice;
+};
 export function promptContext(
   book: Pick<Book, "title"> &
-    Partial<Pick<Book, "chapters" | "volumes" | "index">>,
+    Partial<Pick<Book, "chapters" | "volumes" | "index" | "studio">>,
 ): PromptContext {
   const chapter = book.chapters?.[book.index ?? 0];
+  const style = bookStyle(book.studio?.direction);
   return {
     book: book.title,
+    ...(style && { style }),
     chapter: chapter?.title ?? "",
     volume: book.volumes?.find((v) => v.id === chapter?.volume)?.title ?? "",
   };
+}
+export function expandPrompt(
+  raw: string,
+  p: PromptPreset,
+  { book, chapter, volume }: PromptContext,
+  task: string,
+  character = "写作助手",
+) {
+  const vars: Record<string, string> = {
+    user: p.userName?.trim() || "作者",
+    char: character,
+    book,
+    chapter,
+    volume,
+    task,
+  };
+  return raw.replace(
+    /\{\{(user|char|book|chapter|volume|task)\}\}/g,
+    (_, key) => vars[key],
+  );
 }
 export function promptSequence(
   p: PromptPreset,
@@ -158,12 +186,7 @@ export function promptSequence(
   context: PromptContext,
   character = "写作助手",
 ) {
-  const vars: Record<string, string> = {
-    user: p.userName?.trim() || "作者",
-    char: character,
-    ...context,
-    task,
-  };
+  const resolved = resolveStyle(p, context.style);
   const rows: {
     name: string;
     text: string;
@@ -181,10 +204,7 @@ export function promptSequence(
     group?: string,
     base = false,
   ) {
-    const text = raw.replace(
-      /\{\{(user|char|book|chapter|volume|task)\}\}/g,
-      (_, key) => vars[key],
-    );
+    const text = expandPrompt(raw, p, context, task, character);
     const normalized = text.trim();
     const duplicate = seen.get(normalized);
     rows.push({
@@ -199,13 +219,7 @@ export function promptSequence(
   }
   function insert(pos: PromptBlock["position"]) {
     for (const b of p.blocks ?? [])
-      if (
-        b.enabled &&
-        b.position === pos &&
-        (b.scope === "全部" ||
-          b.scope === task ||
-          (b.scope === "创作" && task !== "对话"))
-      )
+      if (b.position === pos && resolved.enabled(b, task))
         add(
           b.name,
           b.text,
@@ -243,11 +257,12 @@ export function presetFile(p: PromptPreset) {
   const tasks = Object.fromEntries(
     promptTasks.map((task) => [task, p.tasks[task]]),
   );
-  const groups = p.groups?.map(({ name, mode, expanded }, i) => ({
+  const groups = p.groups?.map(({ name, mode, expanded, style }, i) => ({
     id: `g${i + 1}`,
     name,
     mode,
     expanded,
+    style,
   }));
   const ids = new Map(p.groups?.map((group, i) => [group.id, groups![i].id]));
   const blocks = p.blocks?.map(
@@ -322,6 +337,7 @@ export function importPreset(
       id,
       name: g.name,
       mode: g.mode,
+      ...(g.style !== undefined && { style: g.style }),
       ...(g.expanded !== undefined && { expanded: g.expanded }),
     };
   });

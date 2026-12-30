@@ -818,3 +818,20 @@
     gap: 9px;
   }
 }
+
+.promptGroupDialog .styleMark {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 8px;
+  cursor: pointer;
+}
+.promptGroupDialog .styleMark input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--lw-primary);
+}
+.styleMark small {
+  grid-column: 2;
+}

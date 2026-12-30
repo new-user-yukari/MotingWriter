@@ -1,6 +1,6 @@
 {
   "name": "moting-writer",
-  "version": "0.25.3",
+  "version": "0.25.4",
   "description": "本地小说编辑器。结合章节、批注和设定与 AI 讨论剧情，按细纲或粗稿创作正文。",
   "main": "build/main.cjs",
   "directories": {

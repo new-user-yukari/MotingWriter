@@ -502,7 +502,10 @@ export function PromptWindow({ view }: { view: ToolView }) {
             字符 · 重复 {sequence.filter((r) => r.duplicate).length} 项
           </p>
           <small>
-            按当前草稿中的启用顺序展示，仅统计预设文本。人格、系统附加规则和参考资料另计。未确定的变量保留占位符。
+            按实际顺序展示，仅统计预设文本。人格、系统附加规则和参考资料另计。未确定的变量保留占位符。
+            {tab !== "对话" &&
+              view.prompts?.context?.style &&
+              "已考虑本书在写作工坊选择的文风。"}
           </small>
           <TokenAnalysis scope="预设" report={presetTokens(sequence, tab)} />
           <div className="promptSequence">

@@ -1,3 +1,4 @@
+import { StyleChoice } from "./StyleChoice";
 import { ModelLink } from "../ai/models/TaskModel";
 import { ProfileEditor } from "../proof/StylePanels";
 import { useRef, useEffectEvent, useLayoutEffect, useState } from "react";
@@ -391,29 +392,45 @@ function FindingEditor({
 }
 function Narrative({ s, dirty }: { s: StudioView; dirty: () => void }) {
   const [d, set] = useState<Direction>(s.data.direction);
+  const save = () => send({ type: "studio", op: "settings", value: d });
   return (
     <>
-      <h2>叙事设置</h2>
+      <div className="styleHeading">
+        <h2>叙事设置</h2>
+        {JSON.stringify(d) !== JSON.stringify(s.data.direction) && (
+          <button className="primary" onClick={save}>
+            保存本书设置
+          </button>
+        )}
+      </div>
       <p className="studioIntro">
         设置保存在本书。创作预览可核对本次采用的叙事要求、样本和偏好。
       </p>
+      <StyleChoice
+        catalog={s.styles}
+        direction={d}
+        change={set}
+        manage={() => send({ type: "studio", op: "managePrompts" })}
+      />
       <div className="studioPair studioEditable">
-        {(Object.keys(tones) as (keyof typeof tones)[]).map((k) => (
-          <label key={k}>
-            {k}
-            <select
-              aria-label={k}
-              value={d.choices[k] ?? "跟随原文"}
-              onChange={(e) =>
-                set({ ...d, choices: { ...d.choices, [k]: e.target.value } })
-              }
-            >
-              {tones[k].map((v) => (
-                <option key={v}>{v}</option>
-              ))}
-            </select>
-          </label>
-        ))}
+        {(Object.keys(tones) as (keyof typeof tones)[])
+          .filter((k) => k !== "文风")
+          .map((k) => (
+            <label key={k}>
+              {k}
+              <select
+                aria-label={k}
+                value={d.choices[k] ?? "跟随原文"}
+                onChange={(e) =>
+                  set({ ...d, choices: { ...d.choices, [k]: e.target.value } })
+                }
+              >
+                {tones[k].map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+            </label>
+          ))}
       </div>
       <h3>写作约束</h3>
       <div className="studioChoices">
@@ -442,16 +459,13 @@ function Narrative({ s, dirty }: { s: StudioView; dirty: () => void }) {
       <div className="studioButtons">
         <button
           onClick={() => {
-            set(defaults);
+            set({ ...defaults, choices: { 文风: "跟随原文" } });
             dirty();
           }}
         >
           恢复跟随原文
         </button>
-        <button
-          className="primary saveDirection"
-          onClick={() => send({ type: "studio", op: "settings", value: d })}
-        >
+        <button className="primary saveDirection" onClick={save}>
           保存叙事设置
         </button>
       </div>

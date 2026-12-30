@@ -23,7 +23,11 @@ import type { Drafts } from "../ai/creation/drafts";
 import { promptState } from "../ai/prompts/promptStore";
 import { personaState, storedPersonaId } from "../ai/prompts/personaStore";
 import { defaultPreset, type PromptPreset } from "../ai/prompts/prompts";
-import { builtInPersonas, personaLimits, type Persona } from "../ai/prompts/personas";
+import {
+  builtInPersonas,
+  personaLimits,
+  type Persona,
+} from "../ai/prompts/personas";
 import type { Book } from "../library/shelf";
 
 const format = "LoreWeaverProject";
@@ -175,7 +179,13 @@ function resolveChoice<T extends Persona | PromptPreset>(
     name = importedName(incoming.name, i, max);
   }
 }
-function mergeSelection(entry: Item, old: string, id: string, local: unknown) {
+function mergeSelection(
+  entry: Item,
+  old: string,
+  id: string,
+  local: unknown,
+  presetIds: Map<string, string>,
+) {
   const raw = parse(entry.bytes);
   let bytes: Buffer | undefined;
   const save = (s: string) => {
@@ -189,6 +199,7 @@ function mergeSelection(entry: Item, old: string, id: string, local: unknown) {
       selected.presets.find((p) => p.id === selected.activeId)!,
       current.presets,
     );
+    presetIds.set(selected.activeId, choice.copy?.id ?? choice.id!);
     promptState(
       id,
       local,
@@ -244,7 +255,13 @@ export function importProject(
   }
   let title = book.title;
   for (let i = 1; titles.has(title); i++) title = importedName(book.title, i);
-  for (const entry of entries) {
+  // Resolve the shared preset first, even if it was packed after the chapters.
+  // The imported copy keeps the block IDs but can receive a new preset ID.
+  const presetIds = new Map<string, string>();
+  for (const entry of [...entries].sort(
+    (a, b) =>
+      Number(b.name === "prompts.json") - Number(a.name === "prompts.json"),
+  )) {
     const { name, bytes } = entry;
     if (!ownedBy(name, old)) {
       if (!shared.some((n) => n === name)) throw Error("无法识别的作品资料。");
@@ -256,6 +273,7 @@ export function importProject(
         old,
         id,
         stat ? parse(fs.readFileSync(file)) : undefined,
+        presetIds,
       );
       if (next) {
         if (stat) replace.push(name);
@@ -278,9 +296,23 @@ export function importProject(
       const source: Book = history
         ? parse(gunzipSync(bytes, { maxOutputLength: limit }))
         : book;
+      const ref = source.studio?.direction?.presetStyle;
+      const mapped = ref && presetIds.get(ref.presetId);
+      const studio = source.studio;
       // Keep the original fingerprint domain for reviewed work and its undo snapshots.
       const next = json({
         ...source,
+        ...(studio &&
+          ref &&
+          mapped && {
+            studio: {
+              ...studio,
+              direction: {
+                ...studio.direction,
+                presetStyle: { ...ref, presetId: mapped },
+              },
+            },
+          }),
         id,
         workOrigin: source.workOrigin ?? old,
         title: history ? source.title : title,

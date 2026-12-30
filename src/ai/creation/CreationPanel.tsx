@@ -120,10 +120,12 @@ export function CreationPanel({ view }: { view: CreationView }) {
         >
           文风与叙事
           <span>
-            {"写作工坊" in plan.data.参考资料 ? "已启用" : "跟随原文"}{" "}
+            {view.styleName ??
+              ("写作工坊" in plan.data.参考资料 ? "已启用" : "跟随原文")}{" "}
             <ExternalLink />
           </span>
         </button>
+        {view.styleNotice && <small role="status">{view.styleNotice}</small>}
         <div className="promptPicker">
           <label htmlFor="promptPreset">提示词</label>
           <select
