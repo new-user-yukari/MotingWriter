@@ -305,7 +305,7 @@ export function CollectionEditor({ view }: { view: ToolView }) {
       footer={
         !ideas ? (
           <small className="loreHint">
-            名称、别名和触发词在本章匹配。参考列表仅供本机查看，未发送给 AI。
+            本章参考仅在本机匹配。发送前请勾选资料类别或指定引用，并检查预览。
           </small>
         ) : (
           entry && (
@@ -313,7 +313,7 @@ export function CollectionEditor({ view }: { view: ToolView }) {
               <small>
                 {entry.draft
                   ? canSave
-                    ? "保存后可在工具箱的随笔列表查看"
+                    ? "草稿已保留。保存随笔后，AI 引用才会更新。"
                     : "填写标题和内容后可保存"
                   : "随笔已保存"}
               </small>

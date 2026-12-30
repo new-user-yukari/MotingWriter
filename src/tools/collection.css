@@ -236,6 +236,11 @@
   gap: 20px;
   flex-wrap: wrap;
 }
+.loreModeHint {
+  display: block;
+  margin-top: 6px;
+  color: var(--lw-secondary);
+}
 .ruleLine input[type="number"] {
   width: 75px;
 }

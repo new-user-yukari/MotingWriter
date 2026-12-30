@@ -1,3 +1,4 @@
+import { useModelAccess } from "../ai/models/useModelAccess";
 import { isHelpTopic } from "../tutorial/helpTopics";
 import { MotingMark } from "../assets/MotingMark";
 import { WriterChanges } from "../storage/writerChanges";
@@ -382,6 +383,7 @@ function Writer({
   const [status, setStatus] = useState("本地书稿"),
     [config, setConfig] = useState(settings),
     [modal, show] = useState(false);
+  const changeModel = useModelAccess(config, setConfig, modal || practice);
   const [focus, zen] = useState(false);
   const [split, setSplit] = useState<CompareSource | null>(null),
     [splitTools, toggleTools] = useState(false);
@@ -423,7 +425,7 @@ function Writer({
   const memoryInUse = useMemory(
     book,
     revision,
-    config.summaryModel,
+    config,
     save,
     change,
     reset,
@@ -1400,7 +1402,7 @@ function Writer({
     book,
     revision,
     reset,
-    config.summaryModel,
+    config,
     save,
     change,
     revisions.checkpoint,
@@ -1410,7 +1412,7 @@ function Writer({
     book,
     revision,
     reset,
-    config.summaryModel,
+    config,
     change,
     save,
     revisions.checkpoint,
@@ -1420,7 +1422,7 @@ function Writer({
     book,
     revision,
     reset,
-    config.summaryModel,
+    config,
     change,
     save,
     revisions.checkpoint,
@@ -1551,6 +1553,7 @@ function Writer({
       {editing && (
         <EditDialog
           session={editing}
+          configure={() => void changeModel("creation")}
           book={book}
           models={config}
           stale={
@@ -1589,7 +1592,8 @@ function Writer({
       {rewrite && (
         <RewriteDialog
           target={rewrite}
-          model={config.creationModel}
+          models={config}
+          configure={() => void changeModel("creation")}
           close={() => revise(undefined)}
           stale={
             !!chapter.sealed ||
@@ -1722,6 +1726,7 @@ function Writer({
               <div className="quickSplit">
                 <button
                   className="coeditSelection"
+                  title="逐处比较改动，按需接受或拒绝"
                   disabled={chapter.sealed}
                   onClick={() => launchEdit()}
                 >
@@ -1734,6 +1739,7 @@ function Writer({
               </div>
               <button
                 className="rewriteSelection"
+                title="把选段整体改写成另一版，可替换或追加"
                 disabled={chapter.sealed}
                 onClick={() => {
                   popup(null);
@@ -2609,23 +2615,7 @@ function Writer({
             checkpoint={revisions.checkpoint}
             model={config.model}
             models={config}
-            switchTask={async (task, id) => {
-              if (modal) {
-                alert("请先保存或关闭模型设置。");
-                return;
-              }
-              try {
-                setConfig(
-                  await api.saveModels(
-                    config.profiles.map((p) => ({ ...p, key: "" })),
-                    { ...config.routes, [task]: id },
-                  ),
-                );
-              } catch (e) {
-                alert(String(e));
-              }
-            }}
-            configure={() => show(true)}
+            configure={(task="chat") => demo ? show(true) : void changeModel(task, "chat")}
             selectNote={selectNote}
             openOutline={openOutline}
             reset={reset}

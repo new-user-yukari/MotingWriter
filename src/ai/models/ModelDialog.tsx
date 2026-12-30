@@ -1,3 +1,5 @@
+import { taskLabels, type ModelTask } from "./modelPicker";
+import { HelpTip } from "../../tutorial/HelpTip";
 import { remoteHttp } from "./modelEndpoint";
 import { demoName } from "../../tutorial/tutorialDemo";
 import { useState } from "react";
@@ -17,17 +19,19 @@ import { ParameterDialog } from "./ParameterDialog";
 import { parameterText } from "./sampling";
 const slots = [
   ["primary", "默认模型"],
-  ["chat", "对话与试读"],
-  ["creation", "小说创作"],
-  ["summary", "记忆与对话摘要"],
+  ["chat", taskLabels.chat],
+  ["creation", taskLabels.creation],
+  ["summary", taskLabels.summary],
   ["backup", "备用模型"],
 ] as const;
 export function ModelDialog({
   config,
+  task,
   close,
   saved,
 }: {
   config: ModelView;
+  task?: ModelTask;
   close: () => void;
   saved: (next: ModelView) => void;
 }) {
@@ -37,7 +41,9 @@ export function ModelDialog({
     config.profiles.map((p) => ({ ...p, key: "", model: demo ? "" : p.model })),
   );
   const [routes, route] = useState<Routes>(config.routes),
-    [id, choose] = useState(config.routes.primary);
+    [id, choose] = useState(
+      (task && config.routes[task]) || config.routes.primary,
+    );
   const [busy, wait] = useState(""),
     [result, report] = useState<ProbeResult>(),
     [models, list] = useState<string[]>([]),
@@ -142,7 +148,10 @@ export function ModelDialog({
     }
   }
   return (
-    <div className="shade" data-demo={demo || undefined}>
+    <div
+      className={task ? "shade taskSettings" : "shade"}
+      data-demo={demo || undefined}
+    >
       <form
         className="modelForm profileForm"
         onSubmit={(e) => {
@@ -151,7 +160,10 @@ export function ModelDialog({
         }}
       >
         <header>
-          <h3>模型设置{demo ? " · 离线教学演示" : ""}</h3>
+          <h3>
+            模型设置{task && ` · ${taskLabels[task]}`}
+            {demo ? " · 离线教学演示" : ""}
+          </h3>
           <button type="button" aria-label="关闭模型设置" onClick={close}>
             <X />
           </button>
@@ -349,9 +361,15 @@ export function ModelDialog({
             </button>
           </div>
           <div className="profileRoutes">
-            <b>任务分配</b>
+            <b>
+              任务分配
+              <HelpTip topic="routes" />
+            </b>
             {slots.map(([k, title]) => (
-              <label key={k}>
+              <label
+                key={k}
+                className={task === k ? "selectedRoute" : undefined}
+              >
                 {title}
                 <select
                   disabled={demo}
@@ -373,7 +391,8 @@ export function ModelDialog({
               </label>
             ))}
             <small>
-              切换默认模型会同步更新所有跟随项。启用备用模型后，连接失败、限流或服务故障会向备用接口重试一次。
+              {task && "右侧任务分配对本账号所有作品生效。"}
+              切换默认模型会同步更新所有跟随项。启用备用模型后，连接失败、限流或服务故障可能将同一份资料发给备用接口重试一次，可能另计费。
             </small>
           </div>
         </fieldset>

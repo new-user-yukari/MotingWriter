@@ -1,3 +1,5 @@
+import { ModelLink } from "../models/TaskModel";
+import { HelpTip } from "../../tutorial/HelpTip";
 import { TokenAnalysis } from "../models/TokenAnalysis";
 import { SourcePicker } from "../chat/SourcePicker";
 import { useLayoutEffect, useRef } from "react";
@@ -17,6 +19,14 @@ import { count } from "../../editor/counts";
 import { styles, progress, usesRough, messages, type Task } from "./ai";
 import type { CreationView, CreationEvent } from "./Creation";
 import "../chat/assistant.css";
+const destinations: Record<Task["style"], string> = {
+  细纲生成: "整章起稿",
+  细纲续写: "章末追加",
+  细纲扩写: "整章扩写",
+  粗稿生成: "粗稿转正文",
+  细纲生成粗稿: "写入粗稿",
+};
+
 export function CreationPanel({ view }: { view: CreationView }) {
   const {
     chapterId,
@@ -94,7 +104,14 @@ export function CreationPanel({ view }: { view: CreationView }) {
           <FilePenLine />
           创作设置
         </h3>
-        <small className="createModel">创作模型 · {model || "未配置"}</small>
+        <small className="createModel">
+          创作模型 ·{" "}
+          {view.demo ? (
+            model
+          ) : (
+            <ModelLink task="creation" model={model} disabled={busy} />
+          )}
+        </small>
         <button
           className="openStudio"
           onClick={() =>
@@ -137,26 +154,32 @@ export function CreationPanel({ view }: { view: CreationView }) {
           创作方式
           <select
             aria-label="创作方式"
+            aria-describedby="creationDestination"
             disabled={view.demo}
             title={view.demo ? "教学演示使用细纲生成的两份样稿" : undefined}
             value={style}
             onChange={(e) => setStyle(e.target.value as Task["style"])}
           >
             {styles.map((s) => (
-              <option key={s}>{s}</option>
+              <option key={s} value={s}>
+                {s} · {destinations[s]}
+              </option>
             ))}
           </select>
         </label>
-        <small>
-          {toRough
-            ? "按细纲写出精简的叙事和对白。确认后只写入粗稿，正文保留。"
-            : fromRough
-              ? "按粗稿生成完整正文，保留情节和关键对白。确认后写入正文，粗稿保留。"
-              : plan.append
-                ? `保留已有 ${count(plan.data.本章正文)} 字，预计续写 ${Math.max(0, plan.data.本次输出字数)} 字。`
+        <small id="creationDestination" role="status">
+          {plan.append
+            ? `保留已有 ${count(plan.data.本章正文)} 字，预计续写 ${Math.max(0, plan.data.本次输出字数)} 字。全章目标包含原文。`
+            : toRough
+              ? "按细纲写简短的叙事和对白，保留正文。"
+              : fromRough
+                ? "按粗稿生成完整正文，原粗稿保留。"
                 : style === "细纲扩写"
-                  ? "丰富已有正文，生成完整章节。"
-                  : "根据细纲起草完整章节，可从空白章开始。"}
+                  ? "在原文中补足场景和细节，返回完整一章。"
+                  : "从章首按细纲起稿，已有正文仅供参考。"}
+          <strong className="destinationHint">
+            确认后{plan.label.replace(/^接受并/, "")}
+          </strong>
         </small>
         <div className="goalRow">
           <label>
@@ -228,6 +251,7 @@ export function CreationPanel({ view }: { view: CreationView }) {
         <h3>
           <Library />
           参考资料
+          <HelpTip topic="sources" />
         </h3>
         <label>
           智能分配前文

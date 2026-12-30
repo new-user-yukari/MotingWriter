@@ -1,3 +1,5 @@
+import { TaskModel } from "../models/TaskModel";
+import { HelpTip } from "../../tutorial/HelpTip";
 import { BatchScope } from "./BatchScope";
 import { CompositionPreview } from "./CompositionPreview";
 import { WritingReview } from "./WritingReview";
@@ -379,7 +381,10 @@ function References({
   return (
     <div className="talkSide talkRefs">
       <div className="talkRow">
-        <strong>参考资料</strong>
+        <strong>
+          参考资料
+          <HelpTip topic={t.reading ? "readers" : "sources"} />
+        </strong>
         {inspect && (
           <button onClick={inspect} disabled={!plan} title="查看完整发送内容">
             <FileText />
@@ -546,13 +551,14 @@ function References({
           </select>
         </label>
         <small>按字符估算。模型的 token 上限和费用请以服务商为准。</small>
+        <TaskModel picker={view.summaryPicker} disabled={!!view.busy} />
         <button
           className="summarize"
           disabled={!t.posts.length}
           onClick={() => {
             if (
               confirm(
-                "将未整理的对话记录发送给当前模型生成摘要？摘要将用于后续对话，原消息会保留。",
+                "将未整理的对话记录发送给摘要模型生成摘要？摘要将用于后续对话，原消息会保留。",
               )
             )
               dispatch({ op: "summary" });
@@ -1362,7 +1368,7 @@ export function Chat({ view, dispatch, wide = false }: Props) {
               {!t.reading && !special && (
                 <button
                   className="requestEdits"
-                  title="把输入框的要求带到写作台，核对后生成本章修改建议"
+                  title="只带输入框的要求去写作台，不带聊天记录或引用。要沿用讨论，请选对话写作。"
                   disabled={disabled || !text.trim()}
                   onClick={() =>
                     dispatch({
@@ -1373,9 +1379,10 @@ export function Chat({ view, dispatch, wide = false }: Props) {
                     })
                   }
                 >
-                  改稿
+                  协同改稿
                 </button>
               )}
+              {!t.reading && !special && <HelpTip topic="editing" />}
               <div style={{ flex: 1 }} />
               {view.busy ? (
                 <button

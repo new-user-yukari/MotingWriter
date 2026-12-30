@@ -1,3 +1,4 @@
+import { ModelLink } from "../models/TaskModel";
 import { useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import {
   Check,
@@ -292,9 +293,7 @@ export function PersonaWindow({ view }: { view: ToolView }) {
             <small>
               {draft.voice.length} / {personaLimits.voice}
             </small>
-            <small className="personaModel" title={model}>
-              {model}
-            </small>
+            <ModelLink task="chat" model={model} disabled={!!running} />
             {previousVoice !== null && !running && (
               <button
                 className="undoRefine"

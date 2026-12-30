@@ -418,7 +418,7 @@ function Results({
               uncheck(!e.target.checked);
             }}
           />
-          全选
+          {pages > 1 ? "全选所有页" : "全选"}
         </label>
         <strong>
           {chapters} 章 · {total} 处
@@ -643,6 +643,7 @@ export function FindWindow({ view }: { view: ToolView }) {
               />
               区分大小写
             </label>
+            <small>仅{data.rough ? "粗稿" : "正文"} · 替换留空会删除匹配文字</small>
           </div>
           <Results
             key={data.token}

@@ -99,13 +99,15 @@
   color: var(--lw-secondary);
 }
 .findOptions {
-  gap: 22px;
+  flex-wrap: wrap;
+  gap: 6px 14px;
 }
 .findOptions label,
 .resultLine {
   font-size: var(--lw-size-14);
 }
 .resultLine {
+  flex-wrap: wrap;
   padding: 10px 16px;
   background: var(--lw-soft);
   border-radius: 10px;

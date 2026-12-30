@@ -1,3 +1,5 @@
+import { ScenarioPractice } from "./ScenarioPractice";
+import { scenarioFor } from "./scenarios";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import {
@@ -77,11 +79,14 @@ const sections = [
   ["作品与备份", Library],
   ["常见问题", LifeBuoy],
   ["休闲娱乐", Gamepad2],
+  ["场景练习", GraduationCap],
 ] as const;
+const sceneCategory = 7;
 const readKey = "moting.guide.read.v1";
-function loadRead(): string[] {
+const sceneKey = "moting.guide.scenes.v1";
+function loadRead(key: string): string[] {
   try {
-    const a = JSON.parse(localStorage.getItem(readKey) || "[]");
+    const a = JSON.parse(localStorage.getItem(key) || "[]");
     return articles
       .map((a) => a[0])
       .filter((id) => Array.isArray(a) && a.includes(id));
@@ -92,7 +97,8 @@ function loadRead(): string[] {
 function Guide() {
   const [category, select] = useState(0),
     [query, search] = useState(""),
-    [read, setRead] = useState(loadRead),
+    [read, setRead] = useState(() => loadRead(readKey)),
+    [completed, setCompleted] = useState(() => loadRead(sceneKey)),
     [current, choose] = useState("");
   const [selected, pick] = useState<Course>(() => {
     try {
@@ -147,6 +153,16 @@ function Guide() {
       }),
     [],
   );
+  function finishScene() {
+    if (completed.includes(current)) return;
+    const next = [...completed, current];
+    setCompleted(next);
+    try {
+      localStorage.setItem(sceneKey, JSON.stringify(next));
+    } catch {
+      tell("练习完成记录暂时只保留在当前窗口。");
+    }
+  }
   function mark(id: string) {
     const next = read.includes(id)
       ? read.filter((x) => x !== id)
@@ -160,12 +176,16 @@ function Guide() {
   }
   const key = query.trim().toLowerCase(),
     start = !category && !key;
+  const practicing = !key && category === sceneCategory;
+  const scene = scenarioFor(current);
   const result = key
     ? searchGuide(
         key,
         sections.map((section) => section[0]),
       )
-    : articles.filter(([, c]) => !category || category === c);
+    : articles.filter(([id, c]) =>
+        practicing ? !!scenarioFor(id) : !category || category === c,
+      );
   const item = articles.find((a) => a[0] === current);
   const matchCourse = key
     ? courseIds.find((id) =>
@@ -222,7 +242,7 @@ function Guide() {
           />
         </label>
         <nav>
-          {[0, 1, 2, 3, 4, 6, 5].map((i) => {
+          {[0, sceneCategory, 1, 2, 3, 4, 6, 5].map((i) => {
             const [name, Icon] = sections[i];
             return (
               <button
@@ -254,6 +274,13 @@ function Guide() {
             </button>
             <small>{sections[item[1]][0]}</small>
             <h2>{item[2]}</h2>
+            {scene && (
+              <ScenarioPractice
+                scene={scene}
+                expanded={practicing || key === "场景练习"}
+                onComplete={finishScene}
+              />
+            )}
             {isCourse(item[0]) && (
               <button
                 className="primary articlePractice"
@@ -377,8 +404,17 @@ function Guide() {
             )}
             <h3>
               {key ? "搜索结果" : start ? "全部教程" : sections[category][0]}
-              <small>{result.length} 篇</small>
+              <small>
+                {practicing
+                  ? `已完成 ${result.filter(([id]) => completed.includes(id)).length} / ${result.length} 组`
+                  : `${result.length} 篇`}
+              </small>
             </h3>
+            {practicing && (
+              <p>
+                用《雾港纪事》的片段试选操作，看看会发生什么。选错可以重试，不会改动书稿或请求模型。
+              </p>
+            )}
             {!result.length && !showPractice && (
               <div className="noArticles">
                 <p>没有找到匹配的文章。试试减少关键词，或用空格分开多个词。</p>
@@ -391,6 +427,7 @@ function Guide() {
             )}
             {result.map(([id, c, title, subtitle]) => {
               const Icon = sections[c][1];
+              const practice = practicing ? scenarioFor(id) : undefined;
               return (
                 <button
                   className="articleLink"
@@ -402,13 +439,19 @@ function Guide() {
                     <Icon />
                   </i>
                   <span>
-                    <b>{title}</b>
+                    <b>{practice?.name ?? title}</b>
                     <small>
-                      {key ? `${sections[c][0]} · ` : ""}
+                      {practice
+                        ? `${practice.steps.length} 步 · `
+                        : key
+                          ? `${sections[c][0]} · `
+                          : ""}
                       {subtitle}
                     </small>
                   </span>
-                  {read.includes(id) && <Check aria-label="已读" />}
+                  {practicing
+                    ? completed.includes(id) && <Check aria-label="已完成" />
+                    : read.includes(id) && <Check aria-label="已读" />}
                   <ChevronRight />
                 </button>
               );

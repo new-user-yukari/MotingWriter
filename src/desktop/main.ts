@@ -59,6 +59,9 @@ import {
   modelTimeoutMs,
   type ChatMessages,
 } from "../ai/chat/chatBackend";
+import { openModelWindow } from "./modelWindow";
+import { taskLabels, toolModelTasks, type ModelTask } from "../ai/models/modelPicker";
+import type { ToolId } from "../tools/plugins";
 import { installToolWindows } from "./toolWindows";
 import {
   app,
@@ -952,48 +955,88 @@ else
             );
           },
         );
-        win.webContents.ipc.handle(
-          "probe",
-          async (e, mode, draft: ModelInput) => {
-            if (e.senderFrame !== win.webContents.mainFrame)
-              throw Error("仅写作台可测试模型");
+        async function probe(mode: "list" | "test", draft: ModelInput) {
+          try {
+            if (practice) throw Error("练习模式不会连接模型。");
+            const saved = library.profiles.find((p) => p.id === draft.id) ?? {
+              url: "",
+              model: "",
+              secret: "",
+            };
+            const c = resolveConfig(saved, draft, decrypt, http.approve),
+              signal = signalFor(30000);
+            if (mode === "list") {
+              const models = await modelList(c, signal);
+              return {
+                models,
+                message: `已获取 ${models.length} 个模型。可从列表选择，或手动输入名称。`,
+              };
+            }
+            if (mode !== "test" || !c.model) throw Error("请填写模型名称。");
+            const start = Date.now();
+            const test = chatRequests(
+              (messages) => modelFetch(c, signal, messages, true),
+              () => {},
+            );
+            await measure("连接测试", c.model, (observe) =>
+              test.ask(
+                "probe",
+                [{ role: "user", content: "仅回复 OK" }],
+                observe,
+              ),
+            );
+            return {
+              message: `连接成功 · ${c.model} · ${Date.now() - start} ms。保存设置后生效。`,
+            };
+          } catch (error) {
+            return {
+              message: error instanceof Error ? error.message : "连接失败。",
+              error: true,
+            };
+          }
+        }
+        ipc.handle("probe", (e, mode, draft: ModelInput) => {
+          if (e.senderFrame !== win.webContents.mainFrame)
+            throw Error("仅写作台可测试模型");
+          return probe(mode, draft);
+        });
+        let editingModels = false;
+        ipc.handle(
+          "open-model-settings",
+          async (e, task: ModelTask, source?: ToolId) => {
+            if (
+              practice ||
+              e.senderFrame !== win.webContents.mainFrame ||
+              active !== win ||
+              leaving ||
+              !Object.hasOwn(taskLabels, task) ||
+              (source !== undefined && !toolModelTasks[source]?.includes(task))
+            )
+              throw Error("当前无法打开模型设置。");
+            const parent =
+              source === undefined ? win : tools.modelParent(source);
+            if (!parent || parent.isDestroyed() || editingModels) return;
+            const before = library;
+            editingModels = true;
             try {
-              if (practice) throw Error("练习模式不会连接模型。");
-              const saved = library.profiles.find((p) => p.id === draft.id) ?? {
-                url: "",
-                model: "",
-                secret: "",
-              };
-              const c = resolveConfig(saved, draft, decrypt, http.approve),
-                signal = signalFor(30000);
-              if (mode === "list") {
-                const models = await modelList(c, signal);
-                return {
-                  models,
-                  message: `已获取 ${models.length} 个模型。可从列表选择，或手动输入名称。`,
-                };
-              }
-              if (mode !== "test" || !c.model) throw Error("请填写模型名称。");
-              const start = Date.now();
-              const test = chatRequests(
-                (messages) => modelFetch(c, signal, messages, true),
-                () => {},
-              );
-              await measure("连接测试", c.model, (observe) =>
-                test.ask(
-                  "probe",
-                  [{ role: "user", content: "仅回复 OK" }],
-                  observe,
-                ),
-              );
-              return {
-                message: `连接成功 · ${c.model} · ${Date.now() - start} ms。保存设置后生效。`,
-              };
-            } catch (error) {
-              return {
-                message: error instanceof Error ? error.message : "连接失败。",
-                error: true,
-              };
+              return await openModelWindow(parent, task, {
+                config: info(),
+                usage: () => usage,
+                probe,
+                guide: showGuide,
+                save(profiles, routes) {
+                  if (
+                    library !== before ||
+                    leaving ||
+                    active !== win ||
+                    parent.isDestroyed()
+                  )
+                    throw Error("配置已变化，请重新打开模型设置。");
+                  return persist(profiles, routes);
+                },
+              });
+            } finally {
+              editingModels = false;
             }
           },
         );
@@ -1132,9 +1175,9 @@ else
               ].includes(task)
                 ? task
                 : "对话";
-              const override = label === "协同改稿" && profile;
+              const override = (label === "协同改稿" || label === "局部改写") && profile;
               if (override && !library.profiles.some((p) => p.id === override))
-                throw Error("快捷指令指定的模型配置已移除，请重新选择。");
+                throw Error("指定的模型配置已移除，请重新选择。");
               const config = override
                 ? {
                     ...library,

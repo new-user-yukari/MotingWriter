@@ -1,3 +1,4 @@
+import { ModelLink } from "../ai/models/TaskModel";
 import { useState } from "react";
 import {
   checks,
@@ -88,7 +89,9 @@ export function ReviewPanel({ v }: { v: PlotView }) {
       <div className="scanSettings">
         <div className="pBetween">
           <h3>AI 连续性审查</h3>
-          <small>{v.model || "请先配置摘要模型"}</small>
+          <small>
+            <ModelLink task="summary" model={v.model} disabled={!!v.busy} />
+          </small>
         </div>
         <div className="pPair">
           <label>

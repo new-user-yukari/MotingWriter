@@ -1,3 +1,4 @@
+import { HelpTip } from "../../tutorial/HelpTip";
 import { useState, useRef, useLayoutEffect, useMemo } from "react";
 import {
   Check,
@@ -291,6 +292,7 @@ function Markup({ row }: { row: Suggestion }) {
 }
 export function EditDialog({
   session,
+  configure,
   book,
   models,
   stale,
@@ -299,6 +301,7 @@ export function EditDialog({
   saveCommands,
 }: {
   session: EditSession;
+  configure: () => void;
   book: Book;
   models: ModelView;
   stale: boolean;
@@ -477,10 +480,19 @@ export function EditDialog({
       <div className="ceRow ceHead">
         <FilePenLine />
         <b>协同改稿</b>
+        <HelpTip topic="editing" />
         <small>
           {target.title} · {target.rough ? "粗稿" : "正文"} ·{" "}
           {target.selection ? "选段" : "本章"}
         </small>
+        <button
+          type="button"
+          disabled={busy}
+          className="ceConfigure"
+          onClick={configure}
+        >
+          模型设置
+        </button>
         <button title="关闭协同改稿" onClick={leave}>
           <X />
         </button>

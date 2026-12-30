@@ -1,3 +1,4 @@
+import { ModelLink } from "../ai/models/TaskModel";
 import { useState, useRef, useLayoutEffect, useEffectEvent } from "react";
 import { ArrowUpRight, Check, Plus, Trash2, X } from "lucide-react";
 import { ToolFrame } from "../tools/ToolFrame";
@@ -398,7 +399,8 @@ function Extraction({
         </p>
         <div className="castRow">
           <small>
-            {v.model || "请先配置摘要模型"} · 名册 {names.length} 人
+            <ModelLink task="summary" model={v.model} disabled={!!v.busy} /> ·
+            名册 {names.length} 人
           </small>
           {v.busy ? (
             <button onClick={() => send({ type: "cast", op: "stop" })}>

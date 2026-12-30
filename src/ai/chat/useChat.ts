@@ -135,7 +135,7 @@ export type Props = {
   checkpoint: Checkpoint;
   model: string;
   models: import("../models/profiles").ModelView;
-  configure: () => void;
+  configure: (task?: import("../models/modelPicker").ModelTask) => void;
   selectNote: number;
   openOutline: () => void;
   reset: number;
@@ -367,7 +367,7 @@ export function useChat({
     thread.reading ? undefined : preset.sampling,
     thread.sampling,
   );
-  const voices = usePersonas(book, model);
+  const voices = usePersonas(book, models);
   const { persona } = voices;
   const scoped = useMemo(
     () => (thread.reading ? readerBook(book, thread.reading) : book),
@@ -660,8 +660,8 @@ export function useChat({
       report(changedScope);
       return;
     }
-    if (!model) {
-      configure();
+    if (!(kind === "summary" ? models.summaryModel : model)) {
+      configure(kind === "summary" ? "summary" : "chat");
       return;
     }
     if (
@@ -1878,6 +1878,8 @@ export function useChat({
     personaLocked: voices.locked,
     effectiveSampling: combinedSampling(models.sampling, overrides),
     model,
+    chatPicker: models.demo ? undefined : modelPicker(models, "chat"),
+    summaryPicker: models.demo ? undefined : modelPicker(models, "summary"),
     chapter: chapter.title,
     chapterId: chapter.id!,
     chapterIndex: scoped?.index ?? 0,
@@ -1906,7 +1908,7 @@ export function useChat({
       fields: [],
       status: busy || view.error || "对话记录保存在本机",
       chat: view,
-      modelPicker: modelPicker(models, "chat"),
+      modelPicker: view.chatPicker,
     }),
   );
   useLayoutEffect(() => {

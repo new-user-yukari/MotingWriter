@@ -1,3 +1,4 @@
+import { ModelLink } from "../ai/models/TaskModel";
 import { StagePanel } from "./StagePanel";
 import { stageProgress } from "./stages";
 import { ReviewPanel, RunHistory } from "../revision/ReviewPanel";
@@ -879,7 +880,8 @@ function Inbox({ v, edit }: { v: PlotView; edit: Edit }) {
         </div>
         <div className="pBetween">
           <small>
-            {v.model || "请先配置摘要模型"} · {tasks.length} 次请求 ·{" "}
+            <ModelLink task="summary" model={v.model} disabled={!!v.busy} /> ·{" "}
+            {tasks.length} 次请求 ·{" "}
             {source === "正文" ? "空章跳过" : "仅有效的事实字段，缺失时跳过"}
           </small>
           {v.busy ? (

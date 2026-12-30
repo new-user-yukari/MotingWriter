@@ -34,6 +34,7 @@ for (const name of [
   "main",
   "preload",
   "toolPreload",
+  "modelPreload",
   "loginPreload",
   "guidePreload",
   "inspectionWorker",
@@ -51,6 +52,7 @@ await bundle({
     login: "src/library/login.tsx",
     guide: "src/tutorial/guide.tsx",
     tool: "src/tools/tool.tsx",
+    models: "src/ai/models/modelWindow.tsx",
     proofWorker: "src/proof/proofWorker.ts",
   },
   bundle: true,
@@ -84,6 +86,13 @@ fs.writeFileSync(
     .replace("ui.js", "tool.js")
     .replace("ui.css", "tool.css")
     .replace("写作台", "写作工具"),
+);
+fs.writeFileSync(
+  "build/models.html",
+  fs.readFileSync("src/index.html", "utf8")
+    .replace("ui.js", "models.js")
+    .replace("ui.css", "models.css")
+    .replace("写作台", "模型设置"),
 );
 if (pack) {
   const root = "release/MotingWriter",

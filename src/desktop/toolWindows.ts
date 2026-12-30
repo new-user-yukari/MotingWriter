@@ -248,11 +248,10 @@ export function installToolWindows(
           action.type === "chat" &&
           (action.action.op === "locate" ||
             action.action.op === "annotate" ||
-            action.action.op === "findComment" ||
-            action.action.op === "configure")) ||
-        (id === "chat" &&
-          action.type === "creation" &&
-          action.command === "configure")
+            action.action.op === "findComment")) ||
+        (!!practiceCourse && id === "chat" &&
+          ((action.type === "chat" && action.action.op === "configure") ||
+           (action.type === "creation" && action.command === "configure")))
       ) {
         child.close();
         owner.focus();
@@ -271,6 +270,7 @@ export function installToolWindows(
     });
   });
   return {
+    modelParent: (id: ToolId) => windows.get(id),
     inBook: () => !!session,
     notifyUsage: () => {
       const child = windows.get("chat");

@@ -57,7 +57,7 @@ export function FanPanel({
   nudges: number;
   show: (v: AuthorView) => void;
 }) {
-  const [config] = useState(() => window.desk.config());
+  const [config, setConfig] = useState(() => window.desk.config());
   const options = config.profiles.filter((p) => p.model && p.url);
   const [profile, choose] = useState(
       config.routes.chat || config.routes.primary,
@@ -71,6 +71,17 @@ export function FanPanel({
     [draft, write] = useState("");
   const ref = { book: series.book, chapter: episode.id },
     thread = episode.discussion;
+  async function configure() {
+    try {
+      const next = await window.desk.openModelSettings("chat");
+      if (!next) return;
+      setConfig(next);
+      if (!next.profiles.some((p) => p.id === profile && p.model && p.url))
+        choose(next.routes.chat || next.routes.primary);
+    } catch (error) {
+      warn(String(error));
+    }
+  }
   async function handle(request: FanRequest) {
     if (busy) return;
     wait(true);
@@ -215,7 +226,10 @@ export function FanPanel({
         </p>
       ) : !options.length ? (
         <p className="serialNote">
-          在书架的「模型管理」添加接口后，可手动生成读者评论。阅读、催更与订阅照常统计。
+          添加模型后可手动生成读者评论。阅读、催更与订阅照常统计。
+          <button type="button" onClick={configure}>
+            模型设置
+          </button>
         </p>
       ) : preview ? (
         <div className="fanPreview">
@@ -271,6 +285,9 @@ export function FanPanel({
                 </option>
               ))}
             </select>
+            <button type="button" disabled={busy} onClick={configure}>
+              模型设置
+            </button>
             <button
               className="primary fanPrepare"
               disabled={busy}

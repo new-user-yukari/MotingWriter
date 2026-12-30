@@ -11,7 +11,11 @@
   font-size: var(--lw-size-12);
   background: var(--lw-canvas);
 }
-.talk .workBar button {
+.talk .workMode {
+  display: flex;
+  align-items: center;
+}
+.talk .workBar > button {
   font-size: var(--lw-size-12);
   padding: 3px 8px;
   margin-left: auto;

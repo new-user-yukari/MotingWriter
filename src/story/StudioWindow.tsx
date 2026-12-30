@@ -1,3 +1,4 @@
+import { ModelLink } from "../ai/models/TaskModel";
 import { ProfileEditor } from "../proof/StylePanels";
 import { useRef, useEffectEvent, useLayoutEffect, useState } from "react";
 import {
@@ -224,7 +225,9 @@ function Analysis({
           />
           <div className="studioRun">
             <div>
-              <b>{s.model || "请先配置摘要模型"}</b>
+              <b>
+                <ModelLink task="summary" model={s.model} disabled={!!s.busy} />
+              </b>
               <small>
                 {included.length} 章 ·{" "}
                 {included.reduce((n, c) => n + c.size, 0).toLocaleString()}{" "}

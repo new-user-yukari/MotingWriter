@@ -387,23 +387,15 @@
     overflow: visible;
   }
 }
-.toolWindow[data-id="chat"] .fastModel {
+.creationGrid .destinationHint {
+  display: block;
+  color: var(--lw-primary);
+  font-weight: 600;
+}
+.toolWindow[data-id="chat"] > header > .taskModel {
   margin-left: auto;
   max-width: min(32vw, 330px);
-  flex: none;
-  font-size: var(--lw-size-14);
-  color: var(--green);
-  background: var(--lw-field);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 10px;
-  text-overflow: ellipsis;
 }
-.toolWindow[data-id="chat"] .fastModel + .modes {
+.toolWindow[data-id="chat"] > header > .taskModel + .modes {
   margin-left: 0;
-}
-@media (max-width: 800px) {
-  .toolWindow[data-id="chat"] .modes button {
-    padding-inline: 13px;
-  }
 }

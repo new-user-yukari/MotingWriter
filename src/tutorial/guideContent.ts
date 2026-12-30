@@ -1,3 +1,8 @@
+import { scenarioFor } from "./scenarios";
+import { plugins } from "../tools/plugins";
+import { featureGuides } from "./featureGuides";
+import { toolTopics } from "./helpTopics";
+
 export type Article = [
   id: string,
   category: number,
@@ -39,6 +44,7 @@ export const articles: Article[] = [
       "打开「批注」中的修订工作台，先为一卷建立修订轮次。",
       "在「一致性检查」中选跨章相似，点「本地检查」。练习书的第四章和第六章有一段相同的描写。",
       "对照两处原文，将需要修改的段落加入待核对列表。删改后逐项复核。",
+      "本轮勾选只记录修订进度。定稿保护会锁定章名、正文和粗稿，仍能管理批注。要再改稿，先确认是否解除保护。",
     ],
     "revision",
   ],
@@ -62,6 +68,7 @@ export const articles: Article[] = [
     [
       "打开工具箱中的「剧情」，为不同线索建剧情线。用「夜渡疑云」跟踪岸灯，用「失踪的姐姐」跟踪铜扣。",
       "在第二章埋设一条伏笔，把岸灯为何移动写进作者掌握的真相，计划第五章回收。",
+      "剧情线把相关事件串起来，阶段和计划节点记录准备写的安排。事件记录已经发生的事。埋设、推进、回收同一条伏笔时，要把这些事件关联起来。",
       "第五章揭开灯车的秘密后，关联原伏笔登记回收。打开时间轴查看事件先后。看看铜扣的疑问是否还在。",
     ],
     "plot",
@@ -73,6 +80,8 @@ export const articles: Article[] = [
     "手动总结 · 分卷摘要",
     [
       "打开「记忆」，选择章节、卷或全书。先手动填入已经发生的事实，把猜想放到单独的作者栏。",
+      "章节总结记录这一章。分卷摘要归纳一卷，全书总结串起各卷。对话里的整理摘要只压缩讨论历史，不会替你建立书中的事实记录。",
+      "想让 AI 接上前文，在参考资料中打开故事记忆，检查引用的章节范围。如果要查人物何时知情，把变化按章记在「人物动态」。",
       "确认后再作为参考资料使用。修改原文后可以回来看摘要是否需要更新。单章和批量总结都需要手动发起。",
     ],
     "memory",
@@ -90,18 +99,32 @@ export const articles: Article[] = [
     ],
   ],
   [
+    "chatModes",
+    3,
+    "四种对话模式怎么选？",
+    "普通对话 · 作品查询 · 作品管理 · 对话写作",
+    [
+      "在正式作品的「AI 助手 → 对话」里，点输入框上方的模式菜单。同一段对话里就能切换模式。以《雾港纪事》里的铜扣为例，先看你想做哪件事。",
+      "普通对话　“铜扣上的缺口能埋什么伏笔？”可以参考原文讨论，也可以请助手试写两段。文字留在对话里，书稿不变。",
+      "作品查询　“铜扣第一次出现在哪章？后来谁碰过它？”助手可在所选范围内沿线索多轮查找。点回答里的编号核对原文。查询只读，没查到时可以换关键词或扩大范围。",
+      "作品管理　“把铜扣的缺口记为第一章的伏笔。”点「审核」核对修改，确认后再应用。可以更新人物、世界观、细纲和伏笔等资料，正文和粗稿保持原样。",
+      "对话写作　“续写林初发现铜扣缺口的那一幕。”核对章名，选正文或粗稿，再选起稿、续写、新章、改稿或跨章改稿。先看候选稿或修改建议，确认后才写入。",
+      "预设里的「对话」覆盖这四种模式，包括对话写作。「创作」只用于独立创作页的五种任务。想让同一条文风规则两边都生效，在「条目编排」里选「全部」，再用「发送预览」核对。",
+    ],
+  ],
+  [
     "create",
     3,
-    "让助手试写一段",
-    "对话 · 对话写作 · 创作 · 预览",
+    "五种创作方式怎么选？",
+    "细纲生成 · 细纲续写 · 细纲扩写 · 粗稿生成 · 细纲生成粗稿",
     [
-      "在正式作品里选中一段原文，右键发送至 AI 对话。可以先讨论林初看到了什么，不必立即改稿。",
-      "在普通对话的模式菜单选「对话写作」，核对章名和正文或粗稿。发送时会带上当前稿件全文。空稿默认起稿，有原文可选改稿或从章末续写。",
-      "选「新章」可以从这段讨论起草下一章。先看候选稿，可以手改标题和文字，也可以继续提要求。确认后，新章才会插到当前章之后。",
-      "试着要求把一句解释换成动作。逐处接受或拒绝，点「只改这处」后可继续提要求。点「通读已选」检查衔接，再点「写入已选」并确认。",
-      "用「跨章改稿」勾选最多 10 章正文或粗稿。按章或逐条审核后通读已选，确认时一次写入。若后来没有改动这批稿件，可用「撤销上批」恢复。",
-      "想从头起稿时，切换到「创作」，选择本章细纲或粗稿，核对参考资料和目标字数。",
-      "在预览里比较候选稿。确认要保留的内容和写入位置后再接受。",
+      "在「AI 助手 → 创作」选择方式。先看想写进正文还是粗稿，再看是否保留现有文字。写入位置由创作方式决定，切换编辑器的稿件不会改变结果。",
+      "细纲生成　从本章细纲起草整章正文。可从空白章开始，已有正文只作参考，接受后会替换正文。",
+      "细纲续写　只在已有正文末尾追加。比如已有 1,200 字，想再写 800 字，全章目标填 2,000。",
+      "细纲扩写　把林初听见第二声钟时的反应补到原文中间。返回的是完整章节，接受后替换本章正文。",
+      "粗稿生成　已有本章粗稿，想把它写成正式正文。细纲可留空。接受后写入或替换正文，原粗稿保留。",
+      "细纲生成粗稿　先按细纲写一版简短叙事和对白。接受后写入或替换本章粗稿，正文保留。",
+      "生成前核对「查看完整发送内容」。生成后先比较版本，核对接受按钮上的目标与操作，再确认写入。若只想在两句之间改几处，用「协同改稿」逐处审核。",
     ],
     "ai",
   ],
@@ -112,11 +135,13 @@ export const articles: Article[] = [
     "预设分组 · 历史 · 分享",
     [
       "从书架的「提示词预设」复制一个预设。把所有任务都要遵循的要求写进通用提示词，特定要求写进对应任务。",
+      "想在「对话写作」里用某条文风规则，适用任务选「对话」或「全部」。「创作」只覆盖独立创作页的五种任务。保存并使用后，点「发送预览」检查。",
       "按需要给额外条目分组。大改前保存命名快照，效果不满意可以回到历史对比。",
       "分享前按条目选择导出内容，检查私人文字和分组联动。",
     ],
     "presets",
   ],
+  ...featureGuides,
   [
     "export",
     4,
@@ -149,6 +174,7 @@ export const articles: Article[] = [
     [
       "刚删掉的内容先试 Ctrl+Z。已经离开章节时，在写作台打开「版本历史」。",
       "选择修改前的日期，对比内容，可以复制需要的段落。误删的章节也可以在回收站查找。",
+      "只改错一章，先选中那章检查旧文字，优先恢复单章。恢复全书前先核对其他章节在该版本之后的改动。查找替换前的备份可按「替换前」查找。",
       "若没有合适的版本，检查以前保存的外部备份。先备份当前书稿，再考虑恢复整库。",
     ],
   ],
@@ -369,14 +395,40 @@ export const articles: Article[] = [
 const aliases: Record<string, string> = {
   begin: "新书 开书 码字 分卷 编辑器 双屏",
   marks: "注释 书签 标注",
-  repair: "改稿 审稿 校对 查重 重复段落",
-  cast: "角色 谁知道 知情 人设",
+  repair: "修订轮次 跨章查重 重复段落",
+  cast: "角色 人物档案 谁知道 知情 人设",
   plot: "线索 时间线 多线剧情 剧情管理",
-  memory: "大总结 章节总结 章节摘要 记忆库",
+  memory:
+    "大总结 章节总结 章节摘要 记忆库 故事记忆 让AI记住剧情 防止AI忘记剧情 AI忘记前文 对话摘要",
   model: "API 接入 配置模型",
-  create: "AI 续写 生成正文 比稿 扩写",
-  prompt: "人设提示词 prompt 互斥 联动",
-  export: "导出文件 投稿 Word epub lw",
+  chatModes:
+    "对话模式区别 四种模式 区别是什么 怎么切换 多轮检索 查出处 改资料 写稿改稿",
+  chatWriting: "采纳 采用 对话写作 新章 对话分支 新建分支 从此处分支",
+  assistant: "AI对话 对话与创作 对话还是创作 AI写作 怎么开始写小说",
+  create:
+    "AI创作 AI续写 生成正文 比稿 扩写 起稿 续写 生成粗稿 细纲生成正文 追加正文 覆盖原文",
+  draft: "预览与写入 接受草稿 AI草稿 候选稿 草稿版本 精简粗稿 精简正文",
+  editing:
+    "改稿 修改正文 改写选段 润色 原位替换 逐句修改 快捷改稿指令 只改一段",
+  sources:
+    "固定资料 自动检索全书和设定 全书检索 带入前 引用资料 上下文预算 怎么引用前文",
+  routes:
+    "切换模型 模型切换 更换模型 切换AI模型 模型设置 生成模型 切换任务模型 对话模型 创作模型 摘要模型 绑定参数 参数优先级 跟随默认",
+  readers: "试读 模拟读者与段评 防剧透 读者视角 首次阅读",
+  studio:
+    "文风 作者文风档案 文风分析 模仿文风 让AI模仿我的文风 模仿原文 续写风格 写作偏好 收藏",
+  personas: "人格 助手语气 说话风格 AI口吻",
+  lore: "人物设定 人物卡 让AI记住人物 AI记住角色 本章参考 引用方式 触发词 加入参考",
+  ideas: "随笔草稿 保存随笔 灵感笔记",
+  outline: "写大纲 章纲 卷大纲",
+  find: "全部替换 全书替换 全书查找 批量替换 替换所选",
+  words: "AI审稿 审稿 校对 查重 重复词 文字查重",
+  compare: "对照 双栏编辑 固定对照章节 对照稿件",
+  lock: "字数锁定 解除锁定 解锁",
+  alarm: "专注提醒 计时器 倒计时",
+  rate: "稿费估算 千字稿费",
+  prompt: "提示词预设 人设提示词 prompt 互斥 联动 条目编排 私人条目 命名快照",
+  export: "导入作品 导出作品 导出文件 投稿 Word epub lw",
   backup: "备份 还原 恢复 lwbak mtbak 换机",
   lost: "误删 找回 删除 恢复旧稿 撤销 ctrlz",
   account: "忘记密码 找不到作品 切换账号",
@@ -391,7 +443,7 @@ const aliases: Record<string, string> = {
   contracts: "爆仓 负资产 杠杆 止盈 强制平仓 还款 破产 债务 亏损",
   wallet: "比特币 btc 钱包 拍卖 窗景 资金费 妖怪之山",
   cards: "21点 二十一点 黑杰克 blackjack 赌博 牌局 赌墨水",
-  serial: "连载 更新章节 断更 粉丝 读者留言 评论",
+  serial: "连载 读者反馈 更新章节 断更 粉丝 读者留言 评论",
   press: "经营 出版社 版税 发售 加印 库存",
   connection:
     "ai连不上 连接不上 接口报错 请求失败 不能用 API失败 401 403 stream_options",
@@ -417,17 +469,44 @@ export function matchesGuide(query: string, labels: string[]) {
     text = labels.map(normalized).join(" ");
   return !!terms.length && terms.every((k) => text.includes(k));
 }
-const index = articles.map(([id, , title, subtitle, body]) =>
-  [title, subtitle, aliases[id] ?? "", ...body].map(normalized),
-);
+// Route exact tool names ahead of incidental mentions in other articles.
+const commands = new Map<string, string>();
+for (const id of Object.keys(plugins) as (keyof typeof plugins)[])
+  for (const name of plugins[id])
+    commands.set(normalized(name), toolTopics[id]);
+function scenarioKeywords(id: string) {
+  const scene = scenarioFor(id);
+  return scene ? ["场景练习", scene.name] : [];
+}
+const index = articles.map(([id, , title, subtitle, body]) => ({
+  title: normalized(title),
+  sub: normalized(subtitle),
+  alt: [...(aliases[id] ?? "").split(" "), ...scenarioKeywords(id)].map(
+    normalized,
+  ),
+  body: body.map(normalized),
+}));
 export function searchGuide(query: string, labels: readonly string[]) {
+  const phrase = normalized(query);
+  if (!phrase) return [];
+  const question = phrase
+    .replace(/^(?:请问)?(?:怎么样|怎么|如何|怎样|想要|我想)/, "")
+    .replace(
+      /(?:怎么用|在哪里|在哪儿|怎么办|怎么选|有什么区别|是什么|吗|呢)$/,
+      "",
+    );
   const terms = searchTerms(query);
-  if (!terms.length) return [];
+  const direct = commands.get(question || phrase);
+  const keys =
+    question && question !== phrase && terms.length === 1 ? [question] : terms;
   return articles
     .flatMap((article, i) => {
-      const [title, sub, alt, ...body] = index[i];
+      const { title, sub, alt, body } = index[i];
+      if (article[0] === direct) return [{ article, weight: 100 }];
+      if (question && (alt.includes(question) || title === question))
+        return [{ article, weight: 50 }];
       let weight = 0;
-      for (const k of terms) {
+      for (const k of keys) {
         const rank =
           title === k
             ? 12
@@ -435,7 +514,7 @@ export function searchGuide(query: string, labels: readonly string[]) {
               ? 8
               : sub.includes(k)
                 ? 6
-                : alt.includes(k)
+                : alt.some((label) => label.includes(k))
                   ? 5
                   : normalized(labels[article[1]] ?? "").includes(k)
                     ? 3

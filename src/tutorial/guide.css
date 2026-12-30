@@ -356,3 +356,55 @@ section h2 {
   background: var(--lw-soft);
   color: var(--lw-primary);
 }
+
+.scene {
+  border: 1px solid var(--lw-line);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 0 0 18px;
+  background: var(--lw-canvas);
+}
+.scene summary {
+  color: var(--lw-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+.scene > small {
+  display: block;
+  margin: 8px 0 14px;
+}
+.scene h3 {
+  display: block;
+  font-size: var(--lw-size-15);
+}
+.scene h3:focus {
+  outline: none;
+}
+.scene p {
+  border-left: 3px solid var(--lw-edge);
+  padding-left: 12px;
+  line-height: 1.8;
+}
+.sceneOptions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sceneOptions button {
+  background: var(--lw-paper);
+  border: 1px solid var(--lw-line);
+  font-size: var(--lw-size-13);
+}
+.sceneOptions button:hover,
+.sceneOptions button[aria-pressed="true"] {
+  color: var(--lw-primary);
+  background: var(--lw-soft);
+  border-color: var(--lw-primary);
+}
+.sceneFeedback:not(:empty) {
+  margin: 12px 0;
+  line-height: 1.8;
+}
+.sceneFeedback b {
+  color: var(--lw-primary);
+}

@@ -1,3 +1,5 @@
+import { modelPicker } from "../models/modelPicker";
+import type { ModelView } from "../models/profiles";
 import { useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import type { Book } from "../../library/shelf";
 import type { ToolEvent, ToolId, ToolView } from "../../tools/plugins";
@@ -15,7 +17,11 @@ const damaged =
   "无法读取 personas.json，暂用普通人格。请检查文件后重新打开作品。";
 const failed = "人格保存失败，请检查名称及书稿目录中的 personas.json。";
 
-export function usePersonas(book: Pick<Book, "id" | "title">, model: string) {
+export function usePersonas(
+  book: Pick<Book, "id" | "title">,
+  models: ModelView,
+) {
+  const model = models.model;
   const [state, setState] = useState(() => api.personas(book.id));
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
@@ -39,6 +45,7 @@ export function usePersonas(book: Pick<Book, "id" | "title">, model: string) {
   ) {
     api.updateTool({
       id: "personas",
+      modelPicker: modelPicker(models, "chat"),
       sharedLibrary: book.id === "shelf",
       book: book.title,
       fields: [],
@@ -46,12 +53,18 @@ export function usePersonas(book: Pick<Book, "id" | "title">, model: string) {
       personas: { ...library, model, blocked: !state, ...result },
     });
   }
+  const syncModels = useEffectEvent(() => {
+    if (open && !job.current) show({});
+  });
+  useLayoutEffect(() => {
+    syncModels();
+  }, [models]);
   function stop() {
     if (job.current) api.chatStop(job.current);
     job.current = null;
   }
   async function refine(draft: Persona) {
-    if (!model) return show({ error: "请先在主窗口配置 AI 模型。" });
+    if (!model) return show({ error: "请先在上方配置 AI 模型。" });
     const id = crypto.randomUUID();
     job.current = id;
     show({ refining: true });

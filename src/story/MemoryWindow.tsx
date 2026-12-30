@@ -1,3 +1,4 @@
+import { ModelLink } from "../ai/models/TaskModel";
 import { useState, useLayoutEffect, useEffectEvent } from "react";
 import { Sparkles, LibraryBig, Check, Square } from "lucide-react";
 import { ToolFrame } from "../tools/ToolFrame";
@@ -151,6 +152,7 @@ export function MemoryWindow({ view }: { view: ToolView }) {
                 {dirty ? " · 未保存" : ""}
               </small>
               <h2>{item.title}</h2>
+              <ModelLink task="summary" model={model} disabled={!!busy} />
             </div>
             <button
               className="generateMemory"
@@ -170,7 +172,7 @@ export function MemoryWindow({ view }: { view: ToolView }) {
           </div>
           <p>
             {!model
-              ? "请先在写作台配置模型，或手动填写。"
+              ? "请在上方配置模型，或手动填写。"
               : item.kind === "chapter"
                 ? "生成只使用本章正文。请逐项核对，尤其留意误传和人物猜测。"
                 : "优先汇总已确认且未过期的下级摘要，缺少摘要时使用相应正文。"}{" "}

@@ -177,6 +177,8 @@ export type ChatView = {
   personaLocked: boolean;
   effectiveSampling: Sampling;
   model: string;
+  chatPicker?: import("../models/modelPicker").ModelPicker;
+  summaryPicker?: import("../models/modelPicker").ModelPicker;
   chapter: string;
   chapterId: string;
   chapterIndex: number;

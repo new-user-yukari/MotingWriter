@@ -216,6 +216,7 @@ function DraftContent({ view }: { view: ToolView }) {
         <div className="draftControls">
           <button
             className="regenerate"
+            title="沿用原任务另写一版，不带当前草稿和追加要求"
             disabled={invalid}
             onClick={() => send("重新生成")}
           >
@@ -224,7 +225,11 @@ function DraftContent({ view }: { view: ToolView }) {
           </button>
           {!isDemoCourse(view.practiceCourse) && (
             <>
-              <button disabled={invalid} onClick={() => send("继续补写")}>
+              <button
+                title="带上当前草稿，补充尚未写完的内容"
+                disabled={invalid}
+                onClick={() => send("继续补写")}
+              >
                 继续补写
               </button>
               <button disabled={invalid} onClick={() => send("精简正文")}>
@@ -239,6 +244,7 @@ function DraftContent({ view }: { view: ToolView }) {
               />
               <button
                 className="adjust"
+                title="带上当前草稿和追加要求，生成修改后的版本"
                 disabled={invalid || !instruction.trim()}
                 onClick={() => send("继续修改")}
               >

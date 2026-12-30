@@ -88,6 +88,7 @@ const bridge = {
     };
   },
   notify: (text: string) => ipc.send("notify", text),
+  openModelSettings: (task: import("../ai/models/modelPicker").ModelTask, source?: ToolId): Promise<import("../ai/models/profiles").ModelView | undefined> => ipc.invoke("open-model-settings",task,source),
   saveModels: (
     profiles: import("../ai/models/profiles").ProfileInput[],
     routes: import("../ai/models/profiles").Routes,

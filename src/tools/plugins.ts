@@ -150,7 +150,8 @@ export type ToolAction =
   | { type: "personas"; change: PersonaChange }
   | { type: "refinePersona"; persona: Persona }
   | { type: "stopRefine" }
-  | { type: "selectModel"; task: "chat" | "creation"; profile: string }
+  | { type: "selectModel"; task: import("../ai/models/modelPicker").ModelTask; profile: string }
+  | { type: "configureModel"; task: import("../ai/models/modelPicker").ModelTask }
   | { type: "assistantMode"; creating: boolean }
   | import("../ai/creation/Creation").CreationEvent
   | import("../ai/chat/chatModel").ChatEvent

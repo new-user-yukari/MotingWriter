@@ -556,7 +556,10 @@ export function PromptBlocks({
           </button>
         )}
         <details>
-          <summary>变量与编排说明</summary>
+          <summary>适用任务、变量与编排说明</summary>
+          <p>
+            「对话」包括对话写作、作品查询和作品管理。「创作」指独立创作页的五种任务。想让一条规则在两边都生效，选「全部」。
+          </p>
           <p>
             插入位置优先，同一位置按编排序号发送。分组只管理开关。初读对话不带入预设。
           </p>

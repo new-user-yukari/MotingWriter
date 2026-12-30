@@ -1,3 +1,4 @@
+import { TaskModel } from "../ai/models/TaskModel";
 import { HelpTip } from "../tutorial/HelpTip";
 import { toolTopics } from "../tutorial/helpTopics";
 import { isDemoCourse } from "../tutorial/tutorialDemo";
@@ -77,7 +78,12 @@ export function ToolFrame({
   const { id, chapter, book, status } = view;
   const title = plugins[id][1],
     Icon = toolIcons[id];
-  const topic = id === "chat" && view.creation ? "create" : toolTopics[id];
+  const topic =
+    view.creation && id === "chat"
+      ? "create"
+      : id === "chat" && view.chat?.thread.reading
+        ? "readers"
+        : toolTopics[id];
   const keydown = useEffectEvent((e: KeyboardEvent) => {
     if (e.key === "F1" && !e.isComposing && !e.repeat && !view.practiceCourse) {
       e.preventDefault();
@@ -128,6 +134,21 @@ export function ToolFrame({
             </span>
           </div>
         </div>
+        {id !== "chat" && !view.practiceCourse && (
+          <TaskModel
+            picker={view.modelPicker}
+            disabled={
+              !!(
+                view.draft?.busy ||
+                view.memory?.busy ||
+                view.plot?.busy ||
+                view.cast?.busy ||
+                view.studio?.busy ||
+                view.personas?.refining
+              )
+            }
+          />
+        )}
         {actions}
       </header>
       {view.practiceCourse && view.practiceCourse !== "basic" && (

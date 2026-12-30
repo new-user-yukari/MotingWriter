@@ -357,3 +357,15 @@
   border-radius: 6px;
   line-height: 1.55;
 }
+
+.shade.taskSettings {
+  background: var(--lw-canvas);
+}
+.taskSettings .profileRoutes label.selectedRoute {
+  background: var(--lw-soft);
+  color: var(--lw-primary);
+  border-radius: 7px;
+  padding: 6px 9px;
+  margin-inline: -9px;
+  font-weight: 600;
+}

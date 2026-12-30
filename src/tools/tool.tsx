@@ -1,3 +1,4 @@
+import { TaskModel } from "../ai/models/TaskModel";
 import { NotesWindow } from "../revision/ReviewWindow";
 import { CastWindow } from "../story/CastWindow";
 import { ProofWindow } from "../proof/ProofWindow";
@@ -245,27 +246,11 @@ function AssistantWindow({ view }: { view: ToolView }) {
   const picker = view.modelPicker;
   const actions = (
     <>
-      {picker && picker.options.length > 2 && (
-        <select
-          className="fastModel"
-          aria-label="切换任务模型"
-          disabled={!!chat?.busy || creation?.busy}
-          title={`切换全局${chat ? "对话与试读" : "小说创作"}模型，立即保存`}
-          value={picker.selected}
-          onChange={(e) =>
-            send({
-              type: "selectModel",
-              task: picker.task,
-              profile: e.target.value,
-            })
-          }
-        >
-          {picker.options.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.label}
-            </option>
-          ))}
-        </select>
+      {!view.practiceCourse && (
+        <TaskModel
+          picker={picker}
+          disabled={!!chat?.busy || !!creation?.busy}
+        />
       )}
       <div className="modes" aria-label="AI 助手功能">
         <button

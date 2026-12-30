@@ -1,3 +1,7 @@
+import { TaskModel } from "../models/TaskModel";
+import { modelPicker } from "../models/modelPicker";
+import type { ModelView } from "../models/profiles";
+import { HelpTip } from "../../tutorial/HelpTip";
 import { useLayoutEffect, useState, useRef } from "react";
 import { X, ChevronLeft, ChevronRight, Square, Sparkles } from "lucide-react";
 import { modes, type RewriteTarget } from "./rewrite";
@@ -7,13 +11,15 @@ export function RewriteDialog({
   target,
   close,
   accept,
-  model,
+  models,
+  configure,
   stale,
 }: {
   target: RewriteTarget;
   close: () => void;
   accept: (text: string, append: boolean) => void;
-  model: string;
+  models: ModelView;
+  configure: () => void;
   stale: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null),
@@ -26,6 +32,17 @@ export function RewriteDialog({
     [error, report] = useState(""),
     [context, include] = useState(true),
     [studio, use] = useState(false);
+  const [override, chooseModel] = useState("");
+  const missing = !!override && !models.profiles.some((p) => p.id === override);
+  const selected = missing ? "" : override;
+  const picker = modelPicker(models, "creation");
+  picker.options[0].label = "跟随创作 · " + (models.creationModel || "未配置");
+  picker.selected = selected;
+  useLayoutEffect(() => {
+    if (!missing) return;
+    chooseModel("");
+    report("之前的配置已移除，已改为跟随创作模型，请核对后再生成。");
+  }, [missing]);
   const text = versions[at] ?? "";
   useLayoutEffect(() => {
     ref.current?.showModal();
@@ -71,6 +88,7 @@ export function RewriteDialog({
           { role: "user", content: payload(adjust) },
         ],
         "局部改写",
+        selected,
       );
       if (job.current !== id) return;
       set([...versions, result.trim()]);
@@ -85,7 +103,10 @@ export function RewriteDialog({
     }
   }
   const disable =
-    stale || busy || !model || (style === modes[0] && !request.trim());
+    stale ||
+    busy ||
+    !models.creationModel ||
+    (style === modes[0] && !request.trim());
   return (
     <dialog
       className="rewriteDialog"
@@ -98,6 +119,7 @@ export function RewriteDialog({
     >
       <div className="rewriteHeader">
         <h3>局部改写</h3>
+        <HelpTip topic="editing" />
         <small>
           {target.rough ? "粗稿" : "正文"} · {target.chapterName}
         </small>
@@ -202,7 +224,13 @@ export function RewriteDialog({
             带入工坊设置
           </label>
         )}
-        <small>创作模型 · {model || "请先配置模型"}</small>
+        <TaskModel
+          picker={picker}
+          label="仅本次改写"
+          disabled={busy}
+          onChange={chooseModel}
+          onSettings={configure}
+        />
       </div>
       <details>
         <summary>查看发送内容</summary>

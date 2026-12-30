@@ -350,6 +350,7 @@ export function Creation({
     const { data } = plan;
     api.updateTool({
       id: "draft",
+      modelPicker: models.demo ? undefined : modelPicker(models, "creation"),
       fields: [],
       book: book.title,
       chapter: data.章名,
@@ -380,6 +381,7 @@ export function Creation({
     });
   }, [
     opened,
+    models,
     answer,
     versions,
     drafts.status,

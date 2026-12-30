@@ -204,6 +204,16 @@ export function ProofWindow({
                   转协同改稿
                 </button>
               )}
+              {!view.practiceCourse && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.tool.send({ type: "configureModel", task: "chat" })
+                  }
+                >
+                  对话模型设置
+                </button>
+              )}
               <button
                 className="primary proofSend"
                 disabled={

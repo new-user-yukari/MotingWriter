@@ -1,3 +1,4 @@
+import { useModelAccess } from "../ai/models/useModelAccess";
 import { remoteHttp } from "../ai/models/modelEndpoint";
 import { HelpTip } from "../tutorial/HelpTip";
 import { MotingMark } from "../assets/MotingMark";
@@ -242,9 +243,10 @@ function SharedList({
   kind: "prompts" | "personas";
 }) {
   const scope = book ?? { id: "shelf", title: "本账号共享库" };
-  const [model] = useState(() => api.config().model);
+  const [models, setModels] = useState(() => api.config());
+  useModelAccess(models, setModels);
   const prompts = usePrompts(scope, "对话"),
-    voices = usePersonas(scope, model);
+    voices = usePersonas(scope, models);
   const prompt = kind === "prompts";
   const items = prompt
     ? prompts.presets.map((p) => ({

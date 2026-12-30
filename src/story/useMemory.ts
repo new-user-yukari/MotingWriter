@@ -1,3 +1,5 @@
+import { modelPicker } from "../ai/models/modelPicker";
+import type { ModelView } from "../ai/models/profiles";
 import { useLayoutEffect, useEffectEvent, useState, useRef } from "react";
 import { summaryHint } from "./studio";
 import type { Book } from "../library/shelf";
@@ -16,11 +18,12 @@ const api = window.desk;
 export function useMemory(
   book: Book,
   revision: number,
-  model: string,
+  models: ModelView,
   save: () => boolean,
   change: () => void,
   reset: number,
 ) {
+  const model = models.summaryModel;
   const [open, show] = useState(false),
     [selected, select] = useState(""),
     [busy, progress] = useState(""),
@@ -231,6 +234,7 @@ export function useMemory(
     };
     api.updateTool({
       id: "memory",
+      modelPicker: modelPicker(models, "summary"),
       book: book.title,
       chapter: chosen.title,
       fields: [],
@@ -240,6 +244,6 @@ export function useMemory(
   });
   useLayoutEffect(() => {
     if (open) sync();
-  }, [open, selected, busy, notice, revision, model, book.title]);
+  }, [open, selected, busy, notice, revision, models, book.title]);
   return (key: string) => !!job.current || editing.current === key;
 }

@@ -1,3 +1,5 @@
+import { TaskModel } from "../models/TaskModel";
+import { HelpTip } from "../../tutorial/HelpTip";
 import { KeepButton } from "./CaptureMenu";
 import { MemoryPicker } from "../../story/MemoryPicker";
 import { emptyOptions } from "../../story/memory";
@@ -30,7 +32,10 @@ export function ReadingScope({ view, dispatch, close }: Props) {
       <div className="readerIntro">
         <BookOpen />
         <div>
-          <strong>首次阅读</strong>
+          <strong>
+            首次阅读
+            <HelpTip topic="readers" />
+          </strong>
           <p>
             读到指定章节为止，只看正文。切换编辑章节或打开粗稿，读者的进度都不会改变。
           </p>
@@ -114,7 +119,10 @@ export function ReaderReviews({ view, dispatch, close }: Props) {
       <div className="readerIntro">
         <MessagesSquare />
         <div>
-          <strong>{chapter?.title || "章节已删除"}</strong>
+          <strong>
+            {chapter?.title || "章节已删除"}
+            <HelpTip topic="readers" />
+          </strong>
           <p>
             每位读者独立试读正文，只附所选前文和各自的说话风格。不会读到其他人的评论。
           </p>
@@ -125,6 +133,7 @@ export function ReaderReviews({ view, dispatch, close }: Props) {
           阅读进度已失效，请在「阅读视角」重新选择章节。
         </small>
       )}
+      <TaskModel picker={view.chatPicker} disabled={!!view.busy} />
       <fieldset disabled={disabled || view.readingInvalid}>
         <legend>邀请读者</legend>
         <div className="readerChoices">
@@ -198,10 +207,7 @@ export function ReaderReviews({ view, dispatch, close }: Props) {
         ) : !view.model ? (
           <button
             className="talkGreen"
-            onClick={() => {
-              close();
-              dispatch({ op: "configure" });
-            }}
+            onClick={() => dispatch({ op: "configure" })}
           >
             设置模型
           </button>

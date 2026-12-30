@@ -1,3 +1,4 @@
+import { HelpTip } from "../../tutorial/HelpTip";
 import { hitRate } from "../models/usage";
 import { differences } from "../creation/coedit";
 import { initialScope, scopeNames, type WorkTrace } from "./workSession";
@@ -21,22 +22,25 @@ export function WorkBar({
   return (
     <>
       <div className="workBar">
-        <select
-          aria-label="对话模式"
-          disabled={!!view.busy}
-          value={options.mode}
-          onChange={(e) =>
-            dispatch({
-              op: "workOptions",
-              settings: { ...options, mode: e.target.value as WorkMode },
-            })
-          }
-        >
-          <option>普通对话</option>
-          <option>作品查询</option>
-          <option>作品管理</option>
-          {!view.demo && <option>对话写作</option>}
-        </select>
+        <div className="workMode">
+          <select
+            aria-label="对话模式"
+            disabled={!!view.busy}
+            value={options.mode}
+            onChange={(e) =>
+              dispatch({
+                op: "workOptions",
+                settings: { ...options, mode: e.target.value as WorkMode },
+              })
+            }
+          >
+            <option value="普通对话">普通对话 · 聊剧情</option>
+            <option value="作品查询">作品查询 · 查出处</option>
+            <option value="作品管理">作品管理 · 改资料</option>
+            {!view.demo && <option value="对话写作">对话写作 · 写稿改稿</option>}
+          </select>
+          <HelpTip topic="chatModes" />
+        </div>
         {writing && (
           <>
             <select
@@ -173,8 +177,10 @@ export function WorkBar({
       </div>
       {special && (
         <small className="workTip">
-          {options.mode === "作品查询" ? "只读" : "仅提案，审核后写入"} ·
-          按所选范围检索，最多 {options.rounds + 1} 轮调用（不含备用重试）
+          {options.mode === "作品查询"
+            ? "只读，可点编号核对原文"
+            : "审核后更新资料，不改正文或粗稿"}
+          {" · "}最多 {options.rounds + 1} 次请求（不含备用重试）
         </small>
       )}
     </>

@@ -119,6 +119,15 @@ export function LoreOptions({
           {enabled ? (reason ?? "未匹配") : "已停用"}
         </small>
       </div>
+      <small className="loreModeHint" role="status">
+        {!enabled
+          ? "已停用，内容保留。"
+          : mode === "keyword"
+            ? "名称、别名或触发词匹配时列入参考。"
+            : mode === "always"
+              ? "每章都列入参考。实际发送范围仍由对话或创作页决定。"
+              : "勾选「加入参考」后列入本书的参考列表。"}
+      </small>
       {kind === "people" && (
         <details className="profile">
           <summary>人物档案</summary>

@@ -1,3 +1,5 @@
+import { modelPicker } from "../ai/models/modelPicker";
+import type { ModelView } from "../ai/models/profiles";
 import {
   makeProfile,
   styleRequest,
@@ -36,13 +38,14 @@ export function useStudio(
   book: Book,
   revision: number,
   reset: number,
-  model: string,
+  models: ModelView,
   change: () => void,
   save: () => boolean,
   checkpoint: Checkpoint,
   locate: (source: ChatSource) => void,
   memoryInUse: (key: string) => boolean,
 ) {
+  const model = models.summaryModel;
   const [candidate, suggest] = useState<AuthorStyle>();
   const [open, show] = useState(false),
     [request, setRequest] = useState<StudioView["request"]>({
@@ -355,6 +358,7 @@ export function useStudio(
     };
     api.updateTool({
       id: "studio",
+      modelPicker: modelPicker(models, "summary"),
       fields: [],
       book: book.title,
       chapter: chapter.title,
@@ -364,6 +368,6 @@ export function useStudio(
   });
   useLayoutEffect(() => {
     if (open) sync();
-  }, [open, request, revision, model, busy, notice, ack, candidate]);
+  }, [open, request, revision, models, busy, notice, ack, candidate]);
   return launch;
 }

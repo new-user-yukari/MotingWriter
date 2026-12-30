@@ -1,4 +1,4 @@
-import { useState, useLayoutEffect, useEffectEvent } from "react";
+import { useState, useLayoutEffect } from "react";
 import { usePrompts } from "../prompts/usePrompts";
 import { useChat, type Props } from "./useChat";
 import { Creation } from "../creation/Creation";
@@ -8,7 +8,6 @@ import "./assistant.css";
 export function Assistant(
   props: Props & {
     draftHost: HTMLDivElement | null;
-    switchTask: (task: "chat" | "creation", id: string) => void;
     flushDrafts: React.RefObject<() => boolean>;
   },
 ) {
@@ -20,12 +19,9 @@ export function Assistant(
     chapterId: string;
   }>();
   const { book } = props;
-  const changeModel = useEffectEvent(props.switchTask);
   useLayoutEffect(
     () =>
       window.desk.onTool((id, event) => {
-        if (id === "chat" && event.type === "selectModel")
-          changeModel(event.task, event.profile);
         if (id === "chat" && event.type === "assistantMode")
           create(event.creating);
       }),
@@ -57,6 +53,7 @@ export function Assistant(
     <Creation
       {...props}
       model={props.models.creationModel}
+      configure={() => props.configure("creation")}
       visible={open && creating}
       prompts={prompts}
       reference={reference}

@@ -60,7 +60,7 @@
 }
 .mtHelp .mtHelpBox > span {
   display: block;
-  white-space: normal;
+  white-space: pre-line;
   overflow-wrap: anywhere;
   line-height: 1.7;
   color: var(--lw-ink);

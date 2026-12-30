@@ -10,7 +10,7 @@
 <p align="center">⚠️ Built entirely through <strong>xQc-level vibe coding</strong> — you’ve been warned.</p>
 
 <p align="center">
-  <code>Windows</code> <code>v0.25.2</code> <code>Local files</code> <code>Your model</code>
+  <code>Windows</code> <code>v0.25.3</code> <code>Local files</code> <code>Your model</code>
 </p>
 
 <p align="center">

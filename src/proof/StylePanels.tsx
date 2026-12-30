@@ -1,3 +1,4 @@
+import { ModelLink } from "../ai/models/TaskModel";
 import { useState } from "react";
 import type { StudioView } from "../story/studio";
 import type { ProofView } from "./proof";
@@ -141,7 +142,11 @@ export function ProfileEditor({
         </div>
       )}
       <div className="studioButtons">
-        <small>摘要模型 · {s.model || "未配置"} · 仅发送勾选正文</small>
+        <small>
+          摘要模型 ·{" "}
+          <ModelLink task="summary" model={s.model} disabled={!!s.busy} /> ·
+          仅发送勾选正文
+        </small>
         {s.busy ? (
           <button onClick={() => send({ type: "studio", op: "stop" })}>
             停止

@@ -1,3 +1,5 @@
+import { modelPicker } from "../ai/models/modelPicker";
+import type { ModelView } from "../ai/models/profiles";
 import {
   auditInput,
   parseAudit,
@@ -33,12 +35,13 @@ export function usePlot(
   book: Book,
   revision: number,
   reset: number,
-  model: string,
+  models: ModelView,
   change: () => void,
   save: () => boolean,
   checkpoint: Checkpoint,
   locate: (s: ChatSource, note?: string) => void,
 ) {
+  const model = models.summaryModel;
   const [open, show] = useState(false),
     [request, seed] = useState<Seed>(),
     [visit, openReview] = useState<PlotView["visit"]>(),
@@ -340,6 +343,7 @@ export function usePlot(
     };
     api.updateTool({
       id: "plot",
+      modelPicker: modelPicker(models, "summary"),
       fields: [],
       book: book.title,
       chapter: chapter.title,
@@ -351,6 +355,6 @@ export function usePlot(
   });
   useLayoutEffect(() => {
     if (open) sync();
-  }, [open, request, visit, revision, busy, notice, ack, model, book.title]);
+  }, [open, request, visit, revision, busy, notice, ack, models, book.title]);
   return launch;
 }

@@ -1,3 +1,5 @@
+import { modelPicker } from "../ai/models/modelPicker";
+import type { ModelView } from "../ai/models/profiles";
 import { useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import type { Book } from "../library/shelf";
 import type { ToolEvent, ToolId } from "../tools/plugins";
@@ -22,12 +24,13 @@ export function useCast(
   book: Book,
   revision: number,
   reset: number,
-  model: string,
+  models: ModelView,
   save: () => boolean,
   change: () => void,
   checkpoint: Checkpoint,
   locate: (s: ChatSource) => void,
 ) {
+  const model = models.summaryModel;
   const [open, show] = useState(false),
     [request, focus] = useState<CastView["request"]>(),
     [busy, progress] = useState(""),
@@ -164,6 +167,7 @@ export function useCast(
       blocked = !validCast(book.cast);
     api.updateTool({
       id: "cast",
+      modelPicker: modelPicker(models, "summary"),
       book: book.title,
       fields: [],
       status: blocked
@@ -186,5 +190,5 @@ export function useCast(
   });
   useLayoutEffect(() => {
     if (open) sync();
-  }, [open, revision, ack, busy, request, notice, model, book.title]);
+  }, [open, revision, ack, busy, request, notice, models, book.title]);
 }
